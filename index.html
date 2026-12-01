@@ -522,10 +522,11 @@ function colorClass(v) {
 }
 
 function imageUrl(m) {
-  const title = m.title || m.name;
-  return "https://tibia.fandom.com/wiki/Special:FilePath/"
-    + encodeURIComponent(title.replace(/ /g,"_") + ".gif");
+    return m.image_url ? "./" + m.image_url : "";
 }
+
+
+
 
 function wikiUrl(m) {
   return "https://tibia.fandom.com/wiki/"
