@@ -1098,6 +1098,625 @@ async function start(){
 }
 
 start();
+</script> 
+ 
+<style>
+.calc-panel{
+ background:linear-gradient(145deg,#19212f,#101621);
+ border:1px solid #655333;
+ border-radius:14px;
+ padding:20px;
+ margin:15px 0;
+}
+.calc-panel h2{
+ color:var(--gold);
+ margin-top:0;
+}
+.calc-grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
+ gap:12px;
+ margin:15px 0;
+}
+.calc-field{
+ display:flex;
+ flex-direction:column;
+ gap:8px;
+ min-width:0;
+}
+.calc-field label{
+ color:var(--muted);
+ font-size:13px;
+}
+.calc-field input,
+.calc-field select{
+ width:100%;
+ min-width:0;
+}
+.calc-result{
+ background:#10251f;
+ border:1px solid #286747;
+ border-radius:12px;
+ padding:18px;
+ margin-top:18px;
+}
+.calc-result strong{
+ color:var(--green);
+ font-size:24px;
+ display:block;
+ margin:8px 0;
+}
+.calc-result p{
+ margin:10px 0;
+}
+.calc-button{
+ width:100%;
+ margin-top:12px;
+ background:var(--gold);
+ color:#17120a;
+ font-weight:bold;
+}
+.calc-negative{
+ color:var(--red)!important;
+}
+.calc-loot{
+ margin-top:12px;
+ overflow-x:auto;
+}
+.calc-loot table{
+ min-width:420px;
+}
+.calc-loot td{
+ vertical-align:middle;
+}
+.calc-loot img{
+ width:32px;
+ height:32px;
+ object-fit:contain;
+ image-rendering:pixelated;
+}
+.calc-name{
+ display:flex;
+ align-items:center;
+ gap:8px;
+}
+.calc-note{
+ color:var(--muted);
+ font-size:12px;
+ line-height:1.6;
+ margin:12px 0;
+}
+.calc-shortcut{
+ width:100%;
+ margin-top:10px;
+ color:var(--gold);
+ border-color:#655333;
+}
+</style>
+
+<script>
+"use strict";
+
+document.title="Tibia Monster Wiki Premium 5.0";
+
+const premiumHeader=document.querySelector("header small");
+
+if(premiumHeader){
+ premiumHeader.textContent=
+ "PREMIUM 5.0 — ULTIMATE TIBIA DATABASE";
+}
+
+const premiumFooter=document.querySelector("footer");
+
+if(premiumFooter){
+ premiumFooter.innerHTML=
+ premiumFooter.innerHTML.replace("PREMIUM 4.0","PREMIUM 5.0");
+}
+
+pages.push(
+ ["lootcalc","💰","Loot Calculator"],
+ ["profitcalc","📈","Profit Calculator"],
+ ["expcalc","⭐","EXP Calculator"]
+);
+
+let calcMonster="dragon";
+
+function calcField(id,label,value=0,step=1){
+ return `
+ <div class="calc-field">
+ <label for="${id}">${label}</label>
+ <input id="${id}" type="number"
+ min="0" step="${step}" value="${value}">
+ </div>`;
+}
+
+function calcValue(id){
+ const value=Number($(id)?.value);
+ return Number.isFinite(value)?Math.max(0,value):0;
+}
+
+function calcNumber(value){
+ return Number(value).toLocaleString("pl-PL",{
+ maximumFractionDigits:2
+ });
+}
+
+function calcChance(value){
+ if(value==null||value==="")return "Brak danych";
+ const n=Number(value);
+ return Number.isFinite(n)?
+ calcNumber(n):"Brak danych";
+}
+
+const oldMonsterCard=monsterCard;
+
+monsterCard=function(m){
+ const html=oldMonsterCard(m);
+
+ if(!m.loot?.length)return html;
+
+ return html.replace(
+ "</article>",
+ `<button class="calc-shortcut"
+ data-lootcalc="${esc(m.name)}">
+ 💰 Kalkulator lootu
+ </button></article>`
+ );
+};
+
+lootHTML=function(m){
+ const list=Array.isArray(m.loot)?m.loot:[];
+
+ return `<details ${page==="loot"?"open":""}>
+ <summary>💰 LOOT (${list.length})</summary>
+
+ ${list.length?list.map(item=>`
+ <div class="loot-row">
+ ${image(item.image_url,"item-sprite")}
+
+ <div>
+ <a href="${esc(wiki(item))}"
+ target="_blank"
+ rel="noopener noreferrer">
+ ${esc(item.title||item.name)}
+ </a>
+
+ <br><small>
+ Ilość: ${num(item.min)} – ${num(item.max)}
+ <br>Wartość sprzedaży: ${num(item.value_sell)} GP
+ <br>Szansa (źródło): ${calcChance(item.chance)}
+ </small>
+ </div>
+ </div>
+ `).join(""):"Brak danych o loocie"}
+
+ </details>`;
+};
+
+function lootCalculatorHTML(){
+
+ const list=monsters
+ .filter(m=>Array.isArray(m.loot)&&m.loot.length)
+ .sort((a,b)=>a.name.localeCompare(b.name));
+
+ return `
+ <h2>💰 Loot Calculator</h2>
+
+ <div class="calc-panel">
+
+ <h3>Oblicz szacunkową wartość lootu</h3>
+
+ <div class="calc-field">
+ <label>Wybierz potwora</label>
+
+ <select id="loot-monster">
+ ${list.map(m=>`
+ <option value="${esc(m.name)}"
+ ${m.name===calcMonster?"selected":""}>
+ ${esc(m.title||m.name)}
+ </option>
+ `).join("")}
+ </select>
+ </div>
+
+ <div class="calc-grid">
+
+ ${calcField("loot-kills","Liczba potworów",100)}
+
+ ${calcField("loot-bonus","Mnożnik lootu",1,0.1)}
+
+ </div>
+
+ <div class="notice">
+ Wynik jest szacunkiem. Kalkulator zakłada,
+ że wartości szans w bazie są procentami.
+ Jednostka źródłowa nie została jeszcze potwierdzona.
+ Ceny pochodzą z bazy, a nie z aktualnego Market.
+ </div>
+
+ <button class="calc-button" data-calc="loot">
+ OBLICZ LOOT
+ </button>
+
+ <div id="loot-result"></div>
+
+ </div>`;
+}
+
+function calculateLoot(){
+
+ const name=$("loot-monster").value;
+ calcMonster=name;
+
+ const monster=monsters.find(m=>m.name===name);
+
+ if(!monster){
+ $("loot-result").textContent="Nie znaleziono potwora.";
+ return;
+ }
+
+ const count=calcValue("loot-kills");
+ const bonus=calcValue("loot-bonus");
+
+ let total=0;
+ let skipped=0;
+
+ const results=(monster.loot||[]).map(item=>{
+
+ if(item.chance==null||item.chance===""||
+ item.value_sell==null||
+ item.min==null||item.max==null){
+ skipped++;
+ return null;
+ }
+
+ const chance=Number(item.chance);
+ const min=Number(item.min);
+ const max=Number(item.max);
+ const price=Number(item.value_sell);
+
+ if(![chance,min,max,price].every(Number.isFinite)||
+ chance<0||chance>100||min<0||max<1||
+ max<min||price<0){
+ skipped++;
+ return null;
+ }
+
+ const average=(Math.max(1,min)+max)/2;
+
+ const quantity=count*(chance/100)*average*bonus;
+
+ const value=quantity*price;
+
+ total+=value;
+
+ return {
+ item,
+ chance,
+ quantity,
+ value
+ };
+
+ }).filter(Boolean).sort((a,b)=>b.value-a.value);
+
+ $("loot-result").innerHTML=`
+
+ <div class="calc-result">
+
+ <small>Szacunkowa wartość całego lootu</small>
+
+ <strong>${calcNumber(total)} GP</strong>
+
+ <p>Potwór: ${esc(monster.title||monster.name)}</p>
+
+ <p>Liczba potworów: ${calcNumber(count)}</p>
+
+ <p>Loot na potwora:
+ ${calcNumber(count?total/count:0)} GP</p>
+
+ <small>Pominięte rekordy: ${skipped}</small>
+
+ </div>
+
+ <div class="calc-loot">
+
+ <table>
+
+ <thead>
+ <tr>
+ <th>Przedmiot</th>
+ <th>Szansa*</th>
+ <th>Ilość</th>
+ <th>Wartość</th>
+ </tr>
+ </thead>
+
+ <tbody>
+
+ ${results.map(r=>`
+
+ <tr>
+
+ <td>
+ <div class="calc-name">
+ ${image(r.item.image_url,"item-sprite")}
+ ${esc(r.item.title||r.item.name)}
+ </div>
+ </td>
+
+ <td>${calcNumber(r.chance)}%</td>
+
+ <td>${calcNumber(r.quantity)}</td>
+
+ <td>${calcNumber(r.value)} GP</td>
+
+ </tr>
+
+ `).join("")}
+
+ </tbody>
+
+ </table>
+
+ </div>
+
+ <p class="calc-note">
+ * Założona jednostka procentowa.
+ Ilości są wartościami oczekiwanymi.
+ Średnia ilość przedmiotów jest szacowana
+ na podstawie minimum i maksimum.
+ Rzeczywisty loot może być inny.
+ </p>`;
+}
+
+function profitCalculatorHTML(){
+
+ return `
+
+ <h2>📈 Profit Calculator</h2>
+
+ <div class="calc-panel">
+
+ <h3>Oblicz zarobek z hunta</h3>
+
+ <div class="calc-grid">
+
+ ${calcField("profit-loot","Całkowity loot (GP)",500000)}
+
+ ${calcField("profit-supplies","Supplies (GP)",150000)}
+
+ ${calcField("profit-other","Dodatkowe koszty (GP)",0)}
+
+ ${calcField("profit-hours","Czas hunta (godziny)",1,0.1)}
+
+ ${calcField("profit-players","Liczba graczy",1)}
+
+ </div>
+
+ <button class="calc-button" data-calc="profit">
+ OBLICZ PROFIT
+ </button>
+
+ <div id="profit-result"></div>
+
+ </div>`;
+}
+
+function calculateProfit(){
+
+ const loot=calcValue("profit-loot");
+ const supplies=calcValue("profit-supplies");
+ const other=calcValue("profit-other");
+ const hours=calcValue("profit-hours");
+ const players=Math.max(1,Math.floor(calcValue("profit-players")));
+
+ if(hours<=0){
+ alert("Podaj czas hunta większy od zera.");
+ return;
+ }
+
+ const costs=supplies+other;
+ const profit=loot-costs;
+ const hourly=profit/hours;
+ const playerProfit=profit/players;
+
+ $("profit-result").innerHTML=`
+
+ <div class="calc-result">
+
+ <small>Całkowity profit</small>
+
+ <strong class="${profit<0?"calc-negative":""}">
+ ${calcNumber(profit)} GP
+ </strong>
+
+ <p>💰 Całkowity loot: ${calcNumber(loot)} GP</p>
+
+ <p>📦 Koszty: ${calcNumber(costs)} GP</p>
+
+ <p>⏱️ Profit/h: ${calcNumber(hourly)} GP</p>
+
+ <p>👤 Profit na gracza:
+ ${calcNumber(playerProfit)} GP</p>
+
+ <p>👤 Profit/h na gracza:
+ ${calcNumber(playerProfit/hours)} GP</p>
+
+ <small>Podział po równo pomiędzy graczy.</small>
+
+ </div>`;
+}
+
+function totalLevelExp(level){
+
+ const l=Math.max(1,Math.floor(level));
+
+ return Math.max(0,Math.round(
+ (50/3)*(l*l*l-6*l*l+17*l-12)
+ ));
+
+}
+
+function expCalculatorHTML(){
+
+ return `
+
+ <h2>⭐ EXP Calculator</h2>
+
+ <div class="calc-panel">
+
+ <h3>Zaplanuj zdobywanie poziomów</h3>
+
+ <div class="calc-grid">
+
+ ${calcField("exp-level","Aktualny level",500)}
+
+ ${calcField("exp-target","Docelowy level",600)}
+
+ ${calcField("exp-current","EXP zdobyty na obecnym levelu",0)}
+
+ ${calcField("exp-hour","Rzeczywisty EXP/h",5000000)}
+
+ ${calcField("exp-daily","Godziny gry dziennie",2,0.1)}
+
+ </div>
+
+ <button class="calc-button" data-calc="exp">
+ OBLICZ CZAS
+ </button>
+
+ <div id="exp-result"></div>
+
+ <p class="calc-note">
+ Kalkulator korzysta ze standardowego wzoru
+ doświadczenia Tibii. Podaj rzeczywisty EXP/h
+ uwzględniający używane bonusy.
+ Serwery OTS mogą stosować inne zasady.
+ </p>
+
+ </div>`;
+}
+
+function calculateExp(){
+
+ const current=Math.floor(calcValue("exp-level"));
+ const target=Math.floor(calcValue("exp-target"));
+ const gained=calcValue("exp-current");
+ const hourly=calcValue("exp-hour");
+ const daily=calcValue("exp-daily");
+
+ if(current<1||target<=current){
+ alert("Docelowy level musi być większy od aktualnego.");
+ return;
+ }
+
+ if(hourly<=0||daily<=0||daily>24){
+ alert("Sprawdź EXP/h i liczbę godzin dziennie.");
+ return;
+ }
+
+ const levelGap=
+ totalLevelExp(current+1)-totalLevelExp(current);
+
+ if(gained>=levelGap){
+ alert("EXP obecnego poziomu jest zbyt duży.");
+ return;
+ }
+
+ const needed=Math.max(0,
+ totalLevelExp(target)-
+ totalLevelExp(current)-gained
+ );
+
+ const hours=needed/hourly;
+ const days=hours/daily;
+
+ $("exp-result").innerHTML=`
+
+ <div class="calc-result">
+
+ <small>Potrzebne doświadczenie</small>
+
+ <strong>${calcNumber(needed)} EXP</strong>
+
+ <p>⭐ Level: ${current} → ${target}</p>
+
+ <p>📈 EXP/h: ${calcNumber(hourly)}</p>
+
+ <p>⏱️ Łączny czas: ${calcNumber(hours)} godzin</p>
+
+ <p>📅 Liczba dni: ${calcNumber(days)}</p>
+
+ <p>🎯 EXP dziennie:
+ ${calcNumber(hourly*daily)}</p>
+
+ <small>Wynik zakłada stałe tempo zdobywania EXP.</small>
+
+ </div>`;
+}
+
+const oldRender=render;
+
+render=function(){
+
+ if(["lootcalc","profitcalc","expcalc"].includes(page)){
+
+ renderNav();
+
+ $("more").hidden=true;
+
+ if(page==="lootcalc"){
+ $("view").innerHTML=lootCalculatorHTML();
+ }
+
+ if(page==="profitcalc"){
+ $("view").innerHTML=profitCalculatorHTML();
+ }
+
+ if(page==="expcalc"){
+ $("view").innerHTML=expCalculatorHTML();
+ }
+
+ return;
+
+ }
+
+ oldRender();
+
+};
+
+document.addEventListener("click",e=>{
+
+ const button=e.target.closest("button");
+
+ if(!button)return;
+
+ if(button.dataset.lootcalc){
+
+ calcMonster=button.dataset.lootcalc;
+
+ openPage("lootcalc");
+
+ return;
+
+ }
+
+ const action=button.dataset.calc;
+
+ if(action==="loot")calculateLoot();
+
+ if(action==="profit")calculateProfit();
+
+ if(action==="exp")calculateExp();
+
+});
+
+renderNav();
+
+if(monsters.length){
+ render();
+}
+
 </script>
 </body>
 </html>
