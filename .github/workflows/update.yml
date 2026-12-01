@@ -1,4 +1,3 @@
-
 name: Update Tibia Monsters
 
 on:
@@ -29,11 +28,12 @@ jobs:
       - name: Download database
         run: python -m tibiawikisql generate
 
-      - name: Export monsters
+      - name: Export monsters and bestiary
         run: |
           python <<'PY'
           import sqlite3
           import json
+          from urllib.parse import quote
 
           conn = sqlite3.connect("tibiawiki.db")
           conn.row_factory = sqlite3.Row
@@ -41,6 +41,7 @@ jobs:
           rows = conn.execute("""
               SELECT
                   name,
+                  title,
                   hitpoints AS hp,
                   experience AS exp,
                   modifier_physical AS physical,
@@ -49,20 +50,84 @@ jobs:
                   modifier_earth AS earth,
                   modifier_energy AS energy,
                   modifier_holy AS holy,
-                  modifier_death AS death
+                  modifier_death AS death,
+                  bestiary_level,
+                  bestiary_class,
+                  bestiary_occurrence
               FROM creature
               ORDER BY name
           """).fetchall()
 
-          monsters = [dict(row) for row in rows]
+          bestiary = {
+              "harmless": (5, 10, 25, 1),
+              "trivial": (10, 100, 250, 5),
+              "easy": (25, 250, 500, 15),
+              "medium": (50, 500, 1000, 25),
+              "hard": (100, 1000, 2500, 50),
+              "challenging": (200, 2000, 5000, 100)
+          }
+
+          monsters = []
+
+          for row in rows:
+              monster = dict(row)
+
+              level = str(
+                  monster.get("bestiary_level") or ""
+              ).strip().lower()
+
+              rarity = str(
+                  monster.get("bestiary_occurrence") or ""
+              ).strip().lower()
+
+              monster["bestiary_kills"] = None
+              monster["charm_points"] = None
+              monster["bestiary_stages"] = []
+
+              if level in bestiary:
+                  first, second, total, points = bestiary[level]
+
+                  if rarity == "very rare":
+                      first, second, total = 2, 3, 5
+                      points = 5 if level == "harmless" else points * 2
+
+                  monster["bestiary_kills"] = total
+                  monster["charm_points"] = points
+                  monster["bestiary_stages"] = [
+                      first, second, total
+                  ]
+
+              title = monster.get("title") or monster["name"]
+
+              monster["wiki_url"] = (
+                  "https://tibia.fandom.com/wiki/"
+                  + quote(title.replace(" ", "_"))
+              )
+
+              monsters.append(monster)
 
           if not monsters:
               raise RuntimeError("Empty database")
 
-          with open("monsters.json", "w", encoding="utf-8") as f:
-              json.dump(monsters, f, ensure_ascii=False, indent=2)
+          count = sum(
+              m["bestiary_kills"] is not None
+              for m in monsters
+          )
 
-          print(f"Imported {len(monsters)} monsters")
+          if count == 0:
+              raise RuntimeError("No bestiary data found")
+
+          with open("monsters.json", "w", encoding="utf-8") as f:
+              json.dump(
+                  monsters,
+                  f,
+                  ensure_ascii=False,
+                  indent=2
+              )
+
+          print(f"Imported monsters: {len(monsters)}")
+          print(f"Bestiary creatures: {count}")
+
           conn.close()
           PY
 
@@ -72,6 +137,6 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add monsters.json
           if ! git diff --cached --quiet; then
-            git commit -m "Update monster database"
+            git commit -m "Update monsters and bestiary"
             git push
           fi
