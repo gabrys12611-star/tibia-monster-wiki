@@ -8,6 +8,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: tibia-monsters-update
+  cancel-in-progress: false
+
 jobs:
   update:
     runs-on: ubuntu-latest
@@ -16,6 +20,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Setup Python
         uses: actions/setup-python@v5
@@ -28,42 +34,34 @@ jobs:
       - name: Download database
         run: python -m tibiawikisql generate
 
-      - name: Export monsters and bestiary
+      - name: Export monsters and sprites
         run: |
           python <<'PY'
           import sqlite3
           import json
+          from pathlib import Path
           from urllib.parse import quote
 
           conn = sqlite3.connect("tibiawiki.db")
           conn.row_factory = sqlite3.Row
-          print("CREATURE DATABASE COLUMNS:")
 
-          for column in conn.execute(
-              "PRAGMA table_info(creature)"
-          ):
-              print(tuple(column))
+          sprites = Path("sprites")
+          sprites.mkdir(exist_ok=True)
 
-          print("DRAGON DATA:")
-
-          dragon = conn.execute(
-              "SELECT * FROM creature WHERE lower(name) = 'dragon'"
-          ).fetchone()
-
-          if dragon:
-              for key in dragon.keys():
-                  value = dragon[key]
-
-                  if isinstance(value, bytes):
-                      print(key, "BINARY IMAGE", len(value))
-                  else:
-                      print(key, str(value)[:200])
           rows = conn.execute("""
               SELECT
+                  article_id,
                   name,
                   title,
                   hitpoints AS hp,
                   experience AS exp,
+                  armor,
+                  mitigation,
+                  speed,
+                  location,
+                  creature_class,
+                  bosstiary_class,
+                  is_boss,
                   modifier_physical AS physical,
                   modifier_fire AS fire,
                   modifier_ice AS ice,
@@ -73,7 +71,8 @@ jobs:
                   modifier_death AS death,
                   bestiary_level,
                   bestiary_class,
-                  bestiary_occurrence
+                  bestiary_occurrence,
+                  image
               FROM creature
               ORDER BY name
           """).fetchall()
@@ -88,9 +87,38 @@ jobs:
           }
 
           monsters = []
+          image_count = 0
+          missing_count = 0
 
           for row in rows:
               monster = dict(row)
+              image = monster.pop("image", None)
+
+              monster["image_url"] = None
+
+              if isinstance(image, bytes) and image:
+                  extension = None
+
+                  if image.startswith((b"GIF87a", b"GIF89a")):
+                      extension = "gif"
+                  elif image.startswith(b"\x89PNG\r\n\x1a\n"):
+                      extension = "png"
+                  elif image.startswith(b"\xff\xd8\xff"):
+                      extension = "jpg"
+                  elif image[:4] == b"RIFF" and image[8:12] == b"WEBP":
+                      extension = "webp"
+
+                  if extension:
+                      filename = f'{monster["article_id"]}.{extension}'
+                      path = sprites / filename
+                      path.write_bytes(image)
+
+                      monster["image_url"] = f"sprites/{filename}"
+                      image_count += 1
+                  else:
+                      missing_count += 1
+              else:
+                  missing_count += 1
 
               level = str(
                   monster.get("bestiary_level") or ""
@@ -129,13 +157,8 @@ jobs:
           if not monsters:
               raise RuntimeError("Empty database")
 
-          count = sum(
-              m["bestiary_kills"] is not None
-              for m in monsters
-          )
-
-          if count == 0:
-              raise RuntimeError("No bestiary data found")
+          if image_count == 0:
+              raise RuntimeError("No supported images found")
 
           with open("monsters.json", "w", encoding="utf-8") as f:
               json.dump(
@@ -146,18 +169,21 @@ jobs:
               )
 
           print(f"Imported monsters: {len(monsters)}")
-          print(f"Bestiary creatures: {count}")
+          print(f"Exported images: {image_count}")
+          print(f"Missing or unsupported images: {missing_count}")
 
           conn.close()
           PY
 
-      - name: Save database
+      - name: Save database and sprites
         run: |
           git config user.name "Tibia Monster Bot"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add monsters.json
+
+          git add monsters.json sprites/
+
           if ! git diff --cached --quiet; then
-            git commit -m "Update monsters and bestiary"
+            git commit -m "Update monsters and original sprites"
             git pull --rebase origin main
             git push
           fi
