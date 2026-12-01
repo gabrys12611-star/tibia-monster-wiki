@@ -33,46 +33,234 @@ jobs:
 
       - name: Download database
         run: python -m tibiawikisql generate
-      - name: Analyze database structure
-        run: |
-          python <<'PY'
-          import sqlite3
 
-          conn = sqlite3.connect("tibiawiki.db")
-
-          tables = conn.execute(
-              "SELECT name FROM sqlite_master WHERE type='table' ORDER BY name"
-          ).fetchall()
-
-          for (table,) in tables:
-              print("\n" + "=" * 50)
-              print("TABLE:", table)
-              print("=" * 50)
-
-              safe = table.replace('"', '""')
-
-              columns = conn.execute(
-                  f'PRAGMA table_info("{safe}")'
-              ).fetchall()
-
-              for column in columns:
-                  print(column[1], column[2])
-
-          conn.close()
-          PY
-      - name: Export monsters and sprites
+      - name: Export Premium 4.0 Database
         run: |
           python <<'PY'
           import sqlite3
           import json
           from pathlib import Path
           from urllib.parse import quote
+          from collections import defaultdict
+          from datetime import datetime, timezone
 
           conn = sqlite3.connect("tibiawiki.db")
           conn.row_factory = sqlite3.Row
 
-          sprites = Path("sprites")
-          sprites.mkdir(exist_ok=True)
+          for folder in ["sprites", "items", "charms"]:
+              Path(folder).mkdir(exist_ok=True)
+
+          def export_image(image, folder, article_id):
+              if not isinstance(image, bytes) or not image:
+                  return None
+
+              extension = None
+
+              if image.startswith((b"GIF87a", b"GIF89a")):
+                  extension = "gif"
+              elif image.startswith(b"\x89PNG\r\n\x1a\n"):
+                  extension = "png"
+              elif image.startswith(b"\xff\xd8\xff"):
+                  extension = "jpg"
+              elif image[:4] == b"RIFF" and image[8:12] == b"WEBP":
+                  extension = "webp"
+
+              if not extension:
+                  return None
+
+              filename = f"{article_id}.{extension}"
+              path = Path(folder) / filename
+              path.write_bytes(image)
+
+              return f"{folder}/{filename}"
+
+          def save_json(filename, data):
+              with open(filename, "w", encoding="utf-8") as f:
+                  json.dump(
+                      data,
+                      f,
+                      ensure_ascii=False,
+                      indent=2
+                  )
+
+          def wiki_url(title):
+              return (
+                  "https://tibia.fandom.com/wiki/"
+                  + quote(str(title).replace(" ", "_"))
+              )
+
+          print("START PREMIUM 4.0 EXPORT")
+
+          # ITEM ATTRIBUTES
+
+          attributes = defaultdict(dict)
+
+          for row in conn.execute("""
+              SELECT item_id, name, value
+              FROM item_attribute
+          """):
+              attributes[row["item_id"]][row["name"]] = row["value"]
+
+          # ITEMS DATABASE
+
+          items = []
+          item_lookup = {}
+
+          item_rows = conn.execute("""
+              SELECT
+                  article_id,
+                  title,
+                  name,
+                  actual_name,
+                  is_marketable,
+                  is_stackable,
+                  value_sell,
+                  value_buy,
+                  weight,
+                  item_class,
+                  item_type,
+                  type_secondary,
+                  flavor_text,
+                  client_id,
+                  image
+              FROM item
+              ORDER BY name
+          """)
+
+          for row in item_rows:
+              item = dict(row)
+              image = item.pop("image", None)
+
+              item["image_url"] = export_image(
+                  image,
+                  "items",
+                  item["article_id"]
+              )
+
+              item["attributes"] = attributes.get(
+                  item["article_id"], {}
+              )
+
+              item["wiki_url"] = wiki_url(
+                  item["title"] or item["name"]
+              )
+
+              items.append(item)
+              item_lookup[item["article_id"]] = item
+
+          if not items:
+              raise RuntimeError("Items database is empty")
+
+          print(f"Imported items: {len(items)}")
+
+          # CREATURE LOOT
+
+          loot = defaultdict(list)
+          loot_count = 0
+          unresolved_loot = 0
+
+          for row in conn.execute("""
+              SELECT
+                  creature_id,
+                  item_id,
+                  chance,
+                  min,
+                  max
+              FROM creature_drop
+          """):
+
+              item = item_lookup.get(row["item_id"])
+
+              if item is None:
+                  unresolved_loot += 1
+                  continue
+
+              loot[row["creature_id"]].append({
+                  "item_id": row["item_id"],
+                  "name": item["name"],
+                  "title": item["title"],
+                  "image_url": item["image_url"],
+                  "chance": row["chance"],
+                  "min": row["min"],
+                  "max": row["max"],
+                  "value_sell": item["value_sell"],
+                  "value_buy": item["value_buy"],
+                  "wiki_url": item["wiki_url"]
+              })
+
+              loot_count += 1
+
+          if loot_count == 0:
+              raise RuntimeError("No matching loot records")
+
+          print(f"Imported loot records: {loot_count}")
+          print(f"Unresolved loot records: {unresolved_loot}")
+
+          # MAX DAMAGE DATABASE
+
+          damage = {}
+
+          for row in conn.execute("""
+              SELECT *
+              FROM creature_max_damage
+          """):
+              data = dict(row)
+              creature_id = data.pop("creature_id")
+              damage[creature_id] = data
+
+          print(f"Damage records: {len(damage)}")
+
+          # CHARMS DATABASE
+
+          charms = []
+
+          for row in conn.execute("""
+              SELECT
+                  article_id,
+                  title,
+                  name,
+                  type,
+                  effect,
+                  cost,
+                  image
+              FROM charm
+              ORDER BY name
+          """):
+
+              charm = dict(row)
+              image = charm.pop("image", None)
+
+              charm["image_url"] = export_image(
+                  image,
+                  "charms",
+                  charm["article_id"]
+              )
+
+              charm["wiki_url"] = wiki_url(
+                  charm["title"] or charm["name"]
+              )
+
+              charms.append(charm)
+
+          print(f"Imported charms: {len(charms)}")
+
+          # BESTIARY SETTINGS
+          # Existing values retained for compatibility
+
+          bestiary = {
+              "harmless": (5, 10, 25, 1),
+              "trivial": (10, 100, 250, 5),
+              "easy": (25, 250, 500, 15),
+              "medium": (50, 500, 1000, 25),
+              "hard": (100, 1000, 2500, 50),
+              "challenging": (200, 2000, 5000, 100)
+          }
+
+          # MONSTER DATABASE
+
+          monsters = []
+          image_count = 0
+          missing_count = 0
 
           rows = conn.execute("""
               SELECT
@@ -86,8 +274,19 @@ jobs:
                   speed,
                   location,
                   creature_class,
+                  type_primary,
+                  type_secondary,
                   bosstiary_class,
                   is_boss,
+                  cooldown,
+                  runs_at,
+                  summon_cost,
+                  convince_cost,
+                  illusionable,
+                  pushable,
+                  push_objects,
+                  paralysable,
+                  sees_invisible,
                   modifier_physical AS physical,
                   modifier_fire AS fire,
                   modifier_ice AS ice,
@@ -95,56 +294,46 @@ jobs:
                   modifier_energy AS energy,
                   modifier_holy AS holy,
                   modifier_death AS death,
+                  modifier_drown AS drown,
+                  modifier_lifedrain AS lifedrain,
+                  modifier_healing AS healing,
                   bestiary_level,
                   bestiary_class,
                   bestiary_occurrence,
                   image
               FROM creature
               ORDER BY name
-          """).fetchall()
-
-          bestiary = {
-              "harmless": (5, 10, 25, 1),
-              "trivial": (10, 100, 250, 5),
-              "easy": (25, 250, 500, 15),
-              "medium": (50, 500, 1000, 25),
-              "hard": (100, 1000, 2500, 50),
-              "challenging": (200, 2000, 5000, 100)
-          }
-
-          monsters = []
-          image_count = 0
-          missing_count = 0
+          """)
 
           for row in rows:
+
               monster = dict(row)
+              creature_id = monster["article_id"]
+
               image = monster.pop("image", None)
 
-              monster["image_url"] = None
+              monster["image_url"] = export_image(
+                  image,
+                  "sprites",
+                  creature_id
+              )
 
-              if isinstance(image, bytes) and image:
-                  extension = None
-
-                  if image.startswith((b"GIF87a", b"GIF89a")):
-                      extension = "gif"
-                  elif image.startswith(b"\x89PNG\r\n\x1a\n"):
-                      extension = "png"
-                  elif image.startswith(b"\xff\xd8\xff"):
-                      extension = "jpg"
-                  elif image[:4] == b"RIFF" and image[8:12] == b"WEBP":
-                      extension = "webp"
-
-                  if extension:
-                      filename = f'{monster["article_id"]}.{extension}'
-                      path = sprites / filename
-                      path.write_bytes(image)
-
-                      monster["image_url"] = f"sprites/{filename}"
-                      image_count += 1
-                  else:
-                      missing_count += 1
+              if monster["image_url"]:
+                  image_count += 1
               else:
                   missing_count += 1
+
+              monster["loot"] = loot.get(
+                  creature_id, []
+              )
+
+              monster["max_damage"] = damage.get(
+                  creature_id, {}
+              )
+
+              monster["loot_count"] = len(
+                  monster["loot"]
+              )
 
               level = str(
                   monster.get("bestiary_level") or ""
@@ -159,6 +348,7 @@ jobs:
               monster["bestiary_stages"] = []
 
               if level in bestiary:
+
                   first, second, total, points = bestiary[level]
 
                   if rarity == "very rare":
@@ -167,49 +357,95 @@ jobs:
 
                   monster["bestiary_kills"] = total
                   monster["charm_points"] = points
+
                   monster["bestiary_stages"] = [
-                      first, second, total
+                      first,
+                      second,
+                      total
                   ]
 
-              title = monster.get("title") or monster["name"]
-
-              monster["wiki_url"] = (
-                  "https://tibia.fandom.com/wiki/"
-                  + quote(title.replace(" ", "_"))
+              monster["wiki_url"] = wiki_url(
+                  monster["title"] or monster["name"]
               )
 
               monsters.append(monster)
 
           if not monsters:
-              raise RuntimeError("Empty database")
+              raise RuntimeError("Monster database is empty")
 
           if image_count == 0:
-              raise RuntimeError("No supported images found")
+              raise RuntimeError("No monster images exported")
 
-          with open("monsters.json", "w", encoding="utf-8") as f:
-              json.dump(
-                  monsters,
-                  f,
-                  ensure_ascii=False,
-                  indent=2
-              )
+          # SAVE DATABASES
 
+          save_json("monsters.json", monsters)
+          save_json("items.json", items)
+          save_json("charms.json", charms)
+
+          item_images = sum(
+              1 for item in items if item["image_url"]
+          )
+
+          charm_images = sum(
+              1 for charm in charms if charm["image_url"]
+          )
+
+          metadata = {
+              "version": "4.0",
+              "updated": datetime.now(timezone.utc).isoformat(),
+              "monsters": len(monsters),
+              "monster_images": image_count,
+              "missing_monster_images": missing_count,
+              "items": len(items),
+              "item_images": item_images,
+              "loot_records": loot_count,
+              "unresolved_loot_records": unresolved_loot,
+              "damage_records": len(damage),
+              "charms": len(charms),
+              "charm_images": charm_images,
+              "bestiary": sum(
+                  1 for m in monsters
+                  if m["bestiary_kills"]
+              ),
+              "loot_chance_unit": None
+          }
+
+          save_json("database_info.json", metadata)
+
+          print("")
+          print("=" * 50)
+          print("PREMIUM 4.0 EXPORT COMPLETE")
+          print("=" * 50)
           print(f"Imported monsters: {len(monsters)}")
-          print(f"Exported images: {image_count}")
-          print(f"Missing or unsupported images: {missing_count}")
+          print(f"Monster images: {image_count}")
+          print(f"Missing monster images: {missing_count}")
+          print(f"Imported items: {len(items)}")
+          print(f"Item images: {item_images}")
+          print(f"Loot records: {loot_count}")
+          print(f"Unresolved loot: {unresolved_loot}")
+          print(f"Damage records: {len(damage)}")
+          print(f"Charms: {len(charms)}")
+          print(f"Charm images: {charm_images}")
+          print("=" * 50)
 
           conn.close()
           PY
 
-      - name: Save database and sprites
+      - name: Save Premium 4.0 Database
         run: |
           git config user.name "Tibia Monster Bot"
           git config user.email "github-actions[bot]@users.noreply.github.com"
 
-          git add monsters.json sprites/
+          git add monsters.json
+          git add items.json
+          git add charms.json
+          git add database_info.json
+          git add sprites/
+          git add items/
+          git add charms/
 
           if ! git diff --cached --quiet; then
-            git commit -m "Update monsters and original sprites"
+            git commit -m "Update Premium 4.0 monster loot and item database"
             git pull --rebase origin main
             git push
           fi
