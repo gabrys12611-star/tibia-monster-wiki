@@ -1,0 +1,16 @@
+{
+  "version": "4.0",
+  "updated": "2026-12-01T10:49:21.200244+00:00",
+  "monsters": 2212,
+  "monster_images": 2212,
+  "missing_monster_images": 0,
+  "items": 9889,
+  "item_images": 9887,
+  "loot_records": 19572,
+  "unresolved_loot_records": 0,
+  "damage_records": 1417,
+  "charms": 25,
+  "charm_images": 25,
+  "bestiary": 845,
+  "loot_chance_unit": null
+}
