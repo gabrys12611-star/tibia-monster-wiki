@@ -1,0 +1,1231 @@
+{
+  "schema_version": 1,
+  "source": "items(1).json",
+  "note": "Material associations only; quantities, effects and fees not verified.",
+  "imbuements": [
+    {
+      "name": "Basic Bash",
+      "materials": [
+        {
+          "name": "Cyclops Toe",
+          "article_id": 42018,
+          "image_url": "items/42018.webp",
+          "quantity": null
+        }
+      ]
+    },
+    {
+      "name": "Basic Blockade",
+      "materials": [
+        {
+          "name": "Piece of Scarab Shell",
+          "article_id": 41924,
+          "image_url": "items/41924.webp",
+          "quantity": null
+        }
+      ]
+    },
+    {
+      "name": "Basic Chop",
+      "materials": [
+        {
+          "name": "Orc Tooth",
+          "article_id": 41706,
+          "image_url": "items/41706.webp",
+          "quantity": null
+        }
+      ]
+    },
+    {
+      "name": "Basic Cloud Fabric",
+      "materials": [
+        {
+          "name": "Wyvern Talisman",
+          "article_id": 41955,
+          "image_url": "items/41955.webp",
+          "quantity": null
+        }
+      ]
+    },
+    {
+      "name": "Basic Demon Presence",
+      "materials": [
+        {
+          "name": "Cultish Robe",
+          "article_id": 41902,
+          "image_url": "items/41902.webp",
+          "quantity": null
+        }
+      ]
+    },
+    {
+      "name": "Basic Dragon Hide",
+      "materials": [
+        {
+          "name": "Green Dragon Leather",
+          "article_id": 8517,
+          "image_url": "items/8517.webp",
+          "quantity": null
+        }
+      ]
+    },
+    {
+      "name": "Basic Electrify",
+      "materials": [
+        {
+          "name": "Rorc Feather",
+          "article_id": 64365,
+          "image_url": "items/64365.webp",
+          "quantity": null
+        }
+      ]
+    },
+    {
+      "name": "Basic Epiphany",
+      "materials": [
+        {
+          "name": "Elvish Talisman",
+          "article_id": 41906,
+          "image_url": "items/41906.webp",
+          "quantity": null
+        }
+      ]
+    },
+    {
+      "name": "Basic Featherweight",
+      "materials": [
+        {
+          "name": "Fairy Wings",
+          "article_id": 81402,
+          "image_url": "items/81402.webp",
+          "quantity": null
+        }
+      ]
+    },
+    {
+      "name": "Basic Frost",
+      "materials": [
+        {
+          "name": "Frosty Heart",
+          "article_id": 41908,
+          "image_url": "items/41908.webp",
+          "quantity": null
+        }
+      ]
+    },
+    {
+      "name": "Basic Lich Shroud",
+      "materials": [
+        {
+          "name": "Flask of Embalming Fluid",
+          "article_id": 46215,
+          "image_url": "items/46215.webp",
+          "quantity": null
+        }
+      ]
+    },
+    {
+      "name": "Basic Precision",
+      "materials": [
+        {
+          "name": "Elven Scouting Glass",
+          "article_id": 46214,
+          "image_url": "items/46214.webp",
+          "quantity": null
+        }
+      ]
+    },
+    {
+      "name": "Basic Punch",
+      "materials": [
+        {
+          "name": "Tarantula Egg",
+          "article_id": 41817,
+          "image_url": "items/41817.webp",
+          "quantity": null
+        }
+      ]
+    },
+    {
+      "name": "Basic Quara Scale",
+      "materials": [
+        {
+          "name": "Winter Wolf Fur",
+          "article_id": 41951,
+          "image_url": "items/41951.webp",
+          "quantity": null
+        }
+      ]
+    },
+    {
+      "name": "Basic Reap",
+      "materials": [
+        {
+          "name": "Pile of Grave Earth",
+          "article_id": 46245,
+          "image_url": "items/46245.webp",
+          "quantity": null
+        }
+      ]
+    },
+    {
+      "name": "Basic Scorch",
+      "materials": [
+        {
+          "name": "Fiery Heart",
+          "article_id": 41907,
+          "image_url": "items/41907.webp",
+          "quantity": null
+        }
+      ]
+    },
+    {
+      "name": "Basic Slash",
+      "materials": [
+        {
+          "name": "Lion's Mane",
+          "article_id": 41920,
+          "image_url": "items/41920.webp",
+          "quantity": null
+        }
+      ]
+    },
+    {
+      "name": "Basic Snake Skin",
+      "materials": [
+        {
+          "name": "Piece of Swampling Wood",
+          "article_id": 61749,
+          "image_url": "items/61749.webp",
+          "quantity": null
+        }
+      ]
+    },
+    {
+      "name": "Basic Strike",
+      "materials": [
+        {
+          "name": "Protective Charm",
+          "article_id": 46247,
+          "image_url": "items/46247.webp",
+          "quantity": null
+        }
+      ]
+    },
+    {
+      "name": "Basic Swiftness",
+      "materials": [
+        {
+          "name": "Damselfly Wing",
+          "article_id": 61745,
+          "image_url": "items/61745.webp",
+          "quantity": null
+        }
+      ]
+    },
+    {
+      "name": "Basic Vampirism",
+      "materials": [
+        {
+          "name": "Vampire Teeth",
+          "article_id": 41933,
+          "image_url": "items/41933.webp",
+          "quantity": null
+        }
+      ]
+    },
+    {
+      "name": "Basic Venom",
+      "materials": [
+        {
+          "name": "Swamp Grass",
+          "article_id": 41940,
+          "image_url": "items/41940.webp",
+          "quantity": null
+        }
+      ]
+    },
+    {
+      "name": "Basic Vibrancy",
+      "materials": [
+        {
+          "name": "Wereboar Hooves",
+          "article_id": 75080,
+          "image_url": "items/75080.webp",
+          "quantity": null
+        }
+      ]
+    },
+    {
+      "name": "Basic Void",
+      "materials": [
+        {
+          "name": "Rope Belt",
+          "article_id": 46259,
+          "image_url": "items/46259.webp",
+          "quantity": null
+        }
+      ]
+    },
+    {
+      "name": "Intricate Bash",
+      "materials": [
+        {
+          "name": "Cyclops Toe",
+          "article_id": 42018,
+          "image_url": "items/42018.webp",
+          "quantity": null
+        },
+        {
+          "name": "Ogre Nose Ring",
+          "article_id": 76957,
+          "image_url": "items/76957.webp",
+          "quantity": null
+        }
+      ]
+    },
+    {
+      "name": "Intricate Blockade",
+      "materials": [
+        {
+          "name": "Brimstone Shell",
+          "article_id": 46531,
+          "image_url": "items/46531.webp",
+          "quantity": null
+        },
+        {
+          "name": "Piece of Scarab Shell",
+          "article_id": 41924,
+          "image_url": "items/41924.webp",
+          "quantity": null
+        }
+      ]
+    },
+    {
+      "name": "Intricate Chop",
+      "materials": [
+        {
+          "name": "Battle Stone",
+          "article_id": 46199,
+          "image_url": "items/46199.webp",
+          "quantity": null
+        },
+        {
+          "name": "Orc Tooth",
+          "article_id": 41706,
+          "image_url": "items/41706.webp",
+          "quantity": null
+        }
+      ]
+    },
+    {
+      "name": "Intricate Cloud Fabric",
+      "materials": [
+        {
+          "name": "Crawler Head Plating",
+          "article_id": 56927,
+          "image_url": "items/56927.webp",
+          "quantity": null
+        },
+        {
+          "name": "Wyvern Talisman",
+          "article_id": 41955,
+          "image_url": "items/41955.webp",
+          "quantity": null
+        }
+      ]
+    },
+    {
+      "name": "Intricate Demon Presence",
+      "materials": [
+        {
+          "name": "Cultish Mask",
+          "article_id": 41901,
+          "image_url": "items/41901.webp",
+          "quantity": null
+        },
+        {
+          "name": "Cultish Robe",
+          "article_id": 41902,
+          "image_url": "items/41902.webp",
+          "quantity": null
+        }
+      ]
+    },
+    {
+      "name": "Intricate Dragon Hide",
+      "materials": [
+        {
+          "name": "Blazing Bone",
+          "article_id": 59819,
+          "image_url": "items/59819.webp",
+          "quantity": null
+        },
+        {
+          "name": "Green Dragon Leather",
+          "article_id": 8517,
+          "image_url": "items/8517.webp",
+          "quantity": null
+        }
+      ]
+    },
+    {
+      "name": "Intricate Electrify",
+      "materials": [
+        {
+          "name": "Peacock Feather Fan",
+          "article_id": 75041,
+          "image_url": "items/75041.webp",
+          "quantity": null
+        },
+        {
+          "name": "Rorc Feather",
+          "article_id": 64365,
+          "image_url": "items/64365.webp",
+          "quantity": null
+        }
+      ]
+    },
+    {
+      "name": "Intricate Epiphany",
+      "materials": [
+        {
+          "name": "Broken Shamanic Staff",
+          "article_id": 46207,
+          "image_url": "items/46207.webp",
+          "quantity": null
+        },
+        {
+          "name": "Elvish Talisman",
+          "article_id": 41906,
+          "image_url": "items/41906.webp",
+          "quantity": null
+        }
+      ]
+    },
+    {
+      "name": "Intricate Featherweight",
+      "materials": [
+        {
+          "name": "Fairy Wings",
+          "article_id": 81402,
+          "image_url": "items/81402.webp",
+          "quantity": null
+        },
+        {
+          "name": "Little Bowl of Myrrh",
+          "article_id": 81695,
+          "image_url": "items/81695.webp",
+          "quantity": null
+        }
+      ]
+    },
+    {
+      "name": "Intricate Frost",
+      "materials": [
+        {
+          "name": "Frosty Heart",
+          "article_id": 41908,
+          "image_url": "items/41908.webp",
+          "quantity": null
+        },
+        {
+          "name": "Seacrest Hair",
+          "article_id": 69450,
+          "image_url": "items/69450.webp",
+          "quantity": null
+        }
+      ]
+    },
+    {
+      "name": "Intricate Lich Shroud",
+      "materials": [
+        {
+          "name": "Flask of Embalming Fluid",
+          "article_id": 46215,
+          "image_url": "items/46215.webp",
+          "quantity": null
+        },
+        {
+          "name": "Gloom Wolf Fur",
+          "article_id": 75046,
+          "image_url": "items/75046.webp",
+          "quantity": null
+        }
+      ]
+    },
+    {
+      "name": "Intricate Precision",
+      "materials": [
+        {
+          "name": "Elven Hoof",
+          "article_id": 64366,
+          "image_url": "items/64366.webp",
+          "quantity": null
+        },
+        {
+          "name": "Elven Scouting Glass",
+          "article_id": 46214,
+          "image_url": "items/46214.webp",
+          "quantity": null
+        }
+      ]
+    },
+    {
+      "name": "Intricate Punch",
+      "materials": [
+        {
+          "name": "Mantassin Tail",
+          "article_id": 46234,
+          "image_url": "items/46234.webp",
+          "quantity": null
+        },
+        {
+          "name": "Tarantula Egg",
+          "article_id": 41817,
+          "image_url": "items/41817.webp",
+          "quantity": null
+        }
+      ]
+    },
+    {
+      "name": "Intricate Quara Scale",
+      "materials": [
+        {
+          "name": "Thick Fur",
+          "article_id": 41938,
+          "image_url": "items/41938.webp",
+          "quantity": null
+        },
+        {
+          "name": "Winter Wolf Fur",
+          "article_id": 41951,
+          "image_url": "items/41951.webp",
+          "quantity": null
+        }
+      ]
+    },
+    {
+      "name": "Intricate Reap",
+      "materials": [
+        {
+          "name": "Demonic Skeletal Hand",
+          "article_id": 41903,
+          "image_url": "items/41903.webp",
+          "quantity": null
+        },
+        {
+          "name": "Pile of Grave Earth",
+          "article_id": 46245,
+          "image_url": "items/46245.webp",
+          "quantity": null
+        }
+      ]
+    },
+    {
+      "name": "Intricate Scorch",
+      "materials": [
+        {
+          "name": "Fiery Heart",
+          "article_id": 41907,
+          "image_url": "items/41907.webp",
+          "quantity": null
+        },
+        {
+          "name": "Green Dragon Scale",
+          "article_id": 8524,
+          "image_url": "items/8524.webp",
+          "quantity": null
+        }
+      ]
+    },
+    {
+      "name": "Intricate Slash",
+      "materials": [
+        {
+          "name": "Lion's Mane",
+          "article_id": 41920,
+          "image_url": "items/41920.webp",
+          "quantity": null
+        },
+        {
+          "name": "Mooh'tah Shell",
+          "article_id": 67899,
+          "image_url": "items/67899.webp",
+          "quantity": null
+        }
+      ]
+    },
+    {
+      "name": "Intricate Snake Skin",
+      "materials": [
+        {
+          "name": "Piece of Swampling Wood",
+          "article_id": 61749,
+          "image_url": "items/61749.webp",
+          "quantity": null
+        },
+        {
+          "name": "Snake Skin",
+          "article_id": 41826,
+          "image_url": "items/41826.webp",
+          "quantity": null
+        }
+      ]
+    },
+    {
+      "name": "Intricate Strike",
+      "materials": [
+        {
+          "name": "Protective Charm",
+          "article_id": 46247,
+          "image_url": "items/46247.webp",
+          "quantity": null
+        },
+        {
+          "name": "Sabretooth",
+          "article_id": 42021,
+          "image_url": "items/42021.webp",
+          "quantity": null
+        }
+      ]
+    },
+    {
+      "name": "Intricate Swiftness",
+      "materials": [
+        {
+          "name": "Compass",
+          "article_id": 41867,
+          "image_url": "items/41867.webp",
+          "quantity": null
+        },
+        {
+          "name": "Damselfly Wing",
+          "article_id": 61745,
+          "image_url": "items/61745.webp",
+          "quantity": null
+        }
+      ]
+    },
+    {
+      "name": "Intricate Vampirism",
+      "materials": [
+        {
+          "name": "Bloody Pincers",
+          "article_id": 42017,
+          "image_url": "items/42017.webp",
+          "quantity": null
+        },
+        {
+          "name": "Vampire Teeth",
+          "article_id": 41933,
+          "image_url": "items/41933.webp",
+          "quantity": null
+        }
+      ]
+    },
+    {
+      "name": "Intricate Venom",
+      "materials": [
+        {
+          "name": "Poisonous Slime",
+          "article_id": 41927,
+          "image_url": "items/41927.webp",
+          "quantity": null
+        },
+        {
+          "name": "Swamp Grass",
+          "article_id": 41940,
+          "image_url": "items/41940.webp",
+          "quantity": null
+        }
+      ]
+    },
+    {
+      "name": "Intricate Vibrancy",
+      "materials": [
+        {
+          "name": "Crystallized Anger",
+          "article_id": 78175,
+          "image_url": "items/78175.webp",
+          "quantity": null
+        },
+        {
+          "name": "Wereboar Hooves",
+          "article_id": 75080,
+          "image_url": "items/75080.webp",
+          "quantity": null
+        }
+      ]
+    },
+    {
+      "name": "Intricate Void",
+      "materials": [
+        {
+          "name": "Rope Belt",
+          "article_id": 46259,
+          "image_url": "items/46259.webp",
+          "quantity": null
+        },
+        {
+          "name": "Silencer Claws",
+          "article_id": 65936,
+          "image_url": "items/65936.webp",
+          "quantity": null
+        }
+      ]
+    },
+    {
+      "name": "Powerful Bash",
+      "materials": [
+        {
+          "name": "Cyclops Toe",
+          "article_id": 42018,
+          "image_url": "items/42018.webp",
+          "quantity": null
+        },
+        {
+          "name": "Ogre Nose Ring",
+          "article_id": 76957,
+          "image_url": "items/76957.webp",
+          "quantity": null
+        },
+        {
+          "name": "Warmaster's Wristguards",
+          "article_id": 42615,
+          "image_url": "items/42615.webp",
+          "quantity": null
+        }
+      ]
+    },
+    {
+      "name": "Powerful Blockade",
+      "materials": [
+        {
+          "name": "Brimstone Shell",
+          "article_id": 46531,
+          "image_url": "items/46531.webp",
+          "quantity": null
+        },
+        {
+          "name": "Frazzle Skin",
+          "article_id": 65934,
+          "image_url": "items/65934.webp",
+          "quantity": null
+        },
+        {
+          "name": "Piece of Scarab Shell",
+          "article_id": 41924,
+          "image_url": "items/41924.webp",
+          "quantity": null
+        }
+      ]
+    },
+    {
+      "name": "Powerful Chop",
+      "materials": [
+        {
+          "name": "Battle Stone",
+          "article_id": 46199,
+          "image_url": "items/46199.webp",
+          "quantity": null
+        },
+        {
+          "name": "Moohtant Horn",
+          "article_id": 67895,
+          "image_url": "items/67895.webp",
+          "quantity": null
+        },
+        {
+          "name": "Orc Tooth",
+          "article_id": 41706,
+          "image_url": "items/41706.webp",
+          "quantity": null
+        }
+      ]
+    },
+    {
+      "name": "Powerful Cloud Fabric",
+      "materials": [
+        {
+          "name": "Crawler Head Plating",
+          "article_id": 56927,
+          "image_url": "items/56927.webp",
+          "quantity": null
+        },
+        {
+          "name": "Wyrm Scale",
+          "article_id": 41954,
+          "image_url": "items/41954.webp",
+          "quantity": null
+        },
+        {
+          "name": "Wyvern Talisman",
+          "article_id": 41955,
+          "image_url": "items/41955.webp",
+          "quantity": null
+        }
+      ]
+    },
+    {
+      "name": "Powerful Demon Presence",
+      "materials": [
+        {
+          "name": "Cultish Mask",
+          "article_id": 41901,
+          "image_url": "items/41901.webp",
+          "quantity": null
+        },
+        {
+          "name": "Cultish Robe",
+          "article_id": 41902,
+          "image_url": "items/41902.webp",
+          "quantity": null
+        },
+        {
+          "name": "Hellspawn Tail",
+          "article_id": 41811,
+          "image_url": "items/41811.webp",
+          "quantity": null
+        }
+      ]
+    },
+    {
+      "name": "Powerful Dragon Hide",
+      "materials": [
+        {
+          "name": "Blazing Bone",
+          "article_id": 59819,
+          "image_url": "items/59819.webp",
+          "quantity": null
+        },
+        {
+          "name": "Draken Sulphur",
+          "article_id": 46567,
+          "image_url": "items/46567.webp",
+          "quantity": null
+        },
+        {
+          "name": "Green Dragon Leather",
+          "article_id": 8517,
+          "image_url": "items/8517.webp",
+          "quantity": null
+        }
+      ]
+    },
+    {
+      "name": "Powerful Electrify",
+      "materials": [
+        {
+          "name": "Energy Vein",
+          "article_id": 78180,
+          "image_url": "items/78180.webp",
+          "quantity": null
+        },
+        {
+          "name": "Peacock Feather Fan",
+          "article_id": 75041,
+          "image_url": "items/75041.webp",
+          "quantity": null
+        },
+        {
+          "name": "Rorc Feather",
+          "article_id": 64365,
+          "image_url": "items/64365.webp",
+          "quantity": null
+        }
+      ]
+    },
+    {
+      "name": "Powerful Epiphany",
+      "materials": [
+        {
+          "name": "Broken Shamanic Staff",
+          "article_id": 46207,
+          "image_url": "items/46207.webp",
+          "quantity": null
+        },
+        {
+          "name": "Elvish Talisman",
+          "article_id": 41906,
+          "image_url": "items/41906.webp",
+          "quantity": null
+        },
+        {
+          "name": "Strand of Medusa Hair",
+          "article_id": 41942,
+          "image_url": "items/41942.webp",
+          "quantity": null
+        }
+      ]
+    },
+    {
+      "name": "Powerful Featherweight",
+      "materials": [
+        {
+          "name": "Fairy Wings",
+          "article_id": 81402,
+          "image_url": "items/81402.webp",
+          "quantity": null
+        },
+        {
+          "name": "Goosebump Leather",
+          "article_id": 65946,
+          "image_url": "items/65946.webp",
+          "quantity": null
+        },
+        {
+          "name": "Little Bowl of Myrrh",
+          "article_id": 81695,
+          "image_url": "items/81695.webp",
+          "quantity": null
+        }
+      ]
+    },
+    {
+      "name": "Powerful Frost",
+      "materials": [
+        {
+          "name": "Frosty Heart",
+          "article_id": 41908,
+          "image_url": "items/41908.webp",
+          "quantity": null
+        },
+        {
+          "name": "Polar Bear Paw",
+          "article_id": 41928,
+          "image_url": "items/41928.webp",
+          "quantity": null
+        },
+        {
+          "name": "Seacrest Hair",
+          "article_id": 69450,
+          "image_url": "items/69450.webp",
+          "quantity": null
+        }
+      ]
+    },
+    {
+      "name": "Powerful Lich Shroud",
+      "materials": [
+        {
+          "name": "Flask of Embalming Fluid",
+          "article_id": 46215,
+          "image_url": "items/46215.webp",
+          "quantity": null
+        },
+        {
+          "name": "Gloom Wolf Fur",
+          "article_id": 75046,
+          "image_url": "items/75046.webp",
+          "quantity": null
+        },
+        {
+          "name": "Mystical Hourglass",
+          "article_id": 41917,
+          "image_url": "items/41917.webp",
+          "quantity": null
+        }
+      ]
+    },
+    {
+      "name": "Powerful Precision",
+      "materials": [
+        {
+          "name": "Elven Hoof",
+          "article_id": 64366,
+          "image_url": "items/64366.webp",
+          "quantity": null
+        },
+        {
+          "name": "Elven Scouting Glass",
+          "article_id": 46214,
+          "image_url": "items/46214.webp",
+          "quantity": null
+        },
+        {
+          "name": "Metal Spike",
+          "article_id": 41919,
+          "image_url": "items/41919.webp",
+          "quantity": null
+        }
+      ]
+    },
+    {
+      "name": "Powerful Punch",
+      "materials": [
+        {
+          "name": "Gold-Brocaded Cloth",
+          "article_id": 101163,
+          "image_url": "items/101163.webp",
+          "quantity": null
+        },
+        {
+          "name": "Mantassin Tail",
+          "article_id": 46234,
+          "image_url": "items/46234.webp",
+          "quantity": null
+        },
+        {
+          "name": "Tarantula Egg",
+          "article_id": 41817,
+          "image_url": "items/41817.webp",
+          "quantity": null
+        }
+      ]
+    },
+    {
+      "name": "Powerful Quara Scale",
+      "materials": [
+        {
+          "name": "Deepling Warts",
+          "article_id": 56932,
+          "image_url": "items/56932.webp",
+          "quantity": null
+        },
+        {
+          "name": "Thick Fur",
+          "article_id": 41938,
+          "image_url": "items/41938.webp",
+          "quantity": null
+        },
+        {
+          "name": "Winter Wolf Fur",
+          "article_id": 41951,
+          "image_url": "items/41951.webp",
+          "quantity": null
+        }
+      ]
+    },
+    {
+      "name": "Powerful Reap",
+      "materials": [
+        {
+          "name": "Demonic Skeletal Hand",
+          "article_id": 41903,
+          "image_url": "items/41903.webp",
+          "quantity": null
+        },
+        {
+          "name": "Petrified Scream",
+          "article_id": 41915,
+          "image_url": "items/41915.webp",
+          "quantity": null
+        },
+        {
+          "name": "Pile of Grave Earth",
+          "article_id": 46245,
+          "image_url": "items/46245.webp",
+          "quantity": null
+        }
+      ]
+    },
+    {
+      "name": "Powerful Scorch",
+      "materials": [
+        {
+          "name": "Demon Horn",
+          "article_id": 8640,
+          "image_url": "items/8640.webp",
+          "quantity": null
+        },
+        {
+          "name": "Fiery Heart",
+          "article_id": 41907,
+          "image_url": "items/41907.webp",
+          "quantity": null
+        },
+        {
+          "name": "Green Dragon Scale",
+          "article_id": 8524,
+          "image_url": "items/8524.webp",
+          "quantity": null
+        }
+      ]
+    },
+    {
+      "name": "Powerful Slash",
+      "materials": [
+        {
+          "name": "Lion's Mane",
+          "article_id": 41920,
+          "image_url": "items/41920.webp",
+          "quantity": null
+        },
+        {
+          "name": "Mooh'tah Shell",
+          "article_id": 67899,
+          "image_url": "items/67899.webp",
+          "quantity": null
+        },
+        {
+          "name": "War Crystal",
+          "article_id": 41947,
+          "image_url": "items/41947.webp",
+          "quantity": null
+        }
+      ]
+    },
+    {
+      "name": "Powerful Snake Skin",
+      "materials": [
+        {
+          "name": "Brimstone Fangs",
+          "article_id": 46565,
+          "image_url": "items/46565.webp",
+          "quantity": null
+        },
+        {
+          "name": "Piece of Swampling Wood",
+          "article_id": 61749,
+          "image_url": "items/61749.webp",
+          "quantity": null
+        },
+        {
+          "name": "Snake Skin",
+          "article_id": 41826,
+          "image_url": "items/41826.webp",
+          "quantity": null
+        }
+      ]
+    },
+    {
+      "name": "Powerful Strike",
+      "materials": [
+        {
+          "name": "Protective Charm",
+          "article_id": 46247,
+          "image_url": "items/46247.webp",
+          "quantity": null
+        },
+        {
+          "name": "Sabretooth",
+          "article_id": 42021,
+          "image_url": "items/42021.webp",
+          "quantity": null
+        },
+        {
+          "name": "Vexclaw Talon",
+          "article_id": 76962,
+          "image_url": "items/76962.webp",
+          "quantity": null
+        }
+      ]
+    },
+    {
+      "name": "Powerful Swiftness",
+      "materials": [
+        {
+          "name": "Compass",
+          "article_id": 41867,
+          "image_url": "items/41867.webp",
+          "quantity": null
+        },
+        {
+          "name": "Damselfly Wing",
+          "article_id": 61745,
+          "image_url": "items/61745.webp",
+          "quantity": null
+        },
+        {
+          "name": "Waspoid Wing",
+          "article_id": 56938,
+          "image_url": "items/56938.webp",
+          "quantity": null
+        }
+      ]
+    },
+    {
+      "name": "Powerful Vampirism",
+      "materials": [
+        {
+          "name": "Bloody Pincers",
+          "article_id": 42017,
+          "image_url": "items/42017.webp",
+          "quantity": null
+        },
+        {
+          "name": "Piece of Dead Brain",
+          "article_id": 41922,
+          "image_url": "items/41922.webp",
+          "quantity": null
+        },
+        {
+          "name": "Vampire Teeth",
+          "article_id": 41933,
+          "image_url": "items/41933.webp",
+          "quantity": null
+        }
+      ]
+    },
+    {
+      "name": "Powerful Venom",
+      "materials": [
+        {
+          "name": "Poisonous Slime",
+          "article_id": 41927,
+          "image_url": "items/41927.webp",
+          "quantity": null
+        },
+        {
+          "name": "Slime Heart",
+          "article_id": 67869,
+          "image_url": "items/67869.webp",
+          "quantity": null
+        },
+        {
+          "name": "Swamp Grass",
+          "article_id": 41940,
+          "image_url": "items/41940.webp",
+          "quantity": null
+        }
+      ]
+    },
+    {
+      "name": "Powerful Vibrancy",
+      "materials": [
+        {
+          "name": "Crystallized Anger",
+          "article_id": 78175,
+          "image_url": "items/78175.webp",
+          "quantity": null
+        },
+        {
+          "name": "Quill",
+          "article_id": 85258,
+          "image_url": "items/85258.webp",
+          "quantity": null
+        },
+        {
+          "name": "Wereboar Hooves",
+          "article_id": 75080,
+          "image_url": "items/75080.webp",
+          "quantity": null
+        }
+      ]
+    },
+    {
+      "name": "Powerful Void",
+      "materials": [
+        {
+          "name": "Rope Belt",
+          "article_id": 46259,
+          "image_url": "items/46259.webp",
+          "quantity": null
+        },
+        {
+          "name": "Silencer Claws",
+          "article_id": 65936,
+          "image_url": "items/65936.webp",
+          "quantity": null
+        },
+        {
+          "name": "Some Grimeleech Wings",
+          "article_id": 76961,
+          "image_url": "items/76961.webp",
+          "quantity": null
+        }
+      ]
+    }
+  ]
+}
