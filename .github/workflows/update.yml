@@ -33,7 +33,33 @@ jobs:
 
       - name: Download database
         run: python -m tibiawikisql generate
+      - name: Analyze database structure
+        run: |
+          python <<'PY'
+          import sqlite3
 
+          conn = sqlite3.connect("tibiawiki.db")
+
+          tables = conn.execute(
+              "SELECT name FROM sqlite_master WHERE type='table' ORDER BY name"
+          ).fetchall()
+
+          for (table,) in tables:
+              print("\n" + "=" * 50)
+              print("TABLE:", table)
+              print("=" * 50)
+
+              safe = table.replace('"', '""')
+
+              columns = conn.execute(
+                  f'PRAGMA table_info("{safe}")'
+              ).fetchall()
+
+              for column in columns:
+                  print(column[1], column[2])
+
+          conn.close()
+          PY
       - name: Export monsters and sprites
         run: |
           python <<'PY'
