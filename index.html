@@ -3,1453 +3,1101 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tibia Monster Wiki Premium 3.0</title>
-
+<title>Tibia Monster Wiki Premium 4.0</title>
 <style>
-:root {
-  --gold:#e6bd70;
-  --bg:#090d14;
-  --card:#151c28;
-  --green:#38d996;
-  --red:#ff6565;
-  --border:#303b4d;
-  --muted:#aab4c4;
+:root{
+ --gold:#e6bd70;
+ --bg:#090d14;
+ --card:#151c28;
+ --border:#303b4d;
+ --green:#38d996;
+ --red:#ff6565;
+ --muted:#aab4c4;
 }
-
-* {box-sizing:border-box}
-
-body {
-  margin:0;
-  background:var(--bg);
-  color:#eee;
-  font-family:Arial,sans-serif;
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:var(--bg);
+ color:#eee;
+ font-family:Arial,sans-serif;
 }
-
-header {
-  text-align:center;
-  padding:35px 15px;
-  background:linear-gradient(135deg,#111827,#30271b,#111827);
-  border-bottom:2px solid var(--gold);
+header{
+ padding:35px 15px;
+ text-align:center;
+ background:linear-gradient(135deg,#111827,#30271b,#111827);
+ border-bottom:2px solid var(--gold);
 }
-
-h1 {
-  color:var(--gold);
-  font-size:clamp(24px,5vw,42px);
-  letter-spacing:2px;
-  margin:10px 0;
+h1{
+ color:var(--gold);
+ font-size:clamp(23px,5vw,42px);
+ letter-spacing:2px;
+ margin:10px 0;
 }
-
-h2,h3 {color:var(--gold)}
-
-.subtitle {
-  color:var(--muted);
-  font-size:12px;
-  letter-spacing:2px;
+h2,h3,h4{color:var(--gold)}
+small,.muted{color:var(--muted)}
+main{max-width:1500px;margin:auto;padding:15px}
+nav{
+ display:flex;
+ gap:8px;
+ overflow-x:auto;
+ padding:12px;
+ background:#111722;
+ position:sticky;
+ top:0;
+ z-index:10;
+ border-bottom:1px solid var(--border);
 }
-
-.version {
-  display:inline-block;
-  margin-top:15px;
-  padding:7px 15px;
-  border:1px solid var(--gold);
-  color:var(--gold);
-  border-radius:20px;
-  font-size:12px;
+button,input,select{
+ padding:12px;
+ border:1px solid var(--border);
+ border-radius:8px;
+ background:#202938;
+ color:white;
+ font-size:14px;
 }
-
-main {
-  max-width:1500px;
-  margin:auto;
-  padding:15px;
+button{cursor:pointer}
+button:hover{border-color:var(--gold)}
+nav button{white-space:nowrap}
+nav button.active,.gold{
+ background:var(--gold);
+ color:#17120a;
+ font-weight:bold;
 }
-
-.dashboard {
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:10px;
-  margin:20px 0;
+.dashboard,.menu{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+ gap:12px;
+ margin:15px 0;
 }
-
-.dashboard>div {
-  background:var(--card);
-  border:1px solid var(--border);
-  padding:18px 8px;
-  border-radius:12px;
-  text-align:center;
+.tile,.panel,.card{
+ background:var(--card);
+ border:1px solid var(--border);
+ border-radius:12px;
+ padding:16px;
 }
-
-.dashboard strong {
-  display:block;
-  color:var(--gold);
-  font-size:25px;
-  margin-bottom:8px;
+.tile{text-align:center}
+.tile strong{
+ display:block;
+ color:var(--gold);
+ font-size:26px;
+ margin:8px 0;
 }
-
-small {color:var(--muted)}
-
-.panel {
-  background:var(--card);
-  border:1px solid var(--border);
-  padding:15px;
-  border-radius:12px;
-  margin-bottom:18px;
+.menu button{
+ min-height:100px;
+ font-size:15px;
+ color:var(--gold);
 }
-
-.filters {
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
-  gap:10px;
+.menu span{
+ display:block;
+ font-size:30px;
+ margin-bottom:10px;
 }
-
-input,select,button {
-  width:100%;
-  padding:12px;
-  border-radius:8px;
-  border:1px solid var(--border);
-  background:#1c2533;
-  color:white;
-  font-size:14px;
+.filters{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
+ gap:10px;
+ margin:15px 0;
 }
-
-button {cursor:pointer}
-button:hover {border-color:var(--gold)}
-
-.gold-button {
-  background:var(--gold);
-  color:#17120a;
-  font-weight:bold;
+.filters input,.filters select{width:100%;min-width:0}
+.search{grid-column:1/-1}
+.cards{
+ display:grid;
+ grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));
+ gap:15px;
 }
-
-#search,#locationSearch {
-  grid-column:1/-1;
+.card{
+ background:linear-gradient(145deg,#19212f,#121824);
+ min-width:0;
 }
-
-#monsters {
-  display:grid;
-  grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));
-  gap:16px;
+.card:hover{border-color:var(--gold)}
+.head{
+ display:flex;
+ align-items:center;
+ gap:14px;
+ margin-bottom:14px;
 }
-
-.monster {
-  padding:18px;
-  background:linear-gradient(145deg,#19212f,#121824);
-  border:1px solid var(--border);
-  border-radius:14px;
-  min-width:0;
+.head h3{margin:0 0 8px;text-transform:capitalize}
+.sprite{
+ width:78px;
+ height:78px;
+ object-fit:contain;
+ image-rendering:pixelated;
+ background:#0b111a;
+ border-radius:10px;
+ flex-shrink:0;
 }
-
-.monster:hover {border-color:var(--gold)}
-
-.monster-header {
-  display:flex;
-  align-items:center;
-  gap:15px;
+.item-sprite{
+ width:42px;
+ height:42px;
+ object-fit:contain;
+ image-rendering:pixelated;
 }
-
-.sprite {
-  width:85px;
-  height:85px;
-  flex-shrink:0;
-  object-fit:contain;
-  image-rendering:pixelated;
-  background:#0c111a;
-  border-radius:10px;
+.stats{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:8px;
+ margin:12px 0;
 }
-
-.no-image {
-  display:grid;
-  place-items:center;
-  text-align:center;
-  font-size:11px;
-  color:var(--muted);
+.stats div{
+ text-align:center;
+ background:#101621;
+ border:1px solid var(--border);
+ border-radius:8px;
+ padding:10px 3px;
+ font-size:12px;
 }
-
-.monster h2 {
-  margin:0 0 8px;
-  font-size:21px;
-  overflow-wrap:anywhere;
-  text-transform:capitalize;
+.stats strong{
+ display:block;
+ color:var(--gold);
+ margin-top:7px;
+ font-size:18px;
 }
-
-.stats {
-  font-size:13px;
-  color:#cbd5e1;
-  line-height:1.8;
+details{
+ margin:12px 0;
+ background:#101621;
+ border:1px solid #49402d;
+ border-radius:9px;
+ padding:12px;
 }
-
-.extra-stats {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:7px;
-  margin:15px 0;
+summary{
+ cursor:pointer;
+ color:var(--gold);
+ font-weight:bold;
+ font-size:13px;
+ letter-spacing:.4px;
 }
-
-.extra-stats div {
-  padding:10px 4px;
-  background:#101621;
-  border:1px solid var(--border);
-  border-radius:8px;
-  text-align:center;
+details[open] summary{margin-bottom:14px}
+.element{
+ display:grid;
+ grid-template-columns:95px 1fr 52px;
+ gap:8px;
+ align-items:center;
+ margin:10px 0;
+ font-size:13px;
 }
-
-.extra-stats strong {
-  display:block;
-  color:var(--gold);
-  margin-top:5px;
-  font-size:14px;
+.bar{
+ height:8px;
+ background:#303846;
+ border-radius:20px;
+ overflow:hidden;
 }
-
-.section-title {
-  color:var(--gold);
-  font-size:12px;
-  letter-spacing:1px;
-  font-weight:bold;
-  margin-bottom:12px;
+.bar div{height:100%;border-radius:20px}
+.weak{color:var(--green)}
+.resist{color:var(--red)}
+.neutral{color:var(--muted)}
+.best{
+ padding:12px;
+ border-radius:8px;
+ background:#122a23;
+ color:var(--green);
+ margin:12px 0;
+ font-size:13px;
 }
-
-.bestiary,.boss-panel,.location {
-  margin:15px 0;
-  padding:14px;
-  background:#101621;
-  border:1px solid #49402d;
-  border-radius:10px;
+.progress{
+ height:9px;
+ background:#303846;
+ border-radius:20px;
+ overflow:hidden;
+ margin:12px 0;
 }
-
-.boss-panel {
-  border-color:#694b85;
+.progress div{height:100%;background:var(--green)}
+.tracker,.actions{
+ display:flex;
+ gap:7px;
+ margin:10px 0;
+ flex-wrap:wrap;
 }
-
-.bestiary-grid {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:10px;
+.tracker input{flex:1;min-width:65px;width:80px}
+.actions button,.actions a{flex:1}
+a{color:var(--gold)}
+.actions a{
+ text-align:center;
+ padding:12px;
+ border-radius:8px;
+ background:#242d3b;
+ text-decoration:none;
+ font-size:13px;
 }
-
-.bestiary-grid strong {
-  display:block;
-  color:var(--gold);
-  font-size:23px;
-  margin-top:5px;
+.loot-row{
+ display:flex;
+ align-items:center;
+ gap:10px;
+ padding:10px 0;
+ border-bottom:1px solid var(--border);
 }
-
-.stages {
-  color:var(--muted);
-  font-size:12px;
-  line-height:1.7;
-  margin-top:12px;
+.loot-row div{flex:1;min-width:0;overflow-wrap:anywhere}
+.location{
+ padding:10px;
+ margin:6px 0;
+ border:1px solid var(--border);
+ border-radius:7px;
+ line-height:1.5;
 }
-
-.progress {
-  height:8px;
-  background:#303b4d;
-  border-radius:20px;
-  overflow:hidden;
-  margin:10px 0;
+table{width:100%;border-collapse:collapse;font-size:13px}
+td,th{
+ padding:10px;
+ border-bottom:1px solid var(--border);
+ text-align:left;
 }
-
-.progress div {
-  height:100%;
-  background:var(--green);
+.table-wrap{overflow-x:auto}
+#more{
+ display:block;
+ margin:25px auto;
+ min-width:200px;
 }
-
-.tracker {
-  display:flex;
-  gap:6px;
-  margin-top:10px;
+#more[hidden]{display:none}
+footer{
+ text-align:center;
+ padding:30px 15px;
+ font-size:12px;
+ color:var(--muted);
 }
-
-.tracker input {min-width:0}
-
-.tracker button {
-  width:auto;
-  padding:10px;
+.timer{
+ font-size:30px;
+ color:var(--gold);
+ margin:15px 0;
+ font-variant-numeric:tabular-nums;
 }
-
-.element {
-  display:grid;
-  grid-template-columns:90px 1fr 48px;
-  align-items:center;
-  gap:8px;
-  margin:12px 0;
-  font-size:12px;
-}
-
-.bar {
-  background:#303846;
-  height:8px;
-  border-radius:20px;
-  overflow:hidden;
-}
-
-.bar div {
-  height:100%;
-  border-radius:20px;
-}
-
-.weak {color:var(--green)}
-.resist {color:var(--red)}
-.neutral {color:var(--muted)}
-
-.best-element {
-  margin:15px 0;
-  padding:12px;
-  background:#122a23;
-  border-radius:8px;
-  color:var(--green);
-  font-size:13px;
-  line-height:1.6;
-}
-
-.location p {
-  font-size:13px;
-  color:#cbd5e1;
-  line-height:1.7;
-  overflow-wrap:anywhere;
-}
-
-.actions {
-  display:flex;
-  gap:8px;
-  margin-top:15px;
-}
-
-.actions a {
-  flex:1;
-  text-align:center;
-  padding:12px;
-  background:#242d3b;
-  border-radius:8px;
-  color:var(--gold);
-  text-decoration:none;
-  font-size:13px;
-}
-
-.actions button {flex:1}
-
-#compare {
-  background:var(--card);
-  border:1px solid var(--gold);
-  padding:15px;
-  border-radius:12px;
-  margin:15px 0;
-  overflow-x:auto;
-}
-
-table {
-  border-collapse:collapse;
-  width:100%;
-  font-size:13px;
-}
-
-td,th {
-  padding:10px;
-  border-bottom:1px solid var(--border);
-  text-align:center;
-}
-
-#more {
-  max-width:300px;
-  display:block;
-  margin:25px auto;
-}
-
-[hidden] {display:none!important}
-
-.compact .monster {padding:12px}
-.compact .details {display:none}
-
-.compact .sprite {
-  width:65px;
-  height:65px;
-}
-
-.badge {
-  display:inline-block;
-  padding:4px 8px;
-  background:#30243f;
-  color:#d5b3ff;
-  border-radius:6px;
-  font-size:11px;
-  margin-top:5px;
-}
-
-footer {
-  padding:25px;
-  text-align:center;
-  color:#8490a2;
-  font-size:12px;
-  line-height:1.8;
-}
-
-footer a {color:var(--gold)}
-
-@media(min-width:700px) {
-  .dashboard {
-    grid-template-columns:repeat(4,1fr);
-  }
+.notice{
+ background:#25251d;
+ border:1px solid #51452b;
+ padding:12px;
+ border-radius:8px;
+ margin:12px 0;
+ color:#e6d4ad;
+ font-size:13px;
+ line-height:1.6;
 }
 </style>
 </head>
-
 <body>
 
 <header>
-  <div style="font-size:45px">🐉</div>
-  <h1>TIBIA MONSTER WIKI</h1>
-  <div class="subtitle">PREMIUM CREATURE DATABASE</div>
-  <div class="version">VERSION 3.0</div>
+ <div style="font-size:48px">🐉</div>
+ <h1>TIBIA MONSTER WIKI</h1>
+ <small>PREMIUM 4.0 — CREATURE & ITEM DATABASE</small>
 </header>
 
+<nav id="navigation"></nav>
+
 <main>
-
-<div class="dashboard">
-  <div>
-    <strong id="total">0</strong>
-    <small>Potwory</small>
-  </div>
-  <div>
-    <strong id="images">0</strong>
-    <small>Grafiki w bazie</small>
-  </div>
-  <div>
-    <strong id="bestiaryTotal">0</strong>
-    <small>Bestiary</small>
-  </div>
-  <div>
-    <strong id="bossTotal">0</strong>
-    <small>Bossowie</small>
-  </div>
-  <div>
-    <strong id="totalCharms">0</strong>
-    <small>Charm Points w bazie</small>
-  </div>
-  <div>
-    <strong id="earnedCharms">0</strong>
-    <small>Zdobyte Charm Points</small>
-  </div>
-  <div>
-    <strong id="completed">0</strong>
-    <small>Ukończone Bestiary</small>
-  </div>
-  <div>
-    <strong id="bossKills">0</strong>
-    <small>Zapisane pokonania bossów</small>
-  </div>
-</div>
-
-<div class="panel">
-  <div class="section-title">📊 TWÓJ POSTĘP BESTIARY</div>
-  <div class="progress">
-    <div id="globalProgress" style="width:0%"></div>
-  </div>
-  <small id="globalText">0%</small>
-</div>
-
-<div class="panel">
-
-<div class="section-title">
-  🔎 WYSZUKIWARKA I FILTRY
-</div>
-
-<div class="filters">
-
-<input id="search"
-  aria-label="Nazwa potwora"
-  placeholder="Wyszukaj potwora lub bossa...">
-
-<input id="locationSearch"
-  aria-label="Lokalizacja"
-  placeholder="Wyszukaj lokalizację...">
-
-<select id="element" aria-label="Żywioł">
-  <option value="">Wszystkie żywioły</option>
-  <option value="physical">Fizyczne</option>
-  <option value="fire">Ogień</option>
-  <option value="ice">Lód</option>
-  <option value="earth">Ziemia</option>
-  <option value="energy">Energia</option>
-  <option value="holy">Święte</option>
-  <option value="death">Śmierć</option>
-</select>
-
-<select id="resistance" aria-label="Podatność">
-  <option value="weak">Podatność</option>
-  <option value="resist">Odporność</option>
-  <option value="immune">Niewrażliwość</option>
-  <option value="neutral">Neutralność</option>
-</select>
-
-<select id="difficulty" aria-label="Trudność">
-  <option value="">Każda trudność</option>
-  <option value="harmless">Nieszkodliwe</option>
-  <option value="trivial">Bardzo łatwe</option>
-  <option value="easy">Łatwe</option>
-  <option value="medium">Średnie</option>
-  <option value="hard">Trudne</option>
-  <option value="challenging">Wymagające</option>
-</select>
-
-<select id="status" aria-label="Typ potwora">
-  <option value="">Wszystkie potwory</option>
-  <option value="bestiary">Tylko Bestiary</option>
-  <option value="finished">Ukończone Bestiary</option>
-  <option value="unfinished">Nieukończone Bestiary</option>
-  <option value="boss">Tylko bossowie</option>
-  <option value="bosstiary">Tylko Bosstiary</option>
-</select>
-
-<select id="sort" aria-label="Sortowanie">
-  <option value="name">Nazwa A-Z</option>
-  <option value="hp">Najwięcej HP</option>
-  <option value="exp">Najwięcej EXP</option>
-  <option value="armor">Największy pancerz</option>
-  <option value="speed">Największa szybkość</option>
-  <option value="charm_points">Najwięcej Charm Points</option>
-  <option value="kills">Najmniej sztuk Bestiary</option>
-</select>
-
-<select id="view" aria-label="Widok">
-  <option value="full">Widok pełny</option>
-  <option value="compact">Widok kompaktowy</option>
-</select>
-
-<button id="resetFilters">
-  Wyczyść filtry
-</button>
-
-</div>
-</div>
-
-<div id="compare" hidden></div>
-
-<p id="counter">Ładowanie bazy danych...</p>
-
-<div id="monsters"></div>
-
-<button id="more" class="gold-button" hidden>
-  Pokaż więcej potworów
-</button>
-
+ <div id="view">Ładowanie bazy danych...</div>
+ <button id="more" class="gold" hidden>Pokaż więcej</button>
 </main>
 
 <footer>
-  TIBIA MONSTER WIKI PREMIUM 3.0
-  <br><br>
-  Dane i grafiki:
-  <a href="https://tibia.fandom.com/">TibiaWiki</a>
-  oraz TibiaWikiSQL
-  <br>
-  Tibia © CipSoft GmbH. Projekt fanowski.
+ TIBIA MONSTER WIKI PREMIUM 4.0
+ <br><br>
+ Dane społeczności:
+ <a href="https://tibia.fandom.com/">TibiaWiki</a>
+ <br><br>
+ Tibia © CipSoft GmbH. Projekt fanowski.
 </footer>
 
 <script>
-
-let monsters=[];
-let limit=24;
-let selected=new Set();
-let expanded=new Set();
+"use strict";
 
 const $=id=>document.getElementById(id);
 
-function loadStorage(key) {
-  try {
-    const data=JSON.parse(
-      localStorage.getItem(key)||"{}"
-    );
-
-    return data && typeof data==="object" &&
-      !Array.isArray(data) ? data : {};
-
-  } catch {
-    return {};
-  }
+function read(key,fallback){
+ try{
+  return JSON.parse(localStorage.getItem(key))??fallback;
+ }catch{return fallback}
 }
 
-let progress=loadStorage("tibiaBestiary");
-let bossProgress=loadStorage("tibiaBosstiary");
+function write(key,value){
+ try{
+  localStorage.setItem(key,JSON.stringify(value));
+  return true;
+ }catch{
+  alert("Nie udało się zapisać danych.");
+  return false;
+ }
+}
+
+let monsters=[];
+let items=[];
+let charms=[];
+let metadata={};
+let loadErrors=[];
+
+let progress=read("tibiaBestiary",{});
+let favorites=read("tibiaFavorites",[]);
+let bossProgress=read("tibiaBosstiary",{});
+let timers=read("tibiaBossTimers",{});
+
+if(!Array.isArray(favorites))favorites=[];
+
+let selected=new Set();
+let page="dashboard";
+let limit=24;
+let query="";
+let sort="name";
+let difficulty="";
+let status="";
+let element="";
+let resistance="weak";
 
 const elements={
-  physical:"⚔️ Fizyczne",
-  fire:"🔥 Ogień",
-  ice:"❄️ Lód",
-  earth:"🌿 Ziemia",
-  energy:"⚡ Energia",
-  holy:"☀️ Święte",
-  death:"💀 Śmierć"
+ physical:"⚔️ Fizyczne",
+ fire:"🔥 Ogień",
+ ice:"❄️ Lód",
+ earth:"🌿 Ziemia",
+ energy:"⚡ Energia",
+ holy:"☀️ Święte",
+ death:"💀 Śmierć",
+ drown:"🌊 Utonięcie",
+ lifedrain:"❤️ Life Drain"
 };
 
-const difficulties={
-  harmless:"Nieszkodliwe",
-  trivial:"Bardzo łatwe",
-  easy:"Łatwe",
-  medium:"Średnie",
-  hard:"Trudne",
-  challenging:"Wymagające"
+const damageNames={
+ ...elements,
+ manadrain:"💧 Mana Drain",
+ summons:"Przywołane potwory",
+ total:"Łącznie"
+};
+
+const levels={
+ harmless:"Nieszkodliwe",
+ trivial:"Banalne",
+ easy:"Łatwe",
+ medium:"Średnie",
+ hard:"Trudne",
+ challenging:"Wymagające"
 };
 
 const rarities={
-  common:"Pospolity",
-  uncommon:"Niepospolity",
-  rare:"Rzadki",
-  "very rare":"Bardzo rzadki"
+ common:"Pospolity",
+ uncommon:"Niepospolity",
+ rare:"Rzadki",
+ "very rare":"Bardzo rzadki"
 };
 
-function esc(value) {
-  return String(value??"").replace(
-    /[&<>"']/g,
-    c=>({
-      "&":"&amp;",
-      "<":"&lt;",
-      ">":"&gt;",
-      '"':"&quot;",
-      "'":"&#39;"
-    })[c]
-  );
+const pages=[
+ ["dashboard","📊","Dashboard"],
+ ["monsters","🐉","Monster Wiki"],
+ ["items","📦","Item Database"],
+ ["loot","💰","Loot Explorer"],
+ ["bestiary","📖","Bestiary Planner"],
+ ["bosses","👑","Bosstiary PRO"],
+ ["timers","⏰","Boss Timer"],
+ ["charms","✨","Charm Database"],
+ ["respawns","📍","Respawn Explorer"],
+ ["compare","⚔️","Hunt Analyzer"],
+ ["favorites","⭐","Ulubione"],
+ ["backup","💾","Kopia zapasowa"]
+];
+
+function esc(v){
+ return String(v??"").replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",
+ '"':"&quot;","'":"&#39;"
+ })[c]);
 }
 
-function numeric(value) {
-  if(value==null || value==="") return null;
-  const n=Number(value);
-  return Number.isFinite(n)?n:null;
+function num(v){
+ return v==null||v===""
+  ?"Brak danych"
+  :Number(v).toLocaleString("pl-PL");
 }
 
-function number(value) {
-  const n=numeric(value);
-  return n===null
-    ? "Brak danych"
-    : n.toLocaleString("pl-PL");
+function image(v,cls="sprite"){
+ const path=String(v??"");
+ if(!/^(sprites|items|charms)\/\d+\.(gif|png|jpg|webp)$/.test(path)){
+  return `<span class="${cls}">—</span>`;
+ }
+ return `<img class="${cls}" loading="lazy"
+ src="./${esc(path)}" alt=""
+ onerror="this.style.visibility='hidden'">`;
 }
 
-function hasBestiary(m) {
-  return Number(m.bestiary_kills)>0;
+function wiki(m){
+ return "https://tibia.fandom.com/wiki/"+
+ encodeURIComponent(String(m.title||m.name||"").replace(/ /g,"_"));
 }
 
-function hasBosstiary(m) {
-  const value=String(
-    m.bosstiary_class||""
-  ).trim().toLowerCase();
-
-  return value!=="" &&
-    value!=="none" &&
-    value!=="null";
+function link(m){
+ return `<a href="${esc(wiki(m))}" target="_blank"
+ rel="noopener noreferrer">TibiaWiki</a>`;
 }
 
-function isBoss(m) {
-  return Number(m.is_boss)===1 ||
-    hasBosstiary(m);
+function hasBestiary(m){
+ return Number(m.bestiary_kills)>0;
 }
 
-function kills(m) {
-  return Math.max(0,Math.min(
-    Number(m.bestiary_kills)||0,
-    numeric(progress[m.name])||0
-  ));
+function isBoss(m){
+ const c=String(m.bosstiary_class||"").toLowerCase();
+ return m.is_boss===1||m.is_boss===true||
+ ["bane","archfoe","nemesis"].includes(c);
 }
 
-function bossKills(m) {
-  return Math.max(0,Math.floor(
-    numeric(bossProgress[m.name])||0
-  ));
+function kills(m){
+ return Math.max(0,Math.min(
+ Number(m.bestiary_kills)||0,
+ Number(progress[m.name])||0
+ ));
 }
 
-function finished(m) {
-  return hasBestiary(m) &&
-    kills(m)>=Number(m.bestiary_kills);
+function finished(m){
+ return hasBestiary(m)&&kills(m)>=Number(m.bestiary_kills);
 }
 
-function store(key,value) {
-  try {
-    localStorage.setItem(
-      key,JSON.stringify(value)
-    );
-    return true;
-  } catch {
-    alert("Nie udało się zapisać postępu.");
-    return false;
-  }
+function earned(){
+ return monsters.filter(finished).reduce(
+ (s,m)=>s+(Number(m.charm_points)||0),0);
 }
 
-function saveProgress(m,value) {
-  const next=Math.max(0,Math.min(
-    Number(m.bestiary_kills)||0,
-    Math.floor(numeric(value)||0)
-  ));
-
-  const updated={
-    ...progress,
-    [m.name]:next
-  };
-
-  if(!store("tibiaBestiary",updated)) return;
-
-  progress=updated;
-  updateDashboard();
-  render();
+function matches(value){
+ return String(value??"").toLowerCase().includes(query);
 }
 
-function saveBoss(m,value) {
-  const next=Math.max(
-    0,Math.floor(numeric(value)||0)
-  );
-
-  const updated={
-    ...bossProgress,
-    [m.name]:next
-  };
-
-  if(!store("tibiaBosstiary",updated)) return;
-
-  bossProgress=updated;
-  updateDashboard();
-  render();
+function openPage(p){
+ page=p;
+ query="";
+ sort="name";
+ difficulty="";
+ status="";
+ element="";
+ limit=24;
+ render();
+ window.scrollTo(0,0);
 }
 
-function updateDashboard() {
-
-  const bestiary=monsters.filter(hasBestiary);
-  const completed=bestiary.filter(finished);
-
-  $("total").textContent=number(monsters.length);
-
-  $("images").textContent=number(
-    monsters.filter(m=>m.image_url).length
-  );
-
-  $("bestiaryTotal").textContent=
-    number(bestiary.length);
-
-  $("bossTotal").textContent=number(
-    monsters.filter(isBoss).length
-  );
-
-  $("completed").textContent=
-    number(completed.length);
-
-  $("totalCharms").textContent=number(
-    bestiary.reduce(
-      (s,m)=>s+(Number(m.charm_points)||0),0
-    )
-  );
-
-  $("earnedCharms").textContent=number(
-    completed.reduce(
-      (s,m)=>s+(Number(m.charm_points)||0),0
-    )
-  );
-
-  $("bossKills").textContent=number(
-    monsters.filter(isBoss).reduce(
-      (s,m)=>s+bossKills(m),0
-    )
-  );
-
-  const percent=bestiary.length
-    ? completed.length/bestiary.length*100
-    : 0;
-
-  $("globalProgress").style.width=
-    percent+"%";
-
-  $("globalText").textContent=
-    completed.length+" / "+bestiary.length+
-    " ukończonych ("+percent.toFixed(1)+"%)";
+function renderNav(){
+ $("navigation").innerHTML=pages.map(([id,icon,name])=>
+ `<button data-page="${id}" class="${page===id?"active":""}">
+ ${icon} ${name}</button>`).join("");
 }
 
-function colorClass(v) {
-  v=numeric(v);
-
-  if(v===null) return "neutral";
-  if(v>100) return "weak";
-  if(v<100) return "resist";
-
-  return "neutral";
+function tile(label,value){
+ return `<div class="tile"><small>${label}</small>
+ <strong>${num(value)}</strong></div>`;
 }
 
-function imageUrl(m) {
-  const path=String(m.image_url||"");
-
-  return /^sprites\/\d+\.(gif|png|jpg|webp)$/i.test(path)
-    ? "./"+path
-    : "";
+function dashboard(){
+ return `<h2>📊 Centrum dowodzenia</h2>
+ <div class="dashboard">
+ ${tile("Potwory",monsters.length)}
+ ${tile("Przedmioty",items.length)}
+ ${tile("Rekordy lootu",metadata.loot_records)}
+ ${tile("Charmy",charms.length)}
+ ${tile("Bestiary",monsters.filter(hasBestiary).length)}
+ ${tile("Bossowie",monsters.filter(isBoss).length)}
+ ${tile("Ukończone Bestiary",monsters.filter(finished).length)}
+ ${tile("Zdobyte Charm Points",earned())}
+ </div>
+ <small>Aktualizacja: ${esc(metadata.updated||"Brak danych")}</small>
+ ${loadErrors.length?`<div class="notice">
+ Nie wczytano: ${esc(loadErrors.join(", "))}
+ </div>`:""}
+ <h2>Moduły portalu</h2>
+ <div class="menu">
+ ${pages.filter(p=>p[0]!=="dashboard").map(([id,icon,name])=>
+ `<button data-page="${id}"><span>${icon}</span>${name}</button>`
+ ).join("")}
+ </div>`;
 }
 
-function wikiUrl(m) {
-  return "https://tibia.fandom.com/wiki/"+
-    encodeURIComponent(
-      (m.title||m.name).replace(/ /g,"_")
-    );
+function filters(extra=""){
+ return `<div class="filters">
+ <input id="search" class="search"
+ placeholder="🔍 Wyszukaj..."
+ value="${esc(query)}">
+ ${extra}
+ </div>`;
 }
 
-function render() {
-
-  const q=$("search").value.trim().toLowerCase();
-  const loc=$("locationSearch").value.trim().toLowerCase();
-  const element=$("element").value;
-  const resistance=$("resistance").value;
-  const difficulty=$("difficulty").value;
-  const status=$("status").value;
-  const sort=$("sort").value;
-  const compact=$("view").value==="compact";
-
-  let filtered=monsters.filter(m=>{
-
-    const name=(m.title||m.name).toLowerCase();
-
-    if(!name.includes(q) &&
-       !m.name.toLowerCase().includes(q))
-      return false;
-
-    if(loc && !String(m.location||"")
-      .toLowerCase().includes(loc))
-      return false;
-
-    if(difficulty &&
-      String(m.bestiary_level||"").toLowerCase()
-      !==difficulty)
-      return false;
-
-    if(status==="boss" && !isBoss(m))
-      return false;
-
-    if(status==="bosstiary" && !hasBosstiary(m))
-      return false;
-
-    if(status==="bestiary" && !hasBestiary(m))
-      return false;
-
-    if(status==="finished" && !finished(m))
-      return false;
-
-    if(status==="unfinished" &&
-      (!hasBestiary(m)||finished(m)))
-      return false;
-
-    if(element) {
-
-      const v=numeric(m[element]);
-
-      if(v===null) return false;
-
-      if(resistance==="weak" && !(v>100))
-        return false;
-
-      if(resistance==="resist" && !(v>0&&v<100))
-        return false;
-
-      if(resistance==="immune" && !(v===0))
-        return false;
-
-      if(resistance==="neutral" && v!==100)
-        return false;
-    }
-
-    return true;
-  });
-
-  filtered.sort((a,b)=>{
-
-    if(q) {
-      const ea=a.name.toLowerCase()===q;
-      const eb=b.name.toLowerCase()===q;
-
-      if(ea!==eb) return ea?-1:1;
-    }
-
-    if(sort==="name")
-      return a.name.localeCompare(b.name);
-
-    if(sort==="kills") {
-
-      const ka=Number(a.bestiary_kills)||Infinity;
-      const kb=Number(b.bestiary_kills)||Infinity;
-
-      return ka===kb?0:ka-kb;
-    }
-
-    return (numeric(b[sort])??-Infinity) >
-      (numeric(a[sort])??-Infinity) ? 1 :
-      (numeric(b[sort])??-Infinity) <
-      (numeric(a[sort])??-Infinity) ? -1 : 0;
-  });
-
-  $("counter").textContent=
-    "Znaleziono: "+number(filtered.length)+
-    " | Wyświetlono: "+
-    Math.min(limit,filtered.length);
-
-  const container=$("monsters");
-  container.replaceChildren();
-
-  filtered.slice(0,limit).forEach(m=>{
-
-    const card=document.createElement("article");
-    card.className="monster";
-
-    const showDetails=!compact ||
-      expanded.has(m.name);
-
-    const valid=Object.keys(elements).filter(
-      k=>numeric(m[k])!==null
-    );
-
-    const maximum=valid.length
-      ? Math.max(...valid.map(k=>Number(m[k])))
-      : null;
-
-    const best=valid.filter(
-      k=>Number(m[k])===maximum
-    ).map(k=>elements[k]).join(", ");
-
-    const bestText=maximum===null
-      ? "Brak danych"
-      : maximum<=0
-        ? "Brak skutecznego żywiołu w dostępnych danych"
-        : best+" — "+maximum+"%";
-
-    const total=Number(m.bestiary_kills)||0;
-    const current=kills(m);
-
-    const percent=total
-      ? Math.round(current/total*100)
-      : 0;
-
-    const difficultyKey=String(
-      m.bestiary_level||""
-    ).toLowerCase();
-
-    const rarityKey=String(
-      m.bestiary_occurrence||""
-    ).toLowerCase();
-
-    let bestiaryHTML="";
-
-    if(hasBestiary(m)) {
-
-      bestiaryHTML=`
-      <div class="bestiary">
-
-        <div class="section-title">
-          📖 BESTIARY & CHARM POINTS
-        </div>
-
-        <div class="bestiary-grid">
-          <div>
-            <small>Wymagane sztuki</small>
-            <strong>${number(total)}</strong>
-          </div>
-          <div>
-            <small>Charm Points</small>
-            <strong>${number(m.charm_points)} CP</strong>
-          </div>
-        </div>
-
-        <div class="stages">
-          Trudność:
-          ${esc(difficulties[difficultyKey]||
-            m.bestiary_level||"Brak danych")}
-          <br>
-          Rzadkość:
-          ${esc(rarities[rarityKey]||
-            m.bestiary_occurrence||"Brak danych")}
-          <br>
-          Etapy:
-          ${esc((m.bestiary_stages||[]).join(" / "))}
-        </div>
-
-        <div class="progress">
-          <div style="width:${percent}%"></div>
-        </div>
-
-        <small>
-          ${number(current)} /
-          ${number(total)} (${percent}%)
-        </small>
-
-        <div class="tracker">
-          <input class="kill-input"
-            aria-label="Pokonane potwory"
-            type="number" min="0"
-            max="${total}" value="${current}">
-          <button class="save-kills">Zapisz</button>
-          <button class="add-kills">+100</button>
-        </div>
-
-        <button class="complete"
-          style="margin-top:8px">
-          ${finished(m)
-            ?"✓ Ukończone — resetuj"
-            :"Oznacz jako ukończone"}
-        </button>
-
-      </div>`;
-
-    } else {
-
-      bestiaryHTML=`
-      <div class="bestiary">
-        <small>📖 Brak danych Bestiary</small>
-      </div>`;
-    }
-
-    let bossHTML="";
-
-    if(isBoss(m)) {
-
-      bossHTML=`
-      <div class="boss-panel">
-
-        <div class="section-title">
-          👑 BOSSTIARY TRACKER
-        </div>
-
-        <div class="bestiary-grid">
-          <div>
-            <small>Klasa bossa</small>
-            <strong style="font-size:16px">
-              ${esc(m.bosstiary_class||"Brak danych")}
-            </strong>
-          </div>
-          <div>
-            <small>Pokonania</small>
-            <strong>${number(bossKills(m))}</strong>
-          </div>
-        </div>
-
-        <div class="tracker">
-          <input class="boss-input"
-            aria-label="Pokonania bossa"
-            type="number" min="0"
-            value="${bossKills(m)}">
-          <button class="save-boss">Zapisz</button>
-          <button class="add-boss">+1</button>
-        </div>
-
-        <small>
-          Ręczny licznik pokonań.
-        </small>
-
-      </div>`;
-    }
-
-    const resistanceHTML=Object.entries(elements)
-      .map(([key,label])=>{
-
-        const v=numeric(m[key]);
-
-        const color=v===null?"#8490a2":
-          v>100?"#38d996":
-          v<100?"#ff6565":"#8490a2";
-
-        const width=Math.min(
-          100,Math.max(0,(v||0)/2)
-        );
-
-        return `
-        <div class="element">
-          <span>${label}</span>
-          <div class="bar">
-            <div style="width:${width}%;
-              background:${color}"></div>
-          </div>
-          <strong class="${colorClass(v)}">
-            ${v===null?"?":esc(v)+"%"}
-          </strong>
-        </div>`;
-      }).join("");
-
-    const path=imageUrl(m);
-
-    const spriteHTML=path
-      ? `<img class="sprite" loading="lazy"
-          src="${esc(path)}"
-          alt="${esc(m.title||m.name)}">`
-      : `<span class="sprite no-image">
-          Brak grafiki
-        </span>`;
-
-    card.innerHTML=`
-
-      <div class="monster-header">
-
-        ${spriteHTML}
-
-        <div>
-          <h2>${esc(m.title||m.name)}</h2>
-
-          <div class="stats">
-            ❤️ HP: ${number(m.hp)}
-            <br>
-            ⭐ EXP: ${number(m.exp)}
-          </div>
-
-          ${isBoss(m)
-            ?'<span class="badge">👑 BOSS</span>'
-            :""}
-
-        </div>
-      </div>
-
-      ${compact?`
-        <button class="expand-button"
-          style="margin-top:12px">
-          ${showDetails?"Ukryj szczegóły":"Pokaż szczegóły"}
-        </button>`:""}
-
-      <div class="details"
-        ${showDetails?"":"hidden"}>
-
-        <div class="extra-stats">
-          <div>
-            <small>Pancerz</small>
-            <strong>${number(m.armor)}</strong>
-          </div>
-          <div>
-            <small>Mitygacja</small>
-            <strong>${number(m.mitigation)}</strong>
-          </div>
-          <div>
-            <small>Szybkość</small>
-            <strong>${number(m.speed)}</strong>
-          </div>
-        </div>
-
-        ${bestiaryHTML}
-        ${bossHTML}
-
-        <div class="section-title">
-          🛡️ ODPORNOŚCI I PODATNOŚCI
-        </div>
-
-        ${resistanceHTML}
-
-        <div class="best-element">
-          🎯 Najskuteczniejsze obrażenia:
-          <br>
-          ${esc(bestText)}
-        </div>
-
-        <div class="location">
-          <div class="section-title">
-            📍 LOKALIZACJE
-          </div>
-          <p>
-            ${esc(m.location||"Brak danych o lokalizacji")}
-          </p>
-        </div>
-
-      </div>
-
-      <div class="actions">
-
-        <a href="${esc(wikiUrl(m))}"
-          target="_blank"
-          rel="noopener noreferrer">
-          TibiaWiki
-        </a>
-
-        <button class="compare-button">
-          ${selected.has(m.name)
-            ?"Usuń z porównania"
-            :"+ Porównaj"}
-        </button>
-
-      </div>`;
-
-    const img=card.querySelector("img.sprite");
-
-    if(img) {
-
-      const fallback=()=>{
-
-        const span=document.createElement("span");
-        span.className="sprite no-image";
-        span.textContent="Brak grafiki";
-
-        img.replaceWith(span);
-      };
-
-      img.addEventListener("error",fallback);
-
-      if(img.complete && img.naturalWidth===0)
-        fallback();
-    }
-
-    const expand=card.querySelector(".expand-button");
-
-    if(expand) {
-      expand.onclick=()=>{
-
-        if(expanded.has(m.name))
-          expanded.delete(m.name);
-        else
-          expanded.add(m.name);
-
-        render();
-      };
-    }
-
-    card.querySelector(".compare-button")
-      .onclick=()=>{
-
-        if(selected.has(m.name)) {
-          selected.delete(m.name);
-        } else {
-
-          if(selected.size>=6) {
-            alert("Maksymalnie 6 potworów.");
-            return;
-          }
-
-          selected.add(m.name);
-        }
-
-        render();
-        renderCompare();
-      };
-
-    if(hasBestiary(m)) {
-
-      card.querySelector(".save-kills")
-        .onclick=()=>saveProgress(
-          m,card.querySelector(".kill-input").value
-        );
-
-      card.querySelector(".add-kills")
-        .onclick=()=>saveProgress(m,current+100);
-
-      card.querySelector(".complete")
-        .onclick=()=>{
-
-          if(finished(m)) {
-            if(confirm("Wyzerować postęp tego potwora?"))
-              saveProgress(m,0);
-          } else {
-            saveProgress(m,total);
-          }
-        };
-    }
-
-    if(isBoss(m)) {
-
-      card.querySelector(".save-boss")
-        .onclick=()=>saveBoss(
-          m,card.querySelector(".boss-input").value
-        );
-
-      card.querySelector(".add-boss")
-        .onclick=()=>saveBoss(m,bossKills(m)+1);
-    }
-
-    container.append(card);
-  });
-
-  if(!filtered.length) {
-
-    const message=document.createElement("p");
-    message.textContent=
-      "Nie znaleziono potworów pasujących do filtrów.";
-
-    container.append(message);
-  }
-
-  $("more").hidden=filtered.length<=limit;
+function color(v){
+ return v==null?"neutral":v>100?"weak":v<100?"resist":"neutral";
 }
 
-function renderCompare() {
+function resistanceHTML(m){
+ const valid=Object.keys(elements).filter(k=>
+ m[k]!=null&&Number.isFinite(Number(m[k])));
+ const max=valid.length?Math.max(...valid.map(k=>Number(m[k]))):null;
+ const best=valid.filter(k=>Number(m[k])===max)
+ .map(k=>elements[k]).join(", ");
 
-  const list=monsters.filter(
-    m=>selected.has(m.name)
-  );
-
-  const panel=$("compare");
-  panel.hidden=list.length===0;
-
-  if(!list.length) {
-    panel.innerHTML="";
-    return;
-  }
-
-  let rows="";
-  let averages=[];
-
-  Object.entries(elements).forEach(([key,label])=>{
-
-    const values=list.map(m=>numeric(m[key]));
-
-    const average=values.every(v=>v!==null)
-      ? values.reduce((a,b)=>a+b,0)/values.length
-      : null;
-
-    if(average!==null)
-      averages.push({label,average});
-
-    rows+=`
-      <tr>
-        <td>${label}</td>
-
-        ${values.map(v=>`
-          <td class="${colorClass(v)}">
-            ${v===null?"?":esc(v)+"%"}
-          </td>
-        `).join("")}
-
-        <td>
-          ${average===null
-            ?"?"
-            :average.toFixed(1)+"%"}
-        </td>
-      </tr>`;
-  });
-
-  averages.sort((a,b)=>b.average-a.average);
-
-  const best=averages.length
-    ? averages[0].average
-    : null;
-
-  const bestLabels=averages.filter(
-    item=>item.average===best
-  ).map(item=>item.label).join(", ");
-
-  panel.innerHTML=`
-
-    <h2>⚔️ HUNT ANALYZER</h2>
-
-    <table>
-
-      <tr>
-        <th>Parametr</th>
-        ${list.map(m=>`
-          <th>${esc(m.title||m.name)}</th>
-        `).join("")}
-        <th>Średnia</th>
-      </tr>
-
-      <tr>
-        <td>HP</td>
-        ${list.map(m=>`
-          <td>${number(m.hp)}</td>
-        `).join("")}
-        <td>—</td>
-      </tr>
-
-      <tr>
-        <td>EXP</td>
-        ${list.map(m=>`
-          <td>${number(m.exp)}</td>
-        `).join("")}
-        <td>—</td>
-      </tr>
-
-      ${rows}
-
-    </table>
-
-    <div class="best-element">
-      Najwyższa średnia podatność:
-      <br>
-      ${best===null
-        ?"Brak danych"
-        :best<=0
-          ?"Brak skutecznego żywiołu"
-          :esc(bestLabels)+" — "+best.toFixed(1)+"%"}
-    </div>
-
-    <small>
-      Każdy potwór ma jednakową wagę.
-      Wynik nie uwzględnia liczebności potworów
-      na respawnie ani obrażeń broni.
-    </small>
-
-    <button id="clearCompare"
-      style="margin-top:12px">
-      Wyczyść porównanie
-    </button>`;
-
-  $("clearCompare").onclick=()=>{
-
-    selected.clear();
-
-    renderCompare();
-    render();
-  };
+ return `<details open>
+ <summary>🛡️ ODPORNOŚCI I PODATNOŚCI</summary>
+ ${Object.entries(elements).map(([k,label])=>{
+ const v=m[k];
+ const c=v==null?"#8490a2":v>100?"#38d996":
+ v<100?"#ff6565":"#8490a2";
+ return `<div class="element">
+ <span>${label}</span>
+ <div class="bar"><div style="width:${
+ Math.max(0,Math.min(100,(Number(v)||0)/2))
+ }%;background:${c}"></div></div>
+ <strong class="${color(v)}">${v==null?"?":esc(v)+"%"}</strong>
+ </div>`;
+ }).join("")}
+ <div class="best">
+ ${max==null?"Brak danych":max<=0?"Brak dodatniego mnożnika":
+ `🎯 Najwyższy mnożnik: ${esc(best)} — ${max}%`}
+ </div>
+ </details>`;
 }
 
-[
-  "search",
-  "locationSearch",
-  "element",
-  "resistance",
-  "difficulty",
-  "sort",
-  "status",
-  "view"
-].forEach(id=>{
+function bestiaryHTML(m){
+ if(!hasBestiary(m))return "";
+ const total=Number(m.bestiary_kills);
+ const current=kills(m);
+ const percent=Math.round(current/total*100);
+ return `<details open>
+ <summary>📖 BESTIARY & CHARM POINTS</summary>
+ <div class="stats">
+ <div>Wymagane<strong>${num(total)}</strong></div>
+ <div>Charm Points<strong>${num(m.charm_points)}</strong></div>
+ <div>Postęp<strong>${percent}%</strong></div>
+ </div>
+ <small>
+ Trudność: ${esc(levels[String(m.bestiary_level).toLowerCase()]||m.bestiary_level)}
+ <br>Rzadkość: ${esc(rarities[String(m.bestiary_occurrence).toLowerCase()]||m.bestiary_occurrence)}
+ <br>Etapy: ${esc((m.bestiary_stages||[]).join(" / "))}
+ </small>
+ <div class="progress"><div style="width:${percent}%"></div></div>
+ <small>${num(current)} / ${num(total)}</small>
+ <div class="tracker">
+ <input class="kill-input" type="number" min="0"
+ max="${total}" value="${current}">
+ <button data-action="save">Zapisz</button>
+ <button data-action="add">+100</button>
+ </div>
+ <button data-action="complete">
+ ${finished(m)?"✓ Ukończone — resetuj":"Oznacz jako ukończone"}
+ </button>
+ </details>`;
+}
 
-  $(id).addEventListener(
-    id==="search"||id==="locationSearch"
-      ?"input"
-      :"change",
-    ()=>{
-      limit=24;
-      render();
-    }
-  );
+function locations(m){
+ const list=String(m.location||"")
+ .split(/,(?![^()]*\))/)
+ .map(s=>s.trim()).filter(Boolean);
+
+ return `<details ${page==="respawns"?"open":""}>
+ <summary>📍 LOKALIZACJE (${list.length})</summary>
+ ${list.length?list.map(loc=>
+ `<div class="location">📍 ${esc(loc)}</div>`
+ ).join(""):"Brak danych"}
+ ${link(m)}
+ </details>`;
+}
+
+function lootHTML(m){
+ const list=Array.isArray(m.loot)?m.loot:[];
+ return `<details ${page==="loot"?"open":""}>
+ <summary>💰 LOOT (${list.length})</summary>
+ ${list.length?list.map(item=>`
+ <div class="loot-row">
+ ${image(item.image_url,"item-sprite")}
+ <div>
+ <a href="${esc(wiki(item))}" target="_blank"
+ rel="noopener noreferrer">${esc(item.title||item.name)}</a>
+ <br><small>Ilość: ${num(item.min)} – ${num(item.max)}
+ <br>Wartość sprzedaży: ${num(item.value_sell)} GP
+ <br>Szansa (wartość źródłowa): ${esc(item.chance??"Brak danych")}
+ </small>
+ </div>
+ </div>`).join(""):"Brak danych o loocie"}
+ </details>`;
+}
+
+function damageHTML(m){
+ const list=Object.entries(m.max_damage||{})
+ .filter(([k,v])=>v!=null);
+
+ return `<details>
+ <summary>⚔️ MAKSYMALNE OBRAŻENIA</summary>
+ ${list.length?list.map(([k,v])=>
+ `<div class="loot-row">
+ <div>${esc(damageNames[k]||k)}</div>
+ <strong>${num(v)}</strong>
+ </div>`).join(""):"Brak danych"}
+ </details>`;
+}
+
+function yesno(v){
+ return v==null?"Brak danych":v?"Tak":"Nie";
+}
+
+function properties(m){
+ return `<details>
+ <summary>ℹ️ DODATKOWE INFORMACJE</summary>
+ <p>Klasa: ${esc(m.creature_class||"Brak danych")}</p>
+ <p>Paraliżowanie: ${yesno(m.paralysable)}</p>
+ <p>Widzi niewidzialnych: ${yesno(m.sees_invisible)}</p>
+ <p>Koszt przywołania: ${num(m.summon_cost)}</p>
+ <p>Koszt przekonania: ${num(m.convince_cost)}</p>
+ </details>`;
+}
+
+function bossHTML(m){
+ if(!isBoss(m))return "";
+ const count=Number(bossProgress[m.name])||0;
+ return `<details ${page==="bosses"?"open":""}>
+ <summary>👑 BOSSTIARY PRO</summary>
+ <p>Klasa: ${esc(m.bosstiary_class||"Brak danych")}</p>
+ <p>Cooldown (źródło): ${esc(m.cooldown??"Brak danych")}</p>
+ <p>Pokonania: <strong>${num(count)}</strong></p>
+ <div class="tracker">
+ <input class="boss-input" type="number" min="0" value="${count}">
+ <button data-action="boss-save">Zapisz</button>
+ <button data-action="boss-add">+1</button>
+ </div>
+ </details>`;
+}
+
+function monsterCard(m){
+ return `<article class="card" data-id="${esc(m.article_id)}">
+ <div class="head">
+ ${image(m.image_url)}
+ <div>
+ <h3>${esc(m.title||m.name)}</h3>
+ <small>❤️ HP: ${num(m.hp)}<br>⭐ EXP: ${num(m.exp)}</small>
+ </div>
+ </div>
+ <div class="stats">
+ <div>Pancerz<strong>${num(m.armor)}</strong></div>
+ <div>Mitygacja<strong>${num(m.mitigation)}</strong></div>
+ <div>Szybkość<strong>${num(m.speed)}</strong></div>
+ </div>
+ ${bestiaryHTML(m)}
+ ${bossHTML(m)}
+ ${resistanceHTML(m)}
+ ${lootHTML(m)}
+ ${damageHTML(m)}
+ ${locations(m)}
+ ${properties(m)}
+ <div class="actions">
+ ${link(m)}
+ <button data-action="favorite">
+ ${favorites.includes(m.name)?"★ Usuń":"☆ Ulubione"}
+ </button>
+ <button data-action="compare">
+ ${selected.has(m.name)?"✓ Wybrano":"+ Porównaj"}
+ </button>
+ </div>
+ </article>`;
+}
+
+function option(v,label,current){
+ return `<option value="${esc(v)}"
+ ${current===v?"selected":""}>${esc(label)}</option>`;
+}
+
+function monsterFilters(){
+ return filters(`
+ <select id="sort">
+ ${option("name","Nazwa A-Z",sort)}
+ ${option("hp","Najwięcej HP",sort)}
+ ${option("exp","Najwięcej EXP",sort)}
+ ${option("charm_points","Najwięcej CP",sort)}
+ ${option("kills","Najmniej sztuk",sort)}
+ </select>
+ <select id="difficulty">
+ ${option("","Każda trudność",difficulty)}
+ ${Object.entries(levels).map(([k,v])=>option(k,v,difficulty)).join("")}
+ </select>
+ <select id="status">
+ ${option("","Całe Bestiary",status)}
+ ${option("unfinished","Nieukończone",status)}
+ ${option("finished","Ukończone",status)}
+ </select>
+ <select id="element">
+ ${option("","Wszystkie żywioły",element)}
+ ${Object.entries(elements).map(([k,v])=>option(k,v,element)).join("")}
+ </select>
+ <select id="resistance">
+ ${option("weak","Podatność",resistance)}
+ ${option("resist","Odporność",resistance)}
+ ${option("immune","Niewrażliwość",resistance)}
+ ${option("neutral","Neutralność",resistance)}
+ </select>`);
+}
+
+function monsterList(){
+ let list=monsters.filter(m=>{
+ if(page==="bestiary"&&!hasBestiary(m))return false;
+ if(page==="bosses"&&!isBoss(m))return false;
+ if(page==="favorites"&&!favorites.includes(m.name))return false;
+ if(page==="respawns"&&!m.location)return false;
+ if(page==="loot"&&!m.loot?.length)return false;
+
+ const found=matches(m.name)||matches(m.title)||
+ (page==="respawns"&&matches(m.location))||
+ (page==="loot"&&(m.loot||[]).some(i=>matches(i.name)||matches(i.title)));
+
+ if(!found)return false;
+ if(difficulty&&String(m.bestiary_level).toLowerCase()!==difficulty)return false;
+ if(status==="finished"&&!finished(m))return false;
+ if(status==="unfinished"&&(!hasBestiary(m)||finished(m)))return false;
+
+ if(element){
+ const v=m[element];
+ if(v==null)return false;
+ if(resistance==="weak"&&!(v>100))return false;
+ if(resistance==="resist"&&!(v>0&&v<100))return false;
+ if(resistance==="immune"&&Number(v)!==0)return false;
+ if(resistance==="neutral"&&Number(v)!==100)return false;
+ }
+ return true;
+ });
+
+ list.sort((a,b)=>{
+ const exactA=a.name.toLowerCase()===query;
+ const exactB=b.name.toLowerCase()===query;
+ if(exactA!==exactB)return exactA?-1:1;
+ if(sort==="name")return a.name.localeCompare(b.name);
+ if(sort==="kills")return (a.bestiary_kills||Infinity)-
+ (b.bestiary_kills||Infinity);
+ return (Number(b[sort])||0)-(Number(a[sort])||0);
+ });
+ return list;
+}
+
+function itemCard(m){
+ return `<article class="card">
+ <div class="head">
+ ${image(m.image_url)}
+ <div><h3>${esc(m.title||m.name)}</h3>
+ <small>${esc(m.item_class||"")}</small></div>
+ </div>
+ <p>Sprzedaż: ${num(m.value_sell)} GP</p>
+ <p>Zakup: ${num(m.value_buy)} GP</p>
+ <p>Waga: ${num(m.weight)} oz</p>
+ <p>Market: ${yesno(m.is_marketable)}</p>
+ <small>${esc(m.flavor_text||"")}</small>
+ <details>
+ <summary>ATRYBUTY</summary>
+ ${Object.entries(m.attributes||{}).map(([k,v])=>
+ `<p>${esc(k)}: ${esc(v)}</p>`).join("")||"Brak danych"}
+ </details>
+ ${link(m)}
+ </article>`;
+}
+
+function charmCard(m){
+ return `<article class="card">
+ <div class="head">
+ ${image(m.image_url)}
+ <div><h3>${esc(m.title||m.name)}</h3>
+ <small>${esc(m.type||"")}</small></div>
+ </div>
+ <h3>${num(m.cost)} CP</h3>
+ <p>${esc(m.effect||"Brak opisu")}</p>
+ ${link(m)}
+ </article>`;
+}
+
+function renderResults(){
+ const target=$("results");
+ if(!target)return;
+
+ let list;
+ let renderer;
+
+ if(page==="items"){
+ list=items.filter(m=>matches(m.name)||matches(m.title)||matches(m.item_class));
+ renderer=itemCard;
+ }else if(page==="charms"){
+ list=charms.filter(m=>matches(m.name)||matches(m.title));
+ renderer=charmCard;
+ }else{
+ list=monsterList();
+ renderer=monsterCard;
+ }
+
+ $("counter").textContent=
+ `Znaleziono: ${num(list.length)} | Wyświetlono: ${Math.min(limit,list.length)}`;
+
+ target.innerHTML=list.slice(0,limit).map(renderer).join("")||
+ `<p>Brak wyników.</p>`;
+
+ $("more").hidden=list.length<=limit;
+}
+
+function compareHTML(){
+ const list=monsters.filter(m=>selected.has(m.name));
+ if(!list.length)return `<h2>⚔️ Hunt Analyzer</h2>
+ <p>W Monster Wiki wybierz maksymalnie 6 potworów.</p>
+ <button data-page="monsters">Przejdź do Monster Wiki</button>`;
+
+ const averages=[];
+ const rows=Object.entries(elements).map(([k,label])=>{
+ const values=list.map(m=>m[k]);
+ const avg=values.every(v=>v!=null)?
+ values.reduce((a,b)=>a+Number(b),0)/values.length:null;
+ if(avg!=null)averages.push([label,avg]);
+
+ return `<tr><td>${label}</td>
+ ${values.map(v=>`<td class="${color(v)}">
+ ${v==null?"?":esc(v)+"%"}</td>`).join("")}
+ <td>${avg==null?"?":avg.toFixed(1)+"%"}</td></tr>`;
+ }).join("");
+
+ averages.sort((a,b)=>b[1]-a[1]);
+
+ return `<h2>⚔️ Hunt Analyzer</h2>
+ <div class="panel table-wrap">
+ <table><tr><th>Żywioł</th>
+ ${list.map(m=>`<th>${esc(m.title||m.name)}</th>`).join("")}
+ <th>Średnia</th></tr>${rows}</table>
+ <p class="weak">Najwyższa średnia:
+ ${averages.length?esc(averages[0][0])+" "+averages[0][1].toFixed(1)+"%":"Brak danych"}
+ </p>
+ <small>Każdy potwór ma jednakową wagę w obliczeniach.</small>
+ </div>
+ <br><button data-action="clear-compare">Wyczyść porównanie</button>`;
+}
+
+function timersHTML(){
+ return `<h2>⏰ Boss Timer</h2>
+ <div class="notice">
+ Ręczny licznik czasu. Nie śledzi rzeczywistych respawnów na serwerze.
+ </div>
+ <div class="panel">
+ <div class="filters">
+ <input id="timer-name" placeholder="Nazwa bossa">
+ <input id="timer-hours" type="number" min="0" step="0.5"
+ placeholder="Liczba godzin">
+ <button class="gold" data-action="timer-add">Dodaj licznik</button>
+ </div>
+ </div>
+ <div class="cards" style="margin-top:15px">
+ ${Object.entries(timers).map(([name,end])=>
+ `<div class="card">
+ <h3>${esc(name)}</h3>
+ <div class="timer" data-end="${Number(end)}"></div>
+ <button data-action="timer-delete"
+ data-name="${esc(name)}">Usuń</button>
+ </div>`).join("")}
+ </div>`;
+}
+
+function tick(){
+ document.querySelectorAll("[data-end]").forEach(el=>{
+ const sec=Math.max(0,Math.ceil((Number(el.dataset.end)-Date.now())/1000));
+ const h=Math.floor(sec/3600);
+ const m=Math.floor(sec%3600/60);
+ const s=sec%60;
+ el.textContent=sec===0?"Czas upłynął":
+ [h,m,s].map(v=>String(v).padStart(2,"0")).join(":");
+ });
+}
+
+function backupHTML(){
+ return `<h2>💾 Kopia zapasowa</h2>
+ <div class="panel">
+ <p>Eksportuj Bestiary, Bosstiary, ulubione i liczniki bossów.</p>
+ <button class="gold" data-action="export">Pobierz kopię JSON</button>
+ <h3>Przywróć dane</h3>
+ <p>Import zastąpi obecny zapis po potwierdzeniu.</p>
+ <input id="backup-file" type="file" accept=".json,application/json">
+ </div>`;
+}
+
+function render(){
+ renderNav();
+ $("more").hidden=true;
+ const view=$("view");
+
+ if(page==="dashboard")view.innerHTML=dashboard();
+ else if(page==="compare")view.innerHTML=compareHTML();
+ else if(page==="timers"){view.innerHTML=timersHTML();tick()}
+ else if(page==="backup")view.innerHTML=backupHTML();
+ else{
+ const title=pages.find(p=>p[0]===page);
+ view.innerHTML=`<h2>${title[1]} ${title[2]}</h2>
+ ${page==="items"||page==="charms"?filters():monsterFilters()}
+ ${page==="loot"?`<div class="notice">
+ Szanse lootu są wartościami źródłowymi bez potwierdzonej jednostki.
+ Ceny nie są cenami aktualnego Market.</div>`:""}
+ <p id="counter"></p>
+ <div id="results" class="cards"></div>`;
+ renderResults();
+ }
+}
+
+function saveKills(m,value){
+ progress[m.name]=Math.max(0,Math.min(
+ Number(m.bestiary_kills)||0,
+ Math.floor(Number(value)||0)));
+ write("tibiaBestiary",progress);
+ renderResults();
+}
+
+document.addEventListener("input",e=>{
+ if(e.target.id==="search"){
+ query=e.target.value.trim().toLowerCase();
+ limit=24;
+ renderResults();
+ }
 });
 
-$("resetFilters").onclick=()=>{
+document.addEventListener("change",async e=>{
+ const id=e.target.id;
+ const v=e.target.value;
 
-  $("search").value="";
-  $("locationSearch").value="";
-  $("element").value="";
-  $("resistance").value="weak";
-  $("difficulty").value="";
-  $("status").value="";
-  $("sort").value="name";
-  $("view").value="full";
+ if(id==="sort")sort=v;
+ else if(id==="difficulty")difficulty=v;
+ else if(id==="status")status=v;
+ else if(id==="element")element=v;
+ else if(id==="resistance")resistance=v;
+ else if(id==="backup-file"){
+ try{
+ const file=e.target.files[0];
+ if(!file)return;
+ const data=JSON.parse(await file.text());
+ const object=v=>v&&typeof v==="object"&&!Array.isArray(v);
+ if(!object(data.progress)||!object(data.bossProgress)||
+ !object(data.timers)||!Array.isArray(data.favorites)||
+ !data.favorites.every(v=>typeof v==="string"))
+ throw new Error("Nieprawidłowy format kopii");
+ for(const obj of [data.progress,data.bossProgress,data.timers]){
+ if(!Object.values(obj).every(v=>typeof v==="number"&&Number.isFinite(v)&&v>=0))
+ throw new Error("Nieprawidłowe wartości");
+ }
+ if(!confirm("Zastąpić aktualny postęp kopią zapasową?"))return;
+ progress=data.progress;
+ bossProgress=data.bossProgress;
+ timers=data.timers;
+ favorites=data.favorites;
+ write("tibiaBestiary",progress);
+ write("tibiaBosstiary",bossProgress);
+ write("tibiaBossTimers",timers);
+ write("tibiaFavorites",favorites);
+ render();
+ }catch(err){alert(err.message)}
+ return;
+ }else return;
 
-  expanded.clear();
-  limit=24;
+ limit=24;
+ renderResults();
+});
 
-  render();
-};
+document.addEventListener("click",e=>{
+ const button=e.target.closest("button");
+ if(!button)return;
+
+ if(button.dataset.page){
+ openPage(button.dataset.page);
+ return;
+ }
+
+ const action=button.dataset.action;
+ if(!action)return;
+
+ if(action==="clear-compare"){
+ selected.clear();render();return;
+ }
+
+ if(action==="timer-add"){
+ const name=$("timer-name").value.trim();
+ const hours=Number($("timer-hours").value);
+ if(!name||!Number.isFinite(hours)||hours<=0){
+ alert("Podaj nazwę bossa i dodatnią liczbę godzin.");
+ return;
+ }
+ timers[name]=Date.now()+hours*3600000;
+ write("tibiaBossTimers",timers);
+ render();return;
+ }
+
+ if(action==="timer-delete"){
+ delete timers[button.dataset.name];
+ write("tibiaBossTimers",timers);
+ render();return;
+ }
+
+ if(action==="export"){
+ const data={version:"4.0",progress,favorites,bossProgress,timers};
+ const blob=new Blob([JSON.stringify(data,null,2)],
+ {type:"application/json"});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");
+ a.href=url;
+ a.download="tibia-wiki-backup.json";
+ a.click();
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
+ return;
+ }
+
+ const card=button.closest("[data-id]");
+ if(!card)return;
+ const m=monsters.find(x=>String(x.article_id)===card.dataset.id);
+ if(!m)return;
+
+ if(action==="favorite"){
+ favorites=favorites.includes(m.name)?
+ favorites.filter(x=>x!==m.name):[...favorites,m.name];
+ write("tibiaFavorites",favorites);
+ renderResults();
+ }
+
+ if(action==="compare"){
+ if(selected.has(m.name))selected.delete(m.name);
+ else{
+ if(selected.size>=6){alert("Maksymalnie 6 potworów.");return}
+ selected.add(m.name);
+ }
+ renderResults();
+ }
+
+ if(action==="save")saveKills(m,card.querySelector(".kill-input").value);
+ if(action==="add")saveKills(m,kills(m)+100);
+
+ if(action==="complete"){
+ if(finished(m)&&!confirm("Zresetować postęp?"))return;
+ saveKills(m,finished(m)?0:m.bestiary_kills);
+ }
+
+ if(action==="boss-save"||action==="boss-add"){
+ bossProgress[m.name]=action==="boss-add"?
+ (Number(bossProgress[m.name])||0)+1:
+ Math.max(0,Math.floor(Number(card.querySelector(".boss-input").value)||0));
+ write("tibiaBosstiary",bossProgress);
+ renderResults();
+ }
+});
 
 $("more").onclick=()=>{
-
-  limit+=24;
-  render();
+ limit+=24;
+ renderResults();
 };
 
-fetch("./monsters.json",{cache:"no-cache"})
+setInterval(tick,1000);
 
-  .then(r=>{
+async function loadJSON(file,fallback){
+ try{
+ const response=await fetch("./"+file,{cache:"no-cache"});
+ if(!response.ok)throw new Error(file);
+ const data=await response.json();
+ if(Array.isArray(fallback)&&!Array.isArray(data))
+ throw new Error(file);
+ return data;
+ }catch{
+ loadErrors.push(file);
+ return fallback;
+ }
+}
 
-    if(!r.ok)
-      throw new Error("Nie znaleziono bazy danych");
+async function start(){
+ [monsters,items,charms,metadata]=await Promise.all([
+ loadJSON("monsters.json",[]),
+ loadJSON("items.json",[]),
+ loadJSON("charms.json",[]),
+ loadJSON("database_info.json",{})
+ ]);
 
-    return r.json();
-  })
+ monsters=monsters.filter(m=>typeof m.name==="string");
+ items=items.filter(m=>typeof m.name==="string");
+ charms=charms.filter(m=>typeof m.name==="string");
+ metadata=metadata||{};
+ render();
+}
 
-  .then(data=>{
-
-    if(!Array.isArray(data))
-      throw new Error("Nieprawidłowa baza danych");
-
-    monsters=data.filter(
-      m=>m && typeof m.name==="string"
-    );
-
-    updateDashboard();
-    render();
-  })
-
-  .catch(error=>{
-
-    $("counter").textContent=
-      "Błąd ładowania bazy: "+error.message;
-  });
-
+start();
 </script>
-
 </body>
 </html>
