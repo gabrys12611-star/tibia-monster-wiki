@@ -158,5 +158,6 @@ jobs:
           git add monsters.json
           if ! git diff --cached --quiet; then
             git commit -m "Update monsters and bestiary"
+            git pull --rebase origin main
             git push
           fi
