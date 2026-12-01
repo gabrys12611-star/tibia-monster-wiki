@@ -1,0 +1,528 @@
+
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tibia Premium 8.0</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b1018;color:#e5eaf2;font-family:Arial,sans-serif}
+header{padding:25px;background:#151e2c;border-bottom:2px solid #c9a35e}
+h1,h2,h3{color:#e5bf76}
+main{max-width:1200px;margin:auto;padding:16px}
+.panel,.item{background:#151e2c;border:1px solid #344155;border-radius:12px;padding:16px;margin-bottom:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+label{display:block;color:#aab8ca;margin:8px 0}
+input,select,button{width:100%;padding:13px;border:1px solid #46546a;border-radius:8px;background:#202c3c;color:white;font-size:16px}
+button{background:#d6ad65;color:#111;font-weight:bold;cursor:pointer;margin-top:16px}
+a{color:#e5bf76}
+.green{color:#62dfa0}
+.red{color:#ff8585}
+.muted{color:#aab8ca;font-size:13px}
+.item img{width:64px;height:64px;object-fit:contain;image-rendering:pixelated}
+.element{background:#202c3c;border-radius:8px;padding:10px;text-align:center}
+.bar{height:6px;background:#354258;border-radius:5px;margin-top:8px}
+.fill{height:6px;border-radius:5px}
+.imbue{padding:8px;background:#20372f;color:#83e5b3;border-radius:6px;margin-top:6px;font-size:13px}
+footer{text-align:center;padding:25px;color:#8998ad}
+</style>
+</head>
+<body>
+
+<header>
+<h1>⚔ Tibia Monster Wiki</h1>
+<p>PREMIUM 8.0 — SMART HUNT ADVISOR PRO</p>
+<a href="./premium7.html">← Premium 7.0</a>
+</header>
+
+<main>
+<div class="panel">
+<h2>🎯 Hunt Advisor</h2>
+<p id="status">Ładowanie baz danych...</p>
+
+<div class="grid">
+<div>
+<label>Profesja</label>
+<select id="voc">
+<option value="knight">Elite Knight</option>
+<option value="paladin">Royal Paladin</option>
+<option value="sorcerer">Master Sorcerer</option>
+<option value="druid">Elder Druid</option>
+<option value="monk">Exalted Monk</option>
+</select>
+</div>
+
+<div>
+<label>Level</label>
+<input id="level" type="number" min="1" value="500">
+</div>
+
+<div>
+<label>Potwór</label>
+<input id="monster" list="monsterList" placeholder="Wpisz nazwę potwora">
+<datalist id="monsterList"></datalist>
+</div>
+
+<div>
+<label>Styl gry</label>
+<select id="mode">
+<option value="balanced">Balanced</option>
+<option value="offensive">Offensive</option>
+<option value="defensive">Defensive</option>
+</select>
+</div>
+
+<div>
+<label>Rodzaj broni</label>
+<select id="weapon"></select>
+</div>
+
+<div>
+<label>Poziom imbuingów</label>
+<select id="tier">
+<option>Powerful</option>
+<option>Intricate</option>
+<option>Basic</option>
+</select>
+</div>
+</div>
+
+<button id="analyse" disabled>⚔ ANALIZUJ POTWORA</button>
+</div>
+
+<div id="result"></div>
+</main>
+
+<footer>Tibia Monster Wiki • Premium 8.0</footer>
+
+<script>
+const $=id=>document.getElementById(id);
+let monsters=[],items=[];
+
+const elements=[
+"physical","fire","ice","earth",
+"energy","holy","death"
+];
+
+const icons={
+physical:"⚔",fire:"🔥",ice:"❄",
+earth:"🌿",energy:"⚡",holy:"☀",death:"💀"
+};
+
+const protectionNames={
+fire:"Dragon Hide",
+ice:"Lich Shroud",
+earth:"Snake Skin",
+energy:"Cloud Fabric",
+holy:"Demon Presence",
+death:"Quara Scale"
+};
+
+const weapons={
+knight:["Sword Weapons","Axe Weapons","Club Weapons"],
+paladin:["Distance Weapons"],
+sorcerer:["Wands"],
+druid:["Rods"],
+monk:["Fist Fighting Weapons"]
+};
+
+const skills={
+knight:["sword","axe","club"],
+paladin:["distance"],
+sorcerer:["magic"],
+druid:["magic"],
+monk:["fist"]
+};
+
+const slots={
+"Helmet":"Helmets",
+"Armor":"Armors",
+"Legs":"Legs",
+"Boots":"Boots",
+"Amulet":"Amulets and Necklaces",
+"Ring":"Rings"
+};
+
+function num(v){
+return parseFloat(v)||0;
+}
+
+function esc(v){
+return String(v??"").replace(/[&<>"']/g,c=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",
+'"':"&quot;","'":"&#39;"
+}[c]));
+}
+
+function attr(i){
+return i.attributes||{};
+}
+
+function eligible(i,v,l){
+const a=attr(i);
+const restriction=String(a.vocation||"").toLowerCase();
+
+if(num(a.level)>l)return false;
+
+if(restriction &&
+!restriction.includes(v) &&
+restriction!=="none")return false;
+
+if(i.type_secondary==="Fansite Items")return false;
+
+return true;
+}
+
+function updateWeapons(){
+$("weapon").innerHTML=weapons[$("voc").value]
+.map(w=>`<option>${esc(w)}</option>`).join("");
+}
+
+function damageProfile(m){
+return elements.map(e=>({
+element:e,
+damage:num((m.max_damage||{})[e])
+})).filter(x=>x.damage>0)
+.sort((a,b)=>b.damage-a.damage);
+}
+
+function protection(i,e){
+return num(attr(i)[e+"%"]);
+}
+
+function score(i,m,v,mode,profile){
+const a=attr(i);
+let defense=0;
+let offense=0;
+const total=profile.reduce((s,x)=>s+x.damage,0);
+
+for(const e of elements){
+const p=protection(i,e);
+const d=profile.find(x=>x.element===e);
+defense+=p*(total?(d?d.damage/total:0):0.14);
+}
+
+defense+=num(a.armor)*0.45;
+defense+=num(a.defense)*0.15;
+
+let activeSkills=skills[v];
+
+if(v==="knight"){
+activeSkills=[$("weapon").value.split(" ")[0].toLowerCase()];
+}
+
+for(const skill of activeSkills){
+offense+=num(a[skill])*3;
+}
+
+offense+=num(a["attack+"])*1.5;
+offense+=num(a.attack)*0.7*
+(m.physical==null?1:num(m.physical)/100);
+
+for(const e of elements){
+offense+=num(a[e+"_attack"])*0.7*
+(m[e]==null?1:num(m[e])/100);
+}
+
+offense+=num(a["critical%"])*0.3;
+
+const utility=num(a.imbue_slots)*2;
+
+if(mode==="offensive")
+return offense*2+defense*0.6+utility;
+
+if(mode==="defensive")
+return defense*3+offense*0.5+utility;
+
+return defense*1.7+offense+utility;
+}
+
+function choose(type,m,v,l,mode,profile,filter){
+return items.filter(i=>
+i.item_type===type &&
+eligible(i,v,l) &&
+(!filter||filter(i))
+).sort((a,b)=>
+score(b,m,v,mode,profile)-
+score(a,m,v,mode,profile)
+)[0];
+}
+
+function imbuements(i,slot,v,mode,profile){
+const count=num(attr(i).imbue_slots);
+if(!count)return [];
+
+const tier=$("tier").value;
+const result=[];
+
+const protect=profile.find(x=>
+protectionNames[x.element]);
+
+const elemental=protect?
+protectionNames[protect.element]:null;
+
+const skillName={
+paladin:"Precision",
+sorcerer:"Epiphany",
+druid:"Epiphany"
+}[v];
+
+if(slot==="Weapon"){
+if(v==="sorcerer"||v==="druid"){
+result.push("Void","Strike");
+}else{
+result.push("Strike","Void","Vampirism");
+}
+}
+
+if(slot==="Helmet"){
+result.push("Void");
+if(skillName)result.push(skillName);
+}
+
+if(slot==="Armor"){
+if(mode==="defensive"&&elemental)
+result.push(elemental);
+
+result.push("Vampirism");
+
+if(elemental&&!result.includes(elemental))
+result.push(elemental);
+}
+
+if(slot==="Shield"||slot==="Spellbook"){
+if(elemental)result.push(elemental);
+}
+
+if(slot==="Boots"){
+result.push("Swiftness");
+}
+
+return result.slice(0,count)
+.map(name=>tier+" "+name);
+}
+
+function itemCard(i,slot,v,mode,profile){
+if(!i)return "";
+
+const a=attr(i);
+const imb=imbuements(i,slot,v,mode,profile);
+
+const stats=Object.entries(a)
+.filter(([k])=>[
+"armor","attack","attack+","defense",
+"distance","magic","sword","axe","club",
+"fist","damage_type","damage_range",
+"hands","imbue_slots"
+].includes(k)||k.endsWith("%")||
+k.endsWith("_attack"))
+.map(([k,val])=>
+`<div>${esc(k)}: ${esc(val)}</div>`)
+.join("");
+
+return `
+<div class="item">
+<div class="muted">${esc(slot)}</div>
+<img src="./${esc(i.image_url||"")}" alt="">
+<h3>${esc(i.name)}</h3>
+<p>Level: ${num(a.level)||"Brak wymogu"}</p>
+${stats}
+<h4>💎 Sugerowane imbuingi</h4>
+${imb.map(x=>
+`<div class="imbue">${esc(x)}</div>`
+).join("")}
+${num(a.imbue_slots)>imb.length?
+'<p class="muted">Pozostałe sloty wymagają ręcznego doboru.</p>':""}
+${!num(a.imbue_slots)?
+'<p class="muted">Brak slotów</p>':""}
+<p><a href="${esc(i.wiki_url)}"
+target="_blank" rel="noopener">Sprawdź na Wiki</a></p>
+</div>`;
+}
+
+function analyse(){
+const v=$("voc").value;
+const l=num($("level").value);
+const mode=$("mode").value;
+
+const name=$("monster").value.trim().toLowerCase();
+
+const m=monsters.find(x=>
+String(x.name).toLowerCase()===name||
+String(x.title).toLowerCase()===name);
+
+if(!m){
+$("result").textContent="Wybierz potwora z listy.";
+return;
+}
+
+if(l<1){
+$("result").textContent="Podaj poprawny level.";
+return;
+}
+
+const profile=damageProfile(m);
+
+const weakness=elements.map(e=>({
+element:e,value:m[e]
+})).filter(x=>x.value!=null)
+.sort((a,b)=>b.value-a.value);
+
+let html=`
+<div class="panel">
+<img src="./${esc(m.image_url)}"
+width="90" alt="">
+<h2>${esc(m.title||m.name)}</h2>
+<p>❤️ HP: ${esc(m.hp)} | EXP: ${esc(m.exp)}</p>
+<h3>🎯 Podatności potwora</h3>
+<div class="grid">`;
+
+for(const x of weakness){
+const color=x.value>100?"#62dfa0":
+x.value<100?"#ff8585":"#aab8ca";
+
+html+=`
+<div class="element">
+${icons[x.element]} ${esc(x.element)}
+<h3 style="color:${color}">${x.value}%</h3>
+<div class="bar">
+<div class="fill" style="background:${color};
+width:${Math.min(100,x.value/2)}%"></div>
+</div>
+</div>`;
+}
+
+html+="</div>";
+
+html+=weakness.length?
+`<p>Najwyższy mnożnik obrażeń:
+<strong class="green">
+${esc(weakness[0].element)}
+${weakness[0].value}%</strong></p>`:"";
+
+html+="<h3>🛡 Ataki potwora</h3>";
+
+html+=profile.length?
+profile.map(x=>
+`<p>${icons[x.element]} ${esc(x.element)}:
+${x.damage} maks. obrażeń</p>`
+).join(""):
+'<p class="red">Brak danych o atakach. Ochrona ma charakter ogólny.</p>';
+
+html+="</div>";
+
+const set=[];
+
+function add(slot,type,filter){
+const i=choose(type,m,v,l,mode,profile,filter);
+if(i)set.push({slot,i});
+}
+
+for(const [slot,type] of Object.entries(slots)){
+add(slot,type);
+}
+
+add("Weapon",$("weapon").value);
+
+const weapon=set.find(x=>x.slot==="Weapon")?.i;
+
+if(v==="paladin"){
+add("Quiver","Quivers");
+}else if(weapon&&
+String(attr(weapon).hands).toLowerCase()==="one"){
+if(v==="sorcerer"||v==="druid"){
+add("Spellbook","Spellbooks");
+}else{
+add("Shield","Shields");
+}
+}
+
+html+=`
+<div class="panel">
+<h2>🏆 Rekomendowany zestaw</h2>
+<p>${esc(v.toUpperCase())} • Level ${l}
+• ${esc(mode)}</p>
+<p class="muted">Ranking orientacyjny.
+Imbuingi wymagają potwierdzenia kompatybilności
+na Wiki lub w Imbuing Shrine.</p>
+<div class="grid">`;
+
+for(const x of set){
+html+=itemCard(x.i,x.slot,v,mode,profile);
+}
+
+html+="</div></div>";
+
+html+=`
+<div class="panel">
+<h2>🛡 Ochrona zestawu</h2>
+<p class="muted">Ochrona przedmiotów bez imbuingów,
+obliczona multiplikatywnie.</p>
+<div class="grid">`;
+
+for(const e of elements){
+const remaining=set.reduce((p,x)=>
+p*(1-protection(x.i,e)/100),1);
+
+const value=(1-remaining)*100;
+
+html+=`
+<div class="element">
+${icons[e]} ${esc(e)}
+<h3>${value.toFixed(2)}%</h3>
+</div>`;
+}
+
+html+="</div></div>";
+
+$("result").innerHTML=html;
+}
+
+async function start(){
+try{
+const responses=await Promise.all([
+fetch("./monsters.json"),
+fetch("./items.json")
+]);
+
+if(responses.some(r=>!r.ok))
+throw new Error("Nie udało się pobrać baz.");
+
+[monsters,items]=await Promise.all(
+responses.map(r=>r.json())
+);
+
+$("monsterList").innerHTML=monsters.map(m=>
+`<option value="${esc(m.title||m.name)}"></option>`
+).join("");
+
+$("status").textContent=
+"🟢 Online | Potwory: "+monsters.length+
+" | Przedmioty: "+items.length;
+
+$("analyse").disabled=false;
+updateWeapons();
+
+}catch(error){
+$("status").textContent="Błąd: "+error.message;
+}
+}
+
+$("analyse").onclick=analyse;
+
+$("voc").onchange=()=>{
+updateWeapons();
+if($("monster").value)analyse();
+};
+
+for(const id of ["level","mode","weapon","tier","monster"]){
+$(id).onchange=()=>{
+if($("monster").value)analyse();
+};
+}
+
+start();
+</script>
+</body>
+</html>
