@@ -1,0 +1,1759 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tibia Monster Wiki Premium 4.0</title>
+<style>
+:root{
+ --gold:#e6bd70;
+ --bg:#090d14;
+ --card:#151c28;
+ --border:#303b4d;
+ --green:#38d996;
+ --red:#ff6565;
+ --muted:#aab4c4;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:var(--bg);
+ color:#eee;
+ font-family:Arial,sans-serif;
+}
+header{
+ padding:35px 15px;
+ text-align:center;
+ background:linear-gradient(135deg,#111827,#30271b,#111827);
+ border-bottom:2px solid var(--gold);
+}
+h1{
+ color:var(--gold);
+ font-size:clamp(23px,5vw,42px);
+ letter-spacing:2px;
+ margin:10px 0;
+}
+h2,h3,h4{color:var(--gold)}
+small,.muted{color:var(--muted)}
+main{max-width:1500px;margin:auto;padding:15px}
+nav{
+ display:flex;
+ gap:8px;
+ overflow-x:auto;
+ padding:12px;
+ background:#111722;
+ position:sticky;
+ top:0;
+ z-index:10;
+ border-bottom:1px solid var(--border);
+}
+button,input,select{
+ padding:12px;
+ border:1px solid var(--border);
+ border-radius:8px;
+ background:#202938;
+ color:white;
+ font-size:14px;
+}
+button{cursor:pointer}
+button:hover{border-color:var(--gold)}
+nav button{white-space:nowrap}
+nav button.active,.gold{
+ background:var(--gold);
+ color:#17120a;
+ font-weight:bold;
+}
+.dashboard,.menu{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+ gap:12px;
+ margin:15px 0;
+}
+.tile,.panel,.card{
+ background:var(--card);
+ border:1px solid var(--border);
+ border-radius:12px;
+ padding:16px;
+}
+.tile{text-align:center}
+.tile strong{
+ display:block;
+ color:var(--gold);
+ font-size:26px;
+ margin:8px 0;
+}
+.menu button{
+ min-height:100px;
+ font-size:15px;
+ color:var(--gold);
+}
+.menu span{
+ display:block;
+ font-size:30px;
+ margin-bottom:10px;
+}
+.filters{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
+ gap:10px;
+ margin:15px 0;
+}
+.filters input,.filters select{width:100%;min-width:0}
+.search{grid-column:1/-1}
+.cards{
+ display:grid;
+ grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));
+ gap:15px;
+}
+.card{
+ background:linear-gradient(145deg,#19212f,#121824);
+ min-width:0;
+}
+.card:hover{border-color:var(--gold)}
+.head{
+ display:flex;
+ align-items:center;
+ gap:14px;
+ margin-bottom:14px;
+}
+.head h3{margin:0 0 8px;text-transform:capitalize}
+.sprite{
+ width:78px;
+ height:78px;
+ object-fit:contain;
+ image-rendering:pixelated;
+ background:#0b111a;
+ border-radius:10px;
+ flex-shrink:0;
+}
+.item-sprite{
+ width:42px;
+ height:42px;
+ object-fit:contain;
+ image-rendering:pixelated;
+}
+.stats{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:8px;
+ margin:12px 0;
+}
+.stats div{
+ text-align:center;
+ background:#101621;
+ border:1px solid var(--border);
+ border-radius:8px;
+ padding:10px 3px;
+ font-size:12px;
+}
+.stats strong{
+ display:block;
+ color:var(--gold);
+ margin-top:7px;
+ font-size:18px;
+}
+details{
+ margin:12px 0;
+ background:#101621;
+ border:1px solid #49402d;
+ border-radius:9px;
+ padding:12px;
+}
+summary{
+ cursor:pointer;
+ color:var(--gold);
+ font-weight:bold;
+ font-size:13px;
+ letter-spacing:.4px;
+}
+details[open] summary{margin-bottom:14px}
+.element{
+ display:grid;
+ grid-template-columns:95px 1fr 52px;
+ gap:8px;
+ align-items:center;
+ margin:10px 0;
+ font-size:13px;
+}
+.bar{
+ height:8px;
+ background:#303846;
+ border-radius:20px;
+ overflow:hidden;
+}
+.bar div{height:100%;border-radius:20px}
+.weak{color:var(--green)}
+.resist{color:var(--red)}
+.neutral{color:var(--muted)}
+.best{
+ padding:12px;
+ border-radius:8px;
+ background:#122a23;
+ color:var(--green);
+ margin:12px 0;
+ font-size:13px;
+}
+.progress{
+ height:9px;
+ background:#303846;
+ border-radius:20px;
+ overflow:hidden;
+ margin:12px 0;
+}
+.progress div{height:100%;background:var(--green)}
+.tracker,.actions{
+ display:flex;
+ gap:7px;
+ margin:10px 0;
+ flex-wrap:wrap;
+}
+.tracker input{flex:1;min-width:65px;width:80px}
+.actions button,.actions a{flex:1}
+a{color:var(--gold)}
+.actions a{
+ text-align:center;
+ padding:12px;
+ border-radius:8px;
+ background:#242d3b;
+ text-decoration:none;
+ font-size:13px;
+}
+.loot-row{
+ display:flex;
+ align-items:center;
+ gap:10px;
+ padding:10px 0;
+ border-bottom:1px solid var(--border);
+}
+.loot-row div{flex:1;min-width:0;overflow-wrap:anywhere}
+.location{
+ padding:10px;
+ margin:6px 0;
+ border:1px solid var(--border);
+ border-radius:7px;
+ line-height:1.5;
+}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td,th{
+ padding:10px;
+ border-bottom:1px solid var(--border);
+ text-align:left;
+}
+.table-wrap{overflow-x:auto}
+#more{
+ display:block;
+ margin:25px auto;
+ min-width:200px;
+}
+#more[hidden]{display:none}
+footer{
+ text-align:center;
+ padding:30px 15px;
+ font-size:12px;
+ color:var(--muted);
+}
+.timer{
+ font-size:30px;
+ color:var(--gold);
+ margin:15px 0;
+ font-variant-numeric:tabular-nums;
+}
+.notice{
+ background:#25251d;
+ border:1px solid #51452b;
+ padding:12px;
+ border-radius:8px;
+ margin:12px 0;
+ color:#e6d4ad;
+ font-size:13px;
+ line-height:1.6;
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div style="font-size:48px">🐉</div>
+ <h1>TIBIA MONSTER WIKI</h1>
+ <small>PREMIUM 4.0 — CREATURE & ITEM DATABASE</small>
+</header>
+
+<nav id="navigation"></nav>
+
+<main>
+ <div id="view">Ładowanie bazy danych...</div>
+ <button id="more" class="gold" hidden>Pokaż więcej</button>
+</main>
+
+<footer>
+ TIBIA MONSTER WIKI PREMIUM 4.0
+ <br><br>
+ Dane społeczności:
+ <a href="https://tibia.fandom.com/">TibiaWiki</a>
+ <br><br>
+ Tibia © CipSoft GmbH. Projekt fanowski.
+</footer>
+
+<script>
+"use strict";
+
+const $=id=>document.getElementById(id);
+
+function read(key,fallback){
+ try{
+  return JSON.parse(localStorage.getItem(key))??fallback;
+ }catch{return fallback}
+}
+
+function write(key,value){
+ try{
+  localStorage.setItem(key,JSON.stringify(value));
+  return true;
+ }catch{
+  alert("Nie udało się zapisać danych.");
+  return false;
+ }
+}
+
+let monsters=[];
+let items=[];
+let charms=[];
+let metadata={};
+let loadErrors=[];
+
+let progress=read("tibiaBestiary",{});
+let favorites=read("tibiaFavorites",[]);
+let bossProgress=read("tibiaBosstiary",{});
+let timers=read("tibiaBossTimers",{});
+
+if(!Array.isArray(favorites))favorites=[];
+
+let selected=new Set();
+let page="dashboard";
+let limit=24;
+let query="";
+let sort="name";
+let difficulty="";
+let status="";
+let element="";
+let resistance="weak";
+
+const elements={
+ physical:"⚔️ Fizyczne",
+ fire:"🔥 Ogień",
+ ice:"❄️ Lód",
+ earth:"🌿 Ziemia",
+ energy:"⚡ Energia",
+ holy:"☀️ Święte",
+ death:"💀 Śmierć",
+ drown:"🌊 Utonięcie",
+ lifedrain:"❤️ Life Drain"
+};
+const damageNames={
+ ...elements,
+ manadrain:"💧 Mana Drain",
+ summons:"Przywołane potwory",
+ total:"Łącznie"
+};
+
+const levels={
+ harmless:"Nieszkodliwe",
+ trivial:"Banalne",
+ easy:"Łatwe",
+ medium:"Średnie",
+ hard:"Trudne",
+ challenging:"Wymagające"
+};
+
+const rarities={
+ common:"Pospolity",
+ uncommon:"Niepospolity",
+ rare:"Rzadki",
+ "very rare":"Bardzo rzadki"
+};
+
+const pages=[
+ ["dashboard","📊","Dashboard"],
+ ["monsters","🐉","Monster Wiki"],
+ ["items","📦","Item Database"],
+ ["loot","💰","Loot Explorer"],
+ ["bestiary","📖","Bestiary Planner"],
+ ["bosses","👑","Bosstiary PRO"],
+ ["timers","⏰","Boss Timer"],
+ ["charms","✨","Charm Database"],
+ ["respawns","📍","Respawn Explorer"],
+ ["compare","⚔️","Hunt Analyzer"],
+ ["favorites","⭐","Ulubione"],
+ ["backup","💾","Kopia zapasowa"]
+];
+
+function esc(v){
+ return String(v??"").replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",
+ '"':"&quot;","'":"&#39;"
+ })[c]);
+}
+
+function num(v){
+ return v==null||v===""
+  ?"Brak danych"
+  :Number(v).toLocaleString("pl-PL");
+}
+
+function image(v,cls="sprite"){
+ const path=String(v??"");
+ if(!/^(sprites|items|charms)\/\d+\.(gif|png|jpg|webp)$/.test(path)){
+  return `<span class="${cls}">—</span>`;
+ }
+ return `<img class="${cls}" loading="lazy"
+ src="./${esc(path)}" alt=""
+ onerror="this.style.visibility='hidden'">`;
+}
+
+function wiki(m){
+ return "https://tibia.fandom.com/wiki/"+
+ encodeURIComponent(String(m.title||m.name||"").replace(/ /g,"_"));
+}
+
+function link(m){
+ return `<a href="${esc(wiki(m))}" target="_blank"
+ rel="noopener noreferrer">TibiaWiki</a>`;
+}
+
+function hasBestiary(m){
+ return Number(m.bestiary_kills)>0;
+}
+
+function isBoss(m){
+ const c=String(m.bosstiary_class||"").toLowerCase();
+ return m.is_boss===1||m.is_boss===true||
+ ["bane","archfoe","nemesis"].includes(c);
+}
+
+function kills(m){
+ return Math.max(0,Math.min(
+ Number(m.bestiary_kills)||0,
+ Number(progress[m.name])||0
+ ));
+}
+
+function finished(m){
+ return hasBestiary(m)&&kills(m)>=Number(m.bestiary_kills);
+}
+
+function earned(){
+ return monsters.filter(finished).reduce(
+ (s,m)=>s+(Number(m.charm_points)||0),0);
+}
+
+function matches(value){
+ return String(value??"").toLowerCase().includes(query);
+}
+
+function openPage(p){
+ page=p;
+ query="";
+ sort="name";
+ difficulty="";
+ status="";
+ element="";
+ limit=24;
+ render();
+ window.scrollTo(0,0);
+}
+
+function renderNav(){
+ $("navigation").innerHTML=pages.map(([id,icon,name])=>
+ `<button data-page="${id}" class="${page===id?"active":""}">
+ ${icon} ${name}</button>`).join("");
+}
+
+function tile(label,value){
+ return `<div class="tile"><small>${label}</small>
+ <strong>${num(value)}</strong></div>`;
+}
+
+function dashboard(){
+ return `<h2>📊 Centrum dowodzenia</h2>
+ <div class="dashboard">
+ ${tile("Potwory",monsters.length)}
+ ${tile("Przedmioty",items.length)}
+ ${tile("Rekordy lootu",metadata.loot_records)}
+ ${tile("Charmy",charms.length)}
+ ${tile("Bestiary",monsters.filter(hasBestiary).length)}
+ ${tile("Bossowie",monsters.filter(isBoss).length)}
+ ${tile("Ukończone Bestiary",monsters.filter(finished).length)}
+ ${tile("Zdobyte Charm Points",earned())}
+ </div>
+ <small>Aktualizacja: ${esc(metadata.updated||"Brak danych")}</small>
+ ${loadErrors.length?`<div class="notice">
+ Nie wczytano: ${esc(loadErrors.join(", "))}
+ </div>`:""}
+ <h2>Moduły portalu</h2>
+ <div class="menu">
+ ${pages.filter(p=>p[0]!=="dashboard").map(([id,icon,name])=>
+ `<button data-page="${id}"><span>${icon}</span>${name}</button>`
+ ).join("")}
+ </div>`;
+}
+function filters(extra=""){
+ return `<div class="filters">
+ <input id="search" class="search"
+ placeholder="🔍 Wyszukaj..."
+ value="${esc(query)}">
+ ${extra}
+ </div>`;
+}
+
+function color(v){
+ return v==null?"neutral":v>100?"weak":v<100?"resist":"neutral";
+}
+
+function resistanceHTML(m){
+ const valid=Object.keys(elements).filter(k=>
+ m[k]!=null&&Number.isFinite(Number(m[k])));
+ const max=valid.length?Math.max(...valid.map(k=>Number(m[k]))):null;
+ const best=valid.filter(k=>Number(m[k])===max)
+ .map(k=>elements[k]).join(", ");
+
+ return `<details open>
+ <summary>🛡️ ODPORNOŚCI I PODATNOŚCI</summary>
+ ${Object.entries(elements).map(([k,label])=>{
+ const v=m[k];
+ const c=v==null?"#8490a2":v>100?"#38d996":
+ v<100?"#ff6565":"#8490a2";
+ return `<div class="element">
+ <span>${label}</span>
+ <div class="bar"><div style="width:${
+ Math.max(0,Math.min(100,(Number(v)||0)/2))
+ }%;background:${c}"></div></div>
+ <strong class="${color(v)}">${v==null?"?":esc(v)+"%"}</strong>
+ </div>`;
+ }).join("")}
+ <div class="best">
+ ${max==null?"Brak danych":max<=0?"Brak dodatniego mnożnika":
+ `🎯 Najwyższy mnożnik: ${esc(best)} — ${max}%`}
+ </div>
+ </details>`;
+}
+
+function bestiaryHTML(m){
+ if(!hasBestiary(m))return "";
+ const total=Number(m.bestiary_kills);
+ const current=kills(m);
+ const percent=Math.round(current/total*100);
+ return `<details open>
+ <summary>📖 BESTIARY & CHARM POINTS</summary>
+ <div class="stats">
+ <div>Wymagane<strong>${num(total)}</strong></div>
+ <div>Charm Points<strong>${num(m.charm_points)}</strong></div>
+ <div>Postęp<strong>${percent}%</strong></div>
+ </div>
+ <small>
+ Trudność: ${esc(levels[String(m.bestiary_level).toLowerCase()]||m.bestiary_level)}
+ <br>Rzadkość: ${esc(rarities[String(m.bestiary_occurrence).toLowerCase()]||m.bestiary_occurrence)}
+ <br>Etapy: ${esc((m.bestiary_stages||[]).join(" / "))}
+ </small>
+ <div class="progress"><div style="width:${percent}%"></div></div>
+ <small>${num(current)} / ${num(total)}</small>
+ <div class="tracker">
+ <input class="kill-input" type="number" min="0"
+ max="${total}" value="${current}">
+ <button data-action="save">Zapisz</button>
+ <button data-action="add">+100</button>
+ </div>
+ <button data-action="complete">
+ ${finished(m)?"✓ Ukończone — resetuj":"Oznacz jako ukończone"}
+ </button>
+ </details>`;
+}
+
+function locations(m){
+ const list=String(m.location||"")
+ .split(/,(?![^()]*\))/)
+ .map(s=>s.trim()).filter(Boolean);
+
+ return `<details ${page==="respawns"?"open":""}>
+ <summary>📍 LOKALIZACJE (${list.length})</summary>
+ ${list.length?list.map(loc=>
+ `<div class="location">📍 ${esc(loc)}</div>`
+ ).join(""):"Brak danych"}
+ ${link(m)}
+ </details>`;
+}
+
+function lootHTML(m){
+ const list=Array.isArray(m.loot)?m.loot:[];
+ return `<details ${page==="loot"?"open":""}>
+ <summary>💰 LOOT (${list.length})</summary>
+ ${list.length?list.map(item=>`
+ <div class="loot-row">
+ ${image(item.image_url,"item-sprite")}
+ <div>
+ <a href="${esc(wiki(item))}" target="_blank"
+ rel="noopener noreferrer">${esc(item.title||item.name)}</a>
+ <br><small>Ilość: ${num(item.min)} – ${num(item.max)}
+ <br>Wartość sprzedaży: ${num(item.value_sell)} GP
+ <br>Szansa (wartość źródłowa): ${esc(item.chance??"Brak danych")}
+ </small>
+ </div>
+ </div>`).join(""):"Brak danych o loocie"}
+ </details>`;
+}
+function damageHTML(m){
+ const list=Object.entries(m.max_damage||{})
+ .filter(([k,v])=>v!=null);
+
+ return `<details>
+ <summary>⚔️ MAKSYMALNE OBRAŻENIA</summary>
+ ${list.length?list.map(([k,v])=>
+ `<div class="loot-row">
+ <div>${esc(damageNames[k]||k)}</div>
+ <strong>${num(v)}</strong>
+ </div>`).join(""):"Brak danych"}
+ </details>`;
+}
+
+function yesno(v){
+ return v==null?"Brak danych":v?"Tak":"Nie";
+}
+
+function properties(m){
+ return `<details>
+ <summary>ℹ️ DODATKOWE INFORMACJE</summary>
+ <p>Klasa: ${esc(m.creature_class||"Brak danych")}</p>
+ <p>Paraliżowanie: ${yesno(m.paralysable)}</p>
+ <p>Widzi niewidzialnych: ${yesno(m.sees_invisible)}</p>
+ <p>Koszt przywołania: ${num(m.summon_cost)}</p>
+ <p>Koszt przekonania: ${num(m.convince_cost)}</p>
+ </details>`;
+}
+
+function bossHTML(m){
+ if(!isBoss(m))return "";
+ const count=Number(bossProgress[m.name])||0;
+ return `<details ${page==="bosses"?"open":""}>
+ <summary>👑 BOSSTIARY PRO</summary>
+ <p>Klasa: ${esc(m.bosstiary_class||"Brak danych")}</p>
+ <p>Cooldown (źródło): ${esc(m.cooldown??"Brak danych")}</p>
+ <p>Pokonania: <strong>${num(count)}</strong></p>
+ <div class="tracker">
+ <input class="boss-input" type="number" min="0" value="${count}">
+ <button data-action="boss-save">Zapisz</button>
+ <button data-action="boss-add">+1</button>
+ </div>
+ </details>`;
+}
+
+function monsterCard(m){
+ return `<article class="card" data-id="${esc(m.article_id)}">
+ <div class="head">
+ ${image(m.image_url)}
+ <div>
+ <h3>${esc(m.title||m.name)}</h3>
+ <small>❤️ HP: ${num(m.hp)}<br>⭐ EXP: ${num(m.exp)}</small>
+ </div>
+ </div>
+ <div class="stats">
+ <div>Pancerz<strong>${num(m.armor)}</strong></div>
+ <div>Mitygacja<strong>${num(m.mitigation)}</strong></div>
+ <div>Szybkość<strong>${num(m.speed)}</strong></div>
+ </div>
+ ${bestiaryHTML(m)}
+ ${bossHTML(m)}
+ ${resistanceHTML(m)}
+ ${lootHTML(m)}
+ ${damageHTML(m)}
+ ${locations(m)}
+ ${properties(m)}
+ <div class="actions">
+ ${link(m)}
+ <button data-action="favorite">
+ ${favorites.includes(m.name)?"★ Usuń":"☆ Ulubione"}
+ </button>
+ <button data-action="compare">
+ ${selected.has(m.name)?"✓ Wybrano":"+ Porównaj"}
+ </button>
+ </div>
+ </article>`;
+}
+
+function option(v,label,current){
+ return `<option value="${esc(v)}"
+ ${current===v?"selected":""}>${esc(label)}</option>`;
+}
+
+function monsterFilters(){
+ return filters(`
+ <select id="sort">
+ ${option("name","Nazwa A-Z",sort)}
+ ${option("hp","Najwięcej HP",sort)}
+ ${option("exp","Najwięcej EXP",sort)}
+ ${option("charm_points","Najwięcej CP",sort)}
+ ${option("kills","Najmniej sztuk",sort)}
+ </select>
+ <select id="difficulty">
+ ${option("","Każda trudność",difficulty)}
+ ${Object.entries(levels).map(([k,v])=>option(k,v,difficulty)).join("")}
+ </select>
+ <select id="status">
+ ${option("","Całe Bestiary",status)}
+ ${option("unfinished","Nieukończone",status)}
+ ${option("finished","Ukończone",status)}
+ </select>
+ <select id="element">
+ ${option("","Wszystkie żywioły",element)}
+ ${Object.entries(elements).map(([k,v])=>option(k,v,element)).join("")}
+ </select>
+ <select id="resistance">
+ ${option("weak","Podatność",resistance)}
+ ${option("resist","Odporność",resistance)}
+ ${option("immune","Niewrażliwość",resistance)}
+ ${option("neutral","Neutralność",resistance)}
+ </select>`);
+}
+function monsterList(){
+ let list=monsters.filter(m=>{
+ if(page==="bestiary"&&!hasBestiary(m))return false;
+ if(page==="bosses"&&!isBoss(m))return false;
+ if(page==="favorites"&&!favorites.includes(m.name))return false;
+ if(page==="respawns"&&!m.location)return false;
+ if(page==="loot"&&!m.loot?.length)return false;
+
+ const found=matches(m.name)||matches(m.title)||
+ (page==="respawns"&&matches(m.location))||
+ (page==="loot"&&(m.loot||[]).some(i=>matches(i.name)||matches(i.title)));
+
+ if(!found)return false;
+ if(difficulty&&String(m.bestiary_level).toLowerCase()!==difficulty)return false;
+ if(status==="finished"&&!finished(m))return false;
+ if(status==="unfinished"&&(!hasBestiary(m)||finished(m)))return false;
+
+ if(element){
+ const v=m[element];
+ if(v==null)return false;
+ if(resistance==="weak"&&!(v>100))return false;
+ if(resistance==="resist"&&!(v>0&&v<100))return false;
+ if(resistance==="immune"&&Number(v)!==0)return false;
+ if(resistance==="neutral"&&Number(v)!==100)return false;
+ }
+ return true;
+ });
+
+ list.sort((a,b)=>{
+ const exactA=a.name.toLowerCase()===query;
+ const exactB=b.name.toLowerCase()===query;
+ if(exactA!==exactB)return exactA?-1:1;
+ if(sort==="name")return a.name.localeCompare(b.name);
+ if(sort==="kills")return (a.bestiary_kills||Infinity)-
+ (b.bestiary_kills||Infinity);
+ return (Number(b[sort])||0)-(Number(a[sort])||0);
+ });
+ return list;
+}
+
+function itemCard(m){
+ return `<article class="card">
+ <div class="head">
+ ${image(m.image_url)}
+ <div><h3>${esc(m.title||m.name)}</h3>
+ <small>${esc(m.item_class||"")}</small></div>
+ </div>
+ <p>Sprzedaż: ${num(m.value_sell)} GP</p>
+ <p>Zakup: ${num(m.value_buy)} GP</p>
+ <p>Waga: ${num(m.weight)} oz</p>
+ <p>Market: ${yesno(m.is_marketable)}</p>
+ <small>${esc(m.flavor_text||"")}</small>
+ <details>
+ <summary>ATRYBUTY</summary>
+ ${Object.entries(m.attributes||{}).map(([k,v])=>
+ `<p>${esc(k)}: ${esc(v)}</p>`).join("")||"Brak danych"}
+ </details>
+ ${link(m)}
+ </article>`;
+}
+
+function charmCard(m){
+ return `<article class="card">
+ <div class="head">
+ ${image(m.image_url)}
+ <div><h3>${esc(m.title||m.name)}</h3>
+ <small>${esc(m.type||"")}</small></div>
+ </div>
+ <h3>${num(m.cost)} CP</h3>
+ <p>${esc(m.effect||"Brak opisu")}</p>
+ ${link(m)}
+ </article>`;
+}
+
+function renderResults(){
+ const target=$("results");
+ if(!target)return;
+
+ let list;
+ let renderer;
+
+ if(page==="items"){
+ list=items.filter(m=>matches(m.name)||matches(m.title)||matches(m.item_class));
+ renderer=itemCard;
+ }else if(page==="charms"){
+ list=charms.filter(m=>matches(m.name)||matches(m.title));
+ renderer=charmCard;
+ }else{
+ list=monsterList();
+ renderer=monsterCard;
+ }
+
+ $("counter").textContent=
+ `Znaleziono: ${num(list.length)} | Wyświetlono: ${Math.min(limit,list.length)}`;
+
+ target.innerHTML=list.slice(0,limit).map(renderer).join("")||
+ `<p>Brak wyników.</p>`;
+
+ $("more").hidden=list.length<=limit;
+}
+
+function compareHTML(){
+ const list=monsters.filter(m=>selected.has(m.name));
+ if(!list.length)return `<h2>⚔️ Hunt Analyzer</h2>
+ <p>W Monster Wiki wybierz maksymalnie 6 potworów.</p>
+ <button data-page="monsters">Przejdź do Monster Wiki</button>`;
+
+ const averages=[];
+ const rows=Object.entries(elements).map(([k,label])=>{
+ const values=list.map(m=>m[k]);
+ const avg=values.every(v=>v!=null)?
+ values.reduce((a,b)=>a+Number(b),0)/values.length:null;
+ if(avg!=null)averages.push([label,avg]);
+
+ return `<tr><td>${label}</td>
+ ${values.map(v=>`<td class="${color(v)}">
+ ${v==null?"?":esc(v)+"%"}</td>`).join("")}
+ <td>${avg==null?"?":avg.toFixed(1)+"%"}</td></tr>`;
+ }).join("");
+
+ averages.sort((a,b)=>b[1]-a[1]);
+
+ return `<h2>⚔️ Hunt Analyzer</h2>
+ <div class="panel table-wrap">
+ <table><tr><th>Żywioł</th>
+ ${list.map(m=>`<th>${esc(m.title||m.name)}</th>`).join("")}
+ <th>Średnia</th></tr>${rows}</table>
+ <p class="weak">Najwyższa średnia:
+ ${averages.length?esc(averages[0][0])+" "+averages[0][1].toFixed(1)+"%":"Brak danych"}
+ </p>
+ <small>Każdy potwór ma jednakową wagę w obliczeniach.</small>
+ </div>
+ <br><button data-action="clear-compare">Wyczyść porównanie</button>`;
+}
+
+function timersHTML(){
+ return `<h2>⏰ Boss Timer</h2>
+ <div class="notice">
+ Ręczny licznik czasu. Nie śledzi rzeczywistych respawnów na serwerze.
+ </div>
+ <div class="panel">
+ <div class="filters">
+ <input id="timer-name" placeholder="Nazwa bossa">
+ <input id="timer-hours" type="number" min="0" step="0.5"
+ placeholder="Liczba godzin">
+ <button class="gold" data-action="timer-add">Dodaj licznik</button>
+ </div>
+ </div>
+ <div class="cards" style="margin-top:15px">
+ ${Object.entries(timers).map(([name,end])=>
+ `<div class="card">
+ <h3>${esc(name)}</h3>
+ <div class="timer" data-end="${Number(end)}"></div>
+ <button data-action="timer-delete"
+ data-name="${esc(name)}">Usuń</button>
+ </div>`).join("")}
+ </div>`;
+}
+function tick(){
+ document.querySelectorAll("[data-end]").forEach(el=>{
+ const sec=Math.max(0,Math.ceil((Number(el.dataset.end)-Date.now())/1000));
+ const h=Math.floor(sec/3600);
+ const m=Math.floor(sec%3600/60);
+ const s=sec%60;
+ el.textContent=sec===0?"Czas upłynął":
+ [h,m,s].map(v=>String(v).padStart(2,"0")).join(":");
+ });
+}
+
+function backupHTML(){
+ return `<h2>💾 Kopia zapasowa</h2>
+ <div class="panel">
+ <p>Eksportuj Bestiary, Bosstiary, ulubione, liczniki bossów, plany i historię huntów.</p>
+ <button class="gold" data-action="export">Pobierz kopię JSON</button>
+ <h3>Przywróć dane</h3>
+ <p>Import zastąpi obecny zapis po potwierdzeniu.</p>
+ <input id="backup-file" type="file" accept=".json,application/json">
+ </div>`;
+}
+
+function render(){
+ renderNav();
+ $("more").hidden=true;
+ const view=$("view");
+
+ if(page==="dashboard")view.innerHTML=dashboard();
+ else if(page==="compare")view.innerHTML=compareHTML();
+ else if(page==="timers"){view.innerHTML=timersHTML();tick()}
+ else if(page==="backup")view.innerHTML=backupHTML();
+ else{
+ const title=pages.find(p=>p[0]===page);
+ view.innerHTML=`<h2>${title[1]} ${title[2]}</h2>
+ ${page==="items"||page==="charms"?filters():monsterFilters()}
+ ${page==="loot"?`<div class="notice">
+ Szanse lootu są wartościami źródłowymi bez potwierdzonej jednostki.
+ Ceny nie są cenami aktualnego Market.</div>`:""}
+ <p id="counter"></p>
+ <div id="results" class="cards"></div>`;
+ renderResults();
+ }
+}
+
+function saveKills(m,value){
+ progress[m.name]=Math.max(0,Math.min(
+ Number(m.bestiary_kills)||0,
+ Math.floor(Number(value)||0)));
+ write("tibiaBestiary",progress);
+ renderResults();
+}
+
+document.addEventListener("input",e=>{
+ if(e.target.id==="search"){
+ query=e.target.value.trim().toLowerCase();
+ limit=24;
+ renderResults();
+ }
+});
+
+document.addEventListener("change",async e=>{
+ const id=e.target.id;
+ const v=e.target.value;
+
+ if(id==="sort")sort=v;
+ else if(id==="difficulty")difficulty=v;
+ else if(id==="status")status=v;
+ else if(id==="element")element=v;
+ else if(id==="resistance")resistance=v;
+ else if(id==="backup-file"){
+ try{
+ const file=e.target.files[0];
+ if(!file)return;
+ const data=JSON.parse(await file.text());
+ const object=v=>v&&typeof v==="object"&&!Array.isArray(v);
+ if(!object(data.progress)||!object(data.bossProgress)||
+ !object(data.timers)||!Array.isArray(data.favorites)||
+ !data.favorites.every(v=>typeof v==="string"))
+ throw new Error("Nieprawidłowy format kopii");
+ for(const obj of [data.progress,data.bossProgress,data.timers]){
+ if(!Object.values(obj).every(v=>typeof v==="number"&&Number.isFinite(v)&&v>=0))
+ throw new Error("Nieprawidłowe wartości");
+ }
+ if(!confirm("Zastąpić aktualny postęp kopią zapasową?"))return;
+ progress=data.progress;
+ bossProgress=data.bossProgress;
+ timers=data.timers;
+ favorites=data.favorites;
+ if(Array.isArray(data.huntHistory))huntHistory=data.huntHistory.filter(validHunt);
+ if(Array.isArray(data.huntPlans))huntPlans=data.huntPlans.filter(validHunt);
+ write("tibiaHuntHistory",huntHistory);write("tibiaHuntPlans",huntPlans);
+ write("tibiaBestiary",progress);
+ write("tibiaBosstiary",bossProgress);
+ write("tibiaBossTimers",timers);
+ write("tibiaFavorites",favorites);
+ render();
+ }catch(err){alert(err.message)}
+ return;
+ }else return;
+
+ limit=24;
+ renderResults();
+});
+document.addEventListener("click",e=>{
+ const button=e.target.closest("button");
+ if(!button)return;
+
+ if(button.dataset.page){
+ openPage(button.dataset.page);
+ return;
+ }
+
+ const action=button.dataset.action;
+ if(!action)return;
+
+ if(action==="clear-compare"){
+ selected.clear();render();return;
+ }
+
+ if(action==="timer-add"){
+ const name=$("timer-name").value.trim();
+ const hours=Number($("timer-hours").value);
+ if(!name||!Number.isFinite(hours)||hours<=0){
+ alert("Podaj nazwę bossa i dodatnią liczbę godzin.");
+ return;
+ }
+ timers[name]=Date.now()+hours*3600000;
+ write("tibiaBossTimers",timers);
+ render();return;
+ }
+
+ if(action==="timer-delete"){
+ delete timers[button.dataset.name];
+ write("tibiaBossTimers",timers);
+ render();return;
+ }
+
+ if(action==="export"){
+ const data={version:"6.0",progress,favorites,bossProgress,timers,huntHistory,huntPlans};
+ const blob=new Blob([JSON.stringify(data,null,2)],
+ {type:"application/json"});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");
+ a.href=url;
+ a.download="tibia-wiki-backup.json";
+ a.click();
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
+ return;
+ }
+
+ const card=button.closest("[data-id]");
+ if(!card)return;
+ const m=monsters.find(x=>String(x.article_id)===card.dataset.id);
+ if(!m)return;
+
+ if(action==="favorite"){
+ favorites=favorites.includes(m.name)?
+ favorites.filter(x=>x!==m.name):[...favorites,m.name];
+ write("tibiaFavorites",favorites);
+ renderResults();
+ }
+
+ if(action==="compare"){
+ if(selected.has(m.name))selected.delete(m.name);
+ else{
+ if(selected.size>=6){alert("Maksymalnie 6 potworów.");return}
+ selected.add(m.name);
+ }
+ renderResults();
+ }
+
+ if(action==="save")saveKills(m,card.querySelector(".kill-input").value);
+ if(action==="add")saveKills(m,kills(m)+100);
+
+ if(action==="complete"){
+ if(finished(m)&&!confirm("Zresetować postęp?"))return;
+ saveKills(m,finished(m)?0:m.bestiary_kills);
+ }
+
+ if(action==="boss-save"||action==="boss-add"){
+ bossProgress[m.name]=action==="boss-add"?
+ (Number(bossProgress[m.name])||0)+1:
+ Math.max(0,Math.floor(Number(card.querySelector(".boss-input").value)||0));
+ write("tibiaBosstiary",bossProgress);
+ renderResults();
+ }
+});
+
+$("more").onclick=()=>{
+ limit+=24;
+ renderResults();
+};
+
+setInterval(tick,1000);
+
+async function loadJSON(file,fallback){
+ try{
+ const response=await fetch("./"+file,{cache:"no-cache"});
+ if(!response.ok)throw new Error(file);
+ const data=await response.json();
+ if(Array.isArray(fallback)&&!Array.isArray(data))
+ throw new Error(file);
+ return data;
+ }catch{
+ loadErrors.push(file);
+ return fallback;
+ }
+}
+
+async function start(){
+ [monsters,items,charms,metadata]=await Promise.all([
+ loadJSON("monsters.json",[]),
+ loadJSON("items.json",[]),
+ loadJSON("charms.json",[]),
+ loadJSON("database_info.json",{})
+ ]);
+
+ monsters=monsters.filter(m=>typeof m.name==="string");
+ items=items.filter(m=>typeof m.name==="string");
+ charms=charms.filter(m=>typeof m.name==="string");
+ metadata=metadata||{};
+ render();
+}
+
+start();
+</script> 
+ 
+<style>
+.calc-panel{
+ background:linear-gradient(145deg,#19212f,#101621);
+ border:1px solid #655333;
+ border-radius:14px;
+ padding:20px;
+ margin:15px 0;
+}
+.calc-panel h2{
+ color:var(--gold);
+ margin-top:0;
+}
+.calc-grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
+ gap:12px;
+ margin:15px 0;
+}
+.calc-field{
+ display:flex;
+ flex-direction:column;
+ gap:8px;
+ min-width:0;
+}
+.calc-field label{
+ color:var(--muted);
+ font-size:13px;
+}
+.calc-field input,
+.calc-field select{
+ width:100%;
+ min-width:0;
+}
+.calc-result{
+ background:#10251f;
+ border:1px solid #286747;
+ border-radius:12px;
+ padding:18px;
+ margin-top:18px;
+}
+.calc-result strong{
+ color:var(--green);
+ font-size:24px;
+ display:block;
+ margin:8px 0;
+}
+.calc-result p{
+ margin:10px 0;
+}
+.calc-button{
+ width:100%;
+ margin-top:12px;
+ background:var(--gold);
+ color:#17120a;
+ font-weight:bold;
+}
+.calc-negative{
+ color:var(--red)!important;
+}
+.calc-loot{
+ margin-top:12px;
+ overflow-x:auto;
+}
+.calc-loot table{
+ min-width:420px;
+}
+.calc-loot td{
+ vertical-align:middle;
+}
+.calc-loot img{
+ width:32px;
+ height:32px;
+ object-fit:contain;
+ image-rendering:pixelated;
+}
+.calc-name{
+ display:flex;
+ align-items:center;
+ gap:8px;
+}
+.calc-note{
+ color:var(--muted);
+ font-size:12px;
+ line-height:1.6;
+ margin:12px 0;
+}
+.calc-shortcut{
+ width:100%;
+ margin-top:10px;
+ color:var(--gold);
+ border-color:#655333;
+}
+</style>
+
+<script>
+"use strict";
+
+document.title="Tibia Monster Wiki Premium 5.0";
+
+const premiumHeader=document.querySelector("header small");
+
+if(premiumHeader){
+ premiumHeader.textContent=
+ "PREMIUM 5.0 — ULTIMATE TIBIA DATABASE";
+}
+
+const premiumFooter=document.querySelector("footer");
+
+if(premiumFooter){
+ premiumFooter.innerHTML=
+ premiumFooter.innerHTML.replace("PREMIUM 4.0","PREMIUM 5.0");
+}
+
+pages.push(
+ ["lootcalc","💰","Loot Calculator"],
+ ["profitcalc","📈","Profit Calculator"],
+ ["expcalc","⭐","EXP Calculator"]
+);
+
+let calcMonster="dragon";
+
+function calcField(id,label,value=0,step=1){
+ return `
+ <div class="calc-field">
+ <label for="${id}">${label}</label>
+ <input id="${id}" type="number"
+ min="0" step="${step}" value="${value}">
+ </div>`;
+}
+
+function calcValue(id){
+ const value=Number($(id)?.value);
+ return Number.isFinite(value)?Math.max(0,value):0;
+}
+
+function calcNumber(value){
+ return Number(value).toLocaleString("pl-PL",{
+ maximumFractionDigits:2
+ });
+}
+
+function calcChance(value){
+ if(value==null||value==="")return "Brak danych";
+ const n=Number(value);
+ return Number.isFinite(n)?
+ calcNumber(n):"Brak danych";
+}
+
+const oldMonsterCard=monsterCard;
+
+monsterCard=function(m){
+ const html=oldMonsterCard(m);
+
+ if(!m.loot?.length)return html;
+
+ return html.replace(
+ "</article>",
+ `<button class="calc-shortcut"
+ data-lootcalc="${esc(m.name)}">
+ 💰 Kalkulator lootu
+ </button></article>`
+ );
+};
+
+lootHTML=function(m){
+ const list=Array.isArray(m.loot)?m.loot:[];
+
+ return `<details ${page==="loot"?"open":""}>
+ <summary>💰 LOOT (${list.length})</summary>
+
+ ${list.length?list.map(item=>`
+ <div class="loot-row">
+ ${image(item.image_url,"item-sprite")}
+
+ <div>
+ <a href="${esc(wiki(item))}"
+ target="_blank"
+ rel="noopener noreferrer">
+ ${esc(item.title||item.name)}
+ </a>
+
+ <br><small>
+ Ilość: ${num(item.min)} – ${num(item.max)}
+ <br>Wartość sprzedaży: ${num(item.value_sell)} GP
+ <br>Szansa (źródło): ${calcChance(item.chance)}
+ </small>
+ </div>
+ </div>
+ `).join(""):"Brak danych o loocie"}
+
+ </details>`;
+};
+
+function lootCalculatorHTML(){
+
+ const list=monsters
+ .filter(m=>Array.isArray(m.loot)&&m.loot.length)
+ .sort((a,b)=>a.name.localeCompare(b.name));
+
+ return `
+ <h2>💰 Loot Calculator</h2>
+
+ <div class="calc-panel">
+
+ <h3>Oblicz szacunkową wartość lootu</h3>
+
+ <div class="calc-field">
+ <label>Wybierz potwora</label>
+
+ <select id="loot-monster">
+${list.map(m=>`
+ <option value="${esc(m.name)}"
+ ${m.name===calcMonster?"selected":""}>
+ ${esc(m.title||m.name)}
+ </option>
+ `).join("")}
+ </select>
+ </div>
+
+ <div class="calc-grid">
+
+ ${calcField("loot-kills","Liczba potworów",100)}
+
+ ${calcField("loot-bonus","Mnożnik lootu",1,0.1)}
+
+ </div>
+
+ <div class="notice">
+ Wynik jest szacunkiem. Kalkulator zakłada,
+ że wartości szans w bazie są procentami.
+ Jednostka źródłowa nie została jeszcze potwierdzona.
+ Ceny pochodzą z bazy, a nie z aktualnego Market.
+ </div>
+
+ <button class="calc-button" data-calc="loot">
+ OBLICZ LOOT
+ </button>
+
+ <div id="loot-result"></div>
+
+ </div>`;
+}
+
+function calculateLoot(){
+
+ const name=$("loot-monster").value;
+ calcMonster=name;
+
+ const monster=monsters.find(m=>m.name===name);
+
+ if(!monster){
+ $("loot-result").textContent="Nie znaleziono potwora.";
+ return;
+ }
+
+ const count=calcValue("loot-kills");
+ const bonus=calcValue("loot-bonus");
+
+ let total=0;
+ let skipped=0;
+
+ const results=(monster.loot||[]).map(item=>{
+
+ if(item.chance==null||item.chance===""||
+ item.value_sell==null||
+ item.min==null||item.max==null){
+ skipped++;
+ return null;
+ }
+
+ const chance=Number(item.chance);
+ const min=Number(item.min);
+ const max=Number(item.max);
+ const price=Number(item.value_sell);
+
+ if(![chance,min,max,price].every(Number.isFinite)||
+ chance<0||chance>100||min<0||max<1||
+ max<min||price<0){
+ skipped++;
+ return null;
+ }
+
+ const average=(Math.max(1,min)+max)/2;
+
+ const quantity=count*(chance/100)*average*bonus;
+
+ const value=quantity*price;
+
+ total+=value;
+
+ return {
+ item,
+ chance,
+ quantity,
+ value
+ };
+
+ }).filter(Boolean).sort((a,b)=>b.value-a.value);
+
+ $("loot-result").innerHTML=`
+
+ <div class="calc-result">
+
+ <small>Szacunkowa wartość uwzględnionego lootu</small>
+
+ <strong>${calcNumber(total)} GP</strong>
+
+ <p>Potwór: ${esc(monster.title||monster.name)}</p>
+
+ <p>Liczba potworów: ${calcNumber(count)}</p>
+
+ <p>Loot na potwora:
+ ${calcNumber(count?total/count:0)} GP</p>
+
+ <small>Pominięte rekordy: ${skipped}</small>
+
+ </div>
+
+ <div class="calc-loot">
+
+ <table>
+
+ <thead>
+ <tr>
+ <th>Przedmiot</th>
+ <th>Szansa*</th>
+ <th>Ilość</th>
+ <th>Wartość</th>
+ </tr>
+ </thead>
+
+ <tbody>
+
+ ${results.map(r=>`
+
+ <tr>
+
+ <td>
+ <div class="calc-name">
+ ${image(r.item.image_url,"item-sprite")}
+ ${esc(r.item.title||r.item.name)}
+ </div>
+ </td>
+
+ <td>${calcNumber(r.chance)}%</td>
+
+ <td>${calcNumber(r.quantity)}</td>
+
+ <td>${calcNumber(r.value)} GP</td>
+
+ </tr>
+
+ `).join("")}
+
+ </tbody>
+
+ </table>
+
+ </div>
+
+ <p class="calc-note">
+ * Założona jednostka procentowa.
+ Ilości są wartościami oczekiwanymi.
+ Średnia ilość przedmiotów jest szacowana
+ na podstawie minimum i maksimum.
+ Rzeczywisty loot może być inny.
+ </p>`;
+}
+
+function profitCalculatorHTML(){
+
+ return `
+
+ <h2>📈 Profit Calculator</h2>
+
+ <div class="calc-panel">
+
+ <h3>Oblicz zarobek z hunta</h3>
+
+ <div class="calc-grid">
+
+ ${calcField("profit-loot","Całkowity loot (GP)",500000)}
+
+ ${calcField("profit-supplies","Supplies (GP)",150000)}
+
+ ${calcField("profit-other","Dodatkowe koszty (GP)",0)}
+
+ ${calcField("profit-hours","Czas hunta (godziny)",1,0.1)}
+
+ ${calcField("profit-players","Liczba graczy",1)}
+
+ </div>
+
+ <button class="calc-button" data-calc="profit">
+ OBLICZ PROFIT
+ </button>
+
+ <div id="profit-result"></div>
+
+ </div>`;
+}
+
+function calculateProfit(){
+
+ const loot=calcValue("profit-loot");
+ const supplies=calcValue("profit-supplies");
+ const other=calcValue("profit-other");
+ const hours=calcValue("profit-hours");
+ const players=Math.max(1,Math.floor(calcValue("profit-players")));
+
+ if(hours<=0){
+ alert("Podaj czas hunta większy od zera.");
+ return;
+ }
+
+ const costs=supplies+other;
+ const profit=loot-costs;
+ const hourly=profit/hours;
+ const playerProfit=profit/players;
+
+ $("profit-result").innerHTML=`
+
+ <div class="calc-result">
+
+ <small>Całkowity profit</small>
+
+ <strong class="${profit<0?"calc-negative":""}">
+ ${calcNumber(profit)} GP
+ </strong>
+
+ <p>💰 Całkowity loot: ${calcNumber(loot)} GP</p>
+
+ <p>📦 Koszty: ${calcNumber(costs)} GP</p>
+
+ <p>⏱️ Profit/h: ${calcNumber(hourly)} GP</p>
+
+ <p>👤 Profit na gracza:
+ ${calcNumber(playerProfit)} GP</p>
+
+ <p>👤 Profit/h na gracza:
+ ${calcNumber(playerProfit/hours)} GP</p>
+
+ <small>Podział po równo pomiędzy graczy.</small>
+
+ </div>`;
+}
+
+function totalLevelExp(level){
+
+ const l=Math.max(1,Math.floor(level));
+
+ return Math.max(0,Math.round(
+ (50/3)*(l*l*l-6*l*l+17*l-12)
+ ));
+
+}
+
+function expCalculatorHTML(){
+
+ return `
+
+ <h2>⭐ EXP Calculator</h2>
+
+ <div class="calc-panel">
+
+ <h3>Zaplanuj zdobywanie poziomów</h3>
+
+ <div class="calc-grid">
+
+ ${calcField("exp-level","Aktualny level",500)}
+
+ ${calcField("exp-target","Docelowy level",600)}
+
+ ${calcField("exp-current","EXP zdobyty na obecnym levelu",0)}
+
+ ${calcField("exp-hour","Rzeczywisty EXP/h",5000000)}
+
+ ${calcField("exp-daily","Godziny gry dziennie",2,0.1)}
+
+ </div>
+
+ <button class="calc-button" data-calc="exp">
+ OBLICZ CZAS
+ </button>
+
+ <div id="exp-result"></div>
+
+ <p class="calc-note">
+ Kalkulator korzysta ze standardowego wzoru
+ doświadczenia Tibii. Podaj rzeczywisty EXP/h
+ uwzględniający używane bonusy.
+ Serwery OTS mogą stosować inne zasady.
+ </p>
+
+ </div>`;
+}
+
+function calculateExp(){
+
+ const current=Math.floor(calcValue("exp-level"));
+ const target=Math.floor(calcValue("exp-target"));
+ const gained=calcValue("exp-current");
+ const hourly=calcValue("exp-hour");
+ const daily=calcValue("exp-daily");
+
+ if(current<1||target<=current){
+ alert("Docelowy level musi być większy od aktualnego.");
+ return;
+ }
+
+ if(hourly<=0||daily<=0||daily>24){
+ alert("Sprawdź EXP/h i liczbę godzin dziennie.");
+ return;
+ }
+
+ const levelGap=
+ totalLevelExp(current+1)-totalLevelExp(current);
+
+ if(gained>=levelGap){
+ alert("EXP obecnego poziomu jest zbyt duży.");
+ return;
+ }
+
+ const needed=Math.max(0,
+ totalLevelExp(target)-
+ totalLevelExp(current)-gained
+ );
+
+ const hours=needed/hourly;
+ const days=hours/daily;
+
+ $("exp-result").innerHTML=`
+
+ <div class="calc-result">
+
+ <small>Potrzebne doświadczenie</small>
+
+ <strong>${calcNumber(needed)} EXP</strong>
+
+ <p>⭐ Level: ${current} → ${target}</p>
+
+ <p>📈 EXP/h: ${calcNumber(hourly)}</p>
+
+ <p>⏱️ Łączny czas: ${calcNumber(hours)} godzin</p>
+
+ <p>📅 Liczba dni: ${calcNumber(days)} (sesji: ${Math.ceil(days)})</p>
+
+ <p>🎯 EXP dziennie:
+ ${calcNumber(hourly*daily)}</p>
+
+ <small>Wynik zakłada stałe tempo zdobywania EXP.</small>
+
+ </div>`;
+}
+
+const oldRender=render;
+
+render=function(){
+
+ if(["lootcalc","profitcalc","expcalc"].includes(page)){
+
+ renderNav();
+
+ $("more").hidden=true;
+
+ if(page==="lootcalc"){
+ $("view").innerHTML=lootCalculatorHTML();
+ }
+
+ if(page==="profitcalc"){
+ $("view").innerHTML=profitCalculatorHTML();
+ }
+
+ if(page==="expcalc"){
+ $("view").innerHTML=expCalculatorHTML();
+ }
+
+ return;
+
+ }
+
+ oldRender();
+
+};
+document.addEventListener("click",e=>{
+
+ const button=e.target.closest("button");
+
+ if(!button)return;
+
+ if(button.dataset.lootcalc){
+
+ calcMonster=button.dataset.lootcalc;
+
+ openPage("lootcalc");
+
+ return;
+
+ }
+
+ const action=button.dataset.calc;
+
+ if(action==="loot")calculateLoot();
+
+ if(action==="profit")calculateProfit();
+
+ if(action==="exp")calculateExp();
+
+});
+
+renderNav();
+
+if(monsters.length){
+ render();
+}
+
+</script>
+<style>
+nav{flex-wrap:wrap;position:relative}nav button{flex:1 0 auto}.v6-menu{display:none} .v6-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.v6-row>*{min-width:0}.v6-chart{height:12px;background:#303846;border-radius:8px;overflow:hidden}.v6-chart i{display:block;height:100%;background:var(--gold)}
+@media(max-width:700px){.v6-menu{display:block;width:100%;border-radius:0}nav:not(.expanded) button:not(.active){display:none}nav{padding:8px} .calc-grid{grid-template-columns:1fr}.stats strong{font-size:15px}.element{grid-template-columns:90px 1fr 45px}.tile strong{font-size:21px}}
+</style>
+<script>
+document.title='Tibia Monster Wiki Premium 6.0';
+premiumHeader.textContent='PREMIUM 6.0 — ULTIMATE TIBIA DATABASE';
+premiumFooter.innerHTML=premiumFooter.innerHTML.replace('PREMIUM 5.0','PREMIUM 6.0');
+const navToggle=document.createElement('button');navToggle.className='v6-menu gold';navToggle.textContent='☰ Menu portalu';navToggle.onclick=()=>{const open=$('navigation').classList.toggle('expanded');navToggle.setAttribute('aria-expanded',String(open));};navToggle.setAttribute('aria-expanded','false');$('navigation').before(navToggle);
+pages.push(['optimizer','📖','Bestiary Optimizer'],['planner','🗺️','Hunt Planner'],['history','📈','Hunt History']);
+let huntHistory=read('tibiaHuntHistory',[]),huntPlans=read('tibiaHuntPlans',[]);if(!Array.isArray(huntHistory))huntHistory=[];if(!Array.isArray(huntPlans))huntPlans=[];
+const v6nav=renderNav;renderNav=function(){v6nav();$('navigation').classList.remove('expanded');navToggle.setAttribute('aria-expanded','false');};
+function validHunt(h){return h&&typeof h.name==="string"&&typeof h.date==="string"&&[h.exp,h.profit,h.hours].every(Number.isFinite)&&h.hours>0&&h.exp>=0;}
+function v6field(id,label,type='text'){return `<div class="calc-field"><label for="${id}">${label}</label><input id="${id}" type="${type}" ${type==='number'?'min="0" step="any"':''}></div>`;}
+function optimizer(){const list=monsters.filter(m=>hasBestiary(m)&&!finished(m)&&Number(m.charm_points)>0).map(m=>({m,left:Number(m.bestiary_kills)-kills(m)})).sort((a,b)=>b.m.charm_points/b.left-a.m.charm_points/a.left);return `<h2>📖 Bestiary Optimizer</h2><p>Ranking według CP na 100 pozostałych zabójstw. Nie uwzględnia szybkości respawnu ani trudności hunta.</p><div class="panel table-wrap"><table><tr><th>Potwór</th><th>Pozostało</th><th>CP</th><th>CP / 100</th></tr>${list.slice(0,100).map(({m,left})=>`<tr><td><button data-v6monster="${esc(m.name)}">${esc(m.title||m.name)}</button></td><td>${num(left)}</td><td>${num(m.charm_points)}</td><td>${calcNumber(m.charm_points/left*100)}</td></tr>`).join('')}</table></div>`;}
+function planner(){return `<h2>🗺️ Hunt Planner</h2><div class="calc-panel"><div class="calc-grid">${v6field('plan-name','Nazwa respawnu')}${v6field('plan-exp','Planowany EXP/h','number')}${v6field('plan-profit','Planowany profit/h (GP)','number')}${v6field('plan-hours','Czas (h)','number')}</div><button class="gold" data-v6="plan">Zapisz plan</button></div><div class="cards">${huntPlans.map((p,i)=>`<article class="card"><h3>${esc(p.name)}</h3><p>EXP: ${num(p.exp*p.hours)}</p><p>Profit: ${num(p.profit*p.hours)} GP</p><p>Czas: ${num(p.hours)} h</p><button data-v6="deleteplan" data-index="${i}">Usuń</button></article>`).join('')}</div>`;}
+function history(){return `<h2>📈 Hunt History</h2><div class="calc-panel"><div class="calc-grid">${v6field('hist-name','Respawn')}${v6field('hist-exp','Zdobyty EXP','number')}${v6field('hist-profit','Profit netto (GP)','number')}${v6field('hist-hours','Czas (h)','number')}</div><button class="gold" data-v6="history">Zapisz hunt</button></div><div class="panel table-wrap"><table><tr><th>Data / Respawn</th><th>EXP/h</th><th>GP/h</th><th></th></tr>${huntHistory.map((h,i)=>`<tr><td>${esc(h.date)}<br>${esc(h.name)}</td><td>${calcNumber(h.exp/h.hours)}</td><td>${calcNumber(h.profit/h.hours)}</td><td><button data-v6="deletehistory" data-index="${i}">Usuń</button></td></tr>`).join('')}</table></div>`;}
+const v6dash=dashboard;dashboard=function(){const all=monsters.filter(hasBestiary),done=all.filter(finished).length,cp=all.reduce((s,m)=>s+(Number(m.charm_points)||0),0);return v6dash()+`<h2>Twój postęp</h2><div class="panel"><p>Bestiary: ${done} / ${all.length}</p><div class="v6-chart"><i style="width:${all.length?done/all.length*100:0}%"></i></div><p>Charm Points: ${num(earned())} / ${num(cp)}</p><div class="v6-chart"><i style="width:${cp?earned()/cp*100:0}%"></i></div></div><div class="dashboard">${tile('Zapisane hunty',huntHistory.length)}${tile('Łączny EXP',huntHistory.reduce((s,h)=>s+h.exp,0))}${tile('Łączny profit GP',huntHistory.reduce((s,h)=>s+h.profit,0))}</div>`;};
+const v6render=render;render=function(){if(['optimizer','planner','history'].includes(page)){renderNav();$('more').hidden=true;$('view').innerHTML=page==='optimizer'?optimizer():page==='planner'?planner():history();if(page==='history')$('hist-profit').removeAttribute('min');return;}v6render();};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.v6monster){openPage('monsters');query=b.dataset.v6monster.toLowerCase();$('search').value=query;renderResults();return;}const a=b.dataset.v6;if(!a)return;if(a==='plan'||a==='history'){const p=a==='plan'?'plan':'hist';const name=$(p+'-name').value.trim(),exp=Number($(p+'-exp').value),profit=Number($(p+'-profit').value),hours=Number($(p+'-hours').value);if(!name||![exp,profit,hours].every(Number.isFinite)||hours<=0||exp<0||(a==='plan'&&profit<0)){alert('Sprawdź dane i podaj dodatni czas.');return;}const obj={name,exp,profit,hours,date:new Date().toLocaleDateString('pl-PL')};if(a==='plan'){huntPlans.push(obj);write('tibiaHuntPlans',huntPlans);}else{huntHistory.unshift(obj);write('tibiaHuntHistory',huntHistory);}}else if(a==='deleteplan'){if(!confirm('Usunąć plan?'))return;huntPlans.splice(Number(b.dataset.index),1);write('tibiaHuntPlans',huntPlans);}else if(a==='deletehistory'){if(!confirm('Usunąć hunt?'))return;huntHistory.splice(Number(b.dataset.index),1);write('tibiaHuntHistory',huntHistory);}render();});
+renderNav();if(monsters.length)render();
+</script>
+
+<style>
+.v7grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}.v7bar{height:12px;background:#e6bd70;border-radius:4px;max-width:100%}.v7tools input,.v7tools select{width:100%;margin:5px 0}.v7tools label{display:block;margin-top:8px}.v7tools button{margin:5px 0}.v7tools a{color:var(--gold)}
+</style>
+<script>
+(()=>{
+const extra=[['v7map','🗺️','Interactive Map'],['v7hunt','⚔️','Hunt Finder'],['v7equip','💎','Equipment Database'],['v7build','🛡️','Equipment Builder'],['v7damage','🧮','Damage Calculator'],['v7boss','👹','Nemesis Tracker'],['v7player','📊','Player Dashboard']];
+pages.push(...extra);document.title='Tibia Monster Wiki Premium 7.0';premiumHeader.textContent='PREMIUM 7.0 — ULTIMATE TIBIA DATABASE';premiumFooter.innerHTML=premiumFooter.innerHTML.replace('PREMIUM 6.0','PREMIUM 7.0');
+const slots=['Helmet','Armor','Legs','Boots','Weapon','Shield','Amulet','Ring'];let gear=read('tibiaV7Gear',{}), sightings=read('tibiaV7Sightings',[]), profile=read('tibiaV7Profile',{});if(!Array.isArray(sightings))sightings=[];
+const label=m=>m.title||m.name;const field=(id,name,type='text',val='')=>`<label for="${id}">${name}</label><input id="${id}" type="${type}" value="${esc(val)}">`;const val=id=>$(id).value;const btn=(a,t)=>`<button class="gold" data-v7="${a}">${t}</button>`;const panel=(s)=>`<div class="panel v7tools">${s}</div>`;const find=(arr,q)=>arr.filter(m=>String(label(m)).toLowerCase().includes(q.toLowerCase()));const equipment=()=>items.filter(m=>/helmet|armor|armour|legs|boots|weapon|sword|axe|club|distance|shield|amulet|ring|wand|rod|bow|quiver|equipment/i.test(String(m.item_class||'')+' '+Object.keys(m.attributes||{}).join(' ')));
+function results(){const q=$('v7q')?.value.trim()||'';let html='';if(page==='v7equip')html=find(equipment(),q).slice(0,40).map(itemCard).join('');if(page==='v7hunt')html=monsters.filter(m=>m.location&&(!q||String(m.location).toLowerCase().includes(q.toLowerCase())||String(label(m)).toLowerCase().includes(q.toLowerCase()))).slice(0,40).map(m=>`<article class="card">${image(m.image_url)}<h3>${esc(label(m))}</h3><p>EXP: ${num(m.exp)} · HP: ${num(m.hp)}</p><p>${esc(m.location)}</p>${link(m)}</article>`).join('');if(page==='v7boss')html=find(monsters.filter(m=>String(m.bosstiary_class).toLowerCase()==='nemesis'),q).slice(0,40).map(m=>`<article class="card">${image(m.image_url)}<h3>${esc(label(m))}</h3><p>${esc(m.location||'Brak lokalizacji')}</p><button data-v7="seen" data-name="${esc(label(m))}">Zapisz obserwację</button> ${link(m)}</article>`).join('');$('v7results').innerHTML=html||'Brak wyników';}
+function show(){let s='';if(page==='v7map')s=panel('<p>Mapa zewnętrzna; brak własnych kafelków mapy.</p><a href="https://tibiamaps.io/map" target="_blank" rel="noopener">Otwórz interaktywną mapę Tibii</a>');if(['v7hunt','v7equip','v7boss'].includes(page)){s=panel((page==='v7hunt'?'<p>Wyszukiwanie lokalizacji z bazy. Brak zweryfikowanych rekomendacji levela i profesji.</p>':page==='v7boss'?'<p>Ręczny dziennik obserwacji, nie wykrywa respawnów na żywo.</p>':'<p>Filtr wyposażenia na podstawie kategorii i atrybutów źródłowych.</p>')+field('v7q','Szukaj'))+'<div id="v7results" class="v7grid"></div>';if(page==='v7boss')s+=panel('<h3>Obserwacje</h3>'+sightings.map(x=>`<p>${esc(x.name)} — ${esc(x.date)}</p>`).join(''));}if(page==='v7build')s=panel('<p>Zapis własnego zestawu. Bez automatycznego sumowania atrybutów.</p>'+slots.map((x,i)=>field('v7slot'+i,x,'text',gear[x]||'')).join('')+btn('gear','Zapisz zestaw'));if(page==='v7damage')s=panel('<p>Szacunek wyłącznie na podstawie procentowej podatności. Nie uwzględnia pancerza, skilli ani formuł czarów.</p>'+field('v7base','Bazowe obrażenia','number')+field('v7mod','Podatność (%)','number','100')+btn('damage','Oblicz')+'<p id="v7out"></p>');if(page==='v7player'){const h=huntHistory.filter(validHunt),hours=h.reduce((a,b)=>a+b.hours,0);s=panel(field('v7name','Postać','text',profile.name||'')+field('v7level','Level','number',profile.level||'')+field('v7voc','Profesja','text',profile.voc||'')+btn('profile','Zapisz profil'))+`<div class="dashboard">${tile('Charm Points',earned())}${tile('Hunty',h.length)}${tile('EXP/h',hours?Math.round(h.reduce((a,b)=>a+b.exp,0)/hours):0)}${tile('GP/h',hours?Math.round(h.reduce((a,b)=>a+b.profit,0)/hours):0)}</div>`;} $('view').innerHTML='<h2>'+esc(extra.find(x=>x[0]===page)[2])+'</h2>'+s;if($('v7results'))results();}
+const old=render;render=function(){if(extra.some(x=>x[0]===page)){renderNav();$('more').hidden=true;show();}else old();};
+const oldOpt=optimizer;optimizer=function(){return oldOpt().replace(/(<button data-v6monster="([^"]*)">)/g,(all,tag,n)=>{const m=monsters.find(x=>esc(x.name)===n);return (m?image(m.image_url):'')+tag;});};
+const oldHist=history;history=function(){const h=huntHistory.filter(validHunt).slice(0,15),max=Math.max(1,...h.map(x=>x.exp/x.hours));return oldHist()+panel('<h3>EXP/h – ostatnie hunty</h3>'+h.map(x=>`<p>${esc(x.name)} · ${num(Math.round(x.exp/x.hours))}</p><div class="v7bar" style="width:${100*x.exp/x.hours/max}%"></div><p>GP/h: ${num(Math.round(x.profit/x.hours))}</p>`).join(''));};
+document.addEventListener('input',e=>{if(e.target.id==='v7q')results();});document.addEventListener('click',e=>{const b=e.target.closest('[data-v7]');if(!b)return;switch(b.dataset.v7){case 'gear':gear=Object.fromEntries(slots.map((x,i)=>[x,val('v7slot'+i)]));if(write('tibiaV7Gear',gear))alert('Zapisano zestaw');break;case 'profile':profile={name:val('v7name'),level:val('v7level'),voc:val('v7voc')};if(write('tibiaV7Profile',profile))alert('Zapisano profil');break;case 'damage':{const a=Number(val('v7base')),m=Number(val('v7mod'));$('v7out').textContent=val('v7base')!==''&&val('v7mod')!==''&&Number.isFinite(a*m)&&a>=0&&m>=0?'Szacunek: '+num(Math.round(a*m/100)):'Podaj poprawne liczby';break;}case 'seen':sightings.unshift({name:b.dataset.name,date:new Date().toLocaleString('pl-PL')});write('tibiaV7Sightings',sightings);show();break;}});renderNav();if(monsters.length)render();
+})();
+</script>
+
+</body>
+</html>
