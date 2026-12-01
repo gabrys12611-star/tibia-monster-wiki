@@ -349,7 +349,6 @@ const elements={
  drown:"🌊 Utonięcie",
  lifedrain:"❤️ Life Drain"
 };
-
 const damageNames={
  ...elements,
  manadrain:"💧 Mana Drain",
@@ -497,7 +496,6 @@ function dashboard(){
  ).join("")}
  </div>`;
 }
-
 function filters(extra=""){
  return `<div class="filters">
  <input id="search" class="search"
@@ -602,7 +600,6 @@ function lootHTML(m){
  </div>`).join(""):"Brak danych o loocie"}
  </details>`;
 }
-
 function damageHTML(m){
  const list=Object.entries(m.max_damage||{})
  .filter(([k,v])=>v!=null);
@@ -715,7 +712,6 @@ function monsterFilters(){
  ${option("neutral","Neutralność",resistance)}
  </select>`);
 }
-
 function monsterList(){
  let list=monsters.filter(m=>{
  if(page==="bestiary"&&!hasBestiary(m))return false;
@@ -874,7 +870,6 @@ function timersHTML(){
  </div>`).join("")}
  </div>`;
 }
-
 function tick(){
  document.querySelectorAll("[data-end]").forEach(el=>{
  const sec=Math.max(0,Math.ceil((Number(el.dataset.end)-Date.now())/1000));
@@ -978,7 +973,6 @@ document.addEventListener("change",async e=>{
  limit=24;
  renderResults();
 });
-
 document.addEventListener("click",e=>{
  const button=e.target.closest("button");
  if(!button)return;
@@ -1313,7 +1307,7 @@ function lootCalculatorHTML(){
  <label>Wybierz potwora</label>
 
  <select id="loot-monster">
- ${list.map(m=>`
+${list.map(m=>`
  <option value="${esc(m.name)}"
  ${m.name===calcMonster?"selected":""}>
  ${esc(m.title||m.name)}
@@ -1687,7 +1681,6 @@ render=function(){
  oldRender();
 
 };
-
 document.addEventListener("click",e=>{
 
  const button=e.target.closest("button");
@@ -1745,10 +1738,28 @@ renderNav();if(monsters.length)render();
 </script>
 
 <style>
+.v7grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}.v7bar{height:12px;background:#e6bd70;border-radius:4px;max-width:100%}.v7tools input,.v7tools select{width:100%;margin:5px 0}.v7tools label{display:block;margin-top:8px}.v7tools button{margin:5px 0}.v7tools a{color:var(--gold)}
+</style>
+<script>
+(()=>{
+const extra=[['v7map','🗺️','Interactive Map'],['v7hunt','⚔️','Hunt Finder'],['v7equip','💎','Equipment Database'],['v7build','🛡️','Equipment Builder'],['v7damage','🧮','Damage Calculator'],['v7boss','👹','Nemesis Tracker'],['v7player','📊','Player Dashboard']];
+pages.push(...extra);document.title='Tibia Monster Wiki Premium 7.0';premiumHeader.textContent='PREMIUM 7.0 — ULTIMATE TIBIA DATABASE';premiumFooter.innerHTML=premiumFooter.innerHTML.replace('PREMIUM 6.0','PREMIUM 7.0');
+const slots=['Helmet','Armor','Legs','Boots','Weapon','Shield','Amulet','Ring'];let gear=read('tibiaV7Gear',{}), sightings=read('tibiaV7Sightings',[]), profile=read('tibiaV7Profile',{});if(!Array.isArray(sightings))sightings=[];
+const label=m=>m.title||m.name;const field=(id,name,type='text',val='')=>`<label for="${id}">${name}</label><input id="${id}" type="${type}" value="${esc(val)}">`;const val=id=>$(id).value;const btn=(a,t)=>`<button class="gold" data-v7="${a}">${t}</button>`;const panel=(s)=>`<div class="panel v7tools">${s}</div>`;const find=(arr,q)=>arr.filter(m=>String(label(m)).toLowerCase().includes(q.toLowerCase()));const equipment=()=>items.filter(m=>/helmet|armor|armour|legs|boots|weapon|sword|axe|club|distance|shield|amulet|ring|wand|rod|bow|quiver|equipment/i.test(String(m.item_class||'')+' '+Object.keys(m.attributes||{}).join(' ')));
+function results(){const q=$('v7q')?.value.trim()||'';let html='';if(page==='v7equip')html=find(equipment(),q).slice(0,40).map(itemCard).join('');if(page==='v7hunt')html=monsters.filter(m=>m.location&&(!q||String(m.location).toLowerCase().includes(q.toLowerCase())||String(label(m)).toLowerCase().includes(q.toLowerCase()))).slice(0,40).map(m=>`<article class="card">${image(m.image_url)}<h3>${esc(label(m))}</h3><p>EXP: ${num(m.exp)} · HP: ${num(m.hp)}</p><p>${esc(m.location)}</p>${link(m)}</article>`).join('');if(page==='v7boss')html=find(monsters.filter(m=>String(m.bosstiary_class).toLowerCase()==='nemesis'),q).slice(0,40).map(m=>`<article class="card">${image(m.image_url)}<h3>${esc(label(m))}</h3><p>${esc(m.location||'Brak lokalizacji')}</p><button data-v7="seen" data-name="${esc(label(m))}">Zapisz obserwację</button> ${link(m)}</article>`).join('');$('v7results').innerHTML=html||'Brak wyników';}
+function show(){let s='';if(page==='v7map')s=panel('<p>Mapa zewnętrzna; brak własnych kafelków mapy.</p><a href="https://tibiamaps.io/map" target="_blank" rel="noopener">Otwórz interaktywną mapę Tibii</a>');if(['v7hunt','v7equip','v7boss'].includes(page)){s=panel((page==='v7hunt'?'<p>Wyszukiwanie lokalizacji z bazy. Brak zweryfikowanych rekomendacji levela i profesji.</p>':page==='v7boss'?'<p>Ręczny dziennik obserwacji, nie wykrywa respawnów na żywo.</p>':'<p>Filtr wyposażenia na podstawie kategorii i atrybutów źródłowych.</p>')+field('v7q','Szukaj'))+'<div id="v7results" class="v7grid"></div>';if(page==='v7boss')s+=panel('<h3>Obserwacje</h3>'+sightings.map(x=>`<p>${esc(x.name)} — ${esc(x.date)}</p>`).join(''));}if(page==='v7build')s=panel('<p>Zapis własnego zestawu. Bez automatycznego sumowania atrybutów.</p>'+slots.map((x,i)=>field('v7slot'+i,x,'text',gear[x]||'')).join('')+btn('gear','Zapisz zestaw'));if(page==='v7damage')s=panel('<p>Szacunek wyłącznie na podstawie procentowej podatności. Nie uwzględnia pancerza, skilli ani formuł czarów.</p>'+field('v7base','Bazowe obrażenia','number')+field('v7mod','Podatność (%)','number','100')+btn('damage','Oblicz')+'<p id="v7out"></p>');if(page==='v7player'){const h=huntHistory.filter(validHunt),hours=h.reduce((a,b)=>a+b.hours,0);s=panel(field('v7name','Postać','text',profile.name||'')+field('v7level','Level','number',profile.level||'')+field('v7voc','Profesja','text',profile.voc||'')+btn('profile','Zapisz profil'))+`<div class="dashboard">${tile('Charm Points',earned())}${tile('Hunty',h.length)}${tile('EXP/h',hours?Math.round(h.reduce((a,b)=>a+b.exp,0)/hours):0)}${tile('GP/h',hours?Math.round(h.reduce((a,b)=>a+b.profit,0)/hours):0)}</div>`;} $('view').innerHTML='<h2>'+esc(extra.find(x=>x[0]===page)[2])+'</h2>'+s;if($('v7results'))results();}
+const old=render;render=function(){if(extra.some(x=>x[0]===page)){renderNav();$('more').hidden=true;show();}else old();};
+const oldOpt=optimizer;optimizer=function(){return oldOpt().replace(/(<button data-v6monster="([^"]*)">)/g,(all,tag,n)=>{const m=monsters.find(x=>esc(x.name)===n);return (m?image(m.image_url):'')+tag;});};
+const oldHist=history;history=function(){const h=huntHistory.filter(validHunt).slice(0,15),max=Math.max(1,...h.map(x=>x.exp/x.hours));return oldHist()+panel('<h3>EXP/h – ostatnie hunty</h3>'+h.map(x=>`<p>${esc(x.name)} · ${num(Math.round(x.exp/x.hours))}</p><div class="v7bar" style="width:${100*x.exp/x.hours/max}%"></div><p>GP/h: ${num(Math.round(x.profit/x.hours))}</p>`).join(''));};
+document.addEventListener('input',e=>{if(e.target.id==='v7q')results();});document.addEventListener('click',e=>{const b=e.target.closest('[data-v7]');if(!b)return;switch(b.dataset.v7){case 'gear':gear=Object.fromEntries(slots.map((x,i)=>[x,val('v7slot'+i)]));if(write('tibiaV7Gear',gear))alert('Zapisano zestaw');break;case 'profile':profile={name:val('v7name'),level:val('v7level'),voc:val('v7voc')};if(write('tibiaV7Profile',profile))alert('Zapisano profil');break;case 'damage':{const a=Number(val('v7base')),m=Number(val('v7mod'));$('v7out').textContent=val('v7base')!==''&&val('v7mod')!==''&&Number.isFinite(a*m)&&a>=0&&m>=0?'Szacunek: '+num(Math.round(a*m/100)):'Podaj poprawne liczby';break;}case 'seen':sightings.unshift({name:b.dataset.name,date:new Date().toLocaleString('pl-PL')});write('tibiaV7Sightings',sightings);show();break;}});renderNav();if(monsters.length)render();
+})();
+</script>
+
+<style>
 :root{--side:268px}body{padding-left:var(--side)}header{padding:24px 20px;text-align:left;background:linear-gradient(110deg,#161e2c,#30271b);border-bottom:1px solid #655333}header>div{display:none}header h1{font-size:clamp(23px,3vw,34px)}main{padding:24px;min-height:70vh}#navigation{position:fixed;inset:0 auto 0 0;width:var(--side);display:block;overflow:auto;padding:16px 12px;background:#111722;border-right:1px solid #394355;z-index:30}#navigation .brand{color:var(--gold);font-size:20px;font-weight:bold;padding:10px 8px}#navigation .brand small{display:block;font-size:11px;letter-spacing:2px;margin-top:8px}#navigation input{width:100%;margin:12px 0}#navigation details{padding:0;border:0;background:none;margin:12px 0}#navigation summary{padding:10px 8px;font-size:11px;letter-spacing:1.2px;color:#b9a17a}#navigation details[open] summary{margin-bottom:3px}#navigation button,#navigation a{display:block;width:100%;text-align:left;white-space:normal;padding:11px 12px;margin:3px 0;border:1px solid transparent;border-radius:8px;background:transparent;color:#dce4ef;font-size:14px;text-decoration:none}#navigation button:hover,#navigation a:hover{background:#242d3b;border-color:#655333}#navigation button.active{background:#3b3020;color:var(--gold);border-color:#806638}#navigation [hidden]{display:none!important}.v6-menu{display:none!important}#portal-toggle{position:fixed;top:10px;right:12px;z-index:40;background:#d6ad65;color:#17120a;font-weight:bold}body.portal-closed{padding-left:0}body.portal-closed #navigation{display:none}.portal-group{margin:22px 0}.portal-group h3{font-size:14px;letter-spacing:1px}.portal-group .menu{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}.portal-group a{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100px;border:1px solid var(--border);border-radius:8px;background:#202938;text-decoration:none;text-align:center;padding:12px}.portal-group a:hover{border-color:var(--gold)}
 @media(max-width:800px){body{padding-left:0}#navigation{width:min(86vw,290px);box-shadow:0 0 40px #0009}body:not(.portal-mobile-open) #navigation{display:none}body.portal-mobile-open #navigation{display:block}main{padding:14px}header{padding:22px 65px 22px 15px}#portal-toggle{top:12px}}
 </style><script>
-(()=>{const groups=[['Baza wiedzy',['monsters','items','charms']],['EXP & Hunt',['compare','planner','respawns','advisor','equipment']],['Bestiary & Bosses',['bestiary','optimizer','bosses','timers']],['Ekonomia i kalkulatory',['loot','lootcalc','profitcalc','expcalc']],['Mój panel',['favorites','history','backup']]];const external={advisor:['⚔️','Smart Hunt Advisor 8.2','premium82.html'],equipment:['🛡️','Equipment Database 7.0','premium7.html']};const lookup=id=>pages.find(p=>p[0]===id);let state=read('portalGroups',{});if(!state||typeof state!=='object')state={};let search='';const nav=$('navigation');const toggle=document.createElement('button');toggle.id='portal-toggle';toggle.textContent='☰ Menu';toggle.setAttribute('aria-controls','navigation');document.body.append(toggle);const mobile=()=>matchMedia('(max-width:800px)').matches;function sync(){toggle.setAttribute('aria-expanded',String(mobile()?document.body.classList.contains('portal-mobile-open'):!document.body.classList.contains('portal-closed')))}toggle.onclick=()=>{document.body.classList.toggle(mobile()?'portal-mobile-open':'portal-closed');sync()};window.addEventListener('resize',sync);sync();function entry(id,tiles=false){const x=external[id];const p=lookup(id);if(!x&&!p)return '';const icon=x?x[0]:p[1],name=x?x[1]:p[2],label=tiles?`<span>${icon}</span>${name}`:`${icon} ${name}`;return x?`<a href="${x[2]}" data-module="${id}">${label}</a>`:`<button data-page="${id}" data-module="${id}" class="${page===id?'active':''}" ${page===id?'aria-current="page"':''}>${label}</button>`}function filter(){nav.querySelectorAll('[data-module]').forEach(el=>el.hidden=!el.textContent.toLowerCase().includes(search));nav.querySelectorAll('details').forEach(el=>{el.hidden=!Array.from(el.querySelectorAll('[data-module]')).some(x=>!x.hidden);if(search)el.open=true;else el.open=state[el.dataset.group]!==false||el.querySelector('.active')!==null})}renderNav=function(){nav.innerHTML=`<div class="brand">⚔ TIBIA WIKI<small>PREMIUM ULTIMATE</small></div><input id="portal-search" placeholder="Szukaj modułu…" aria-label="Szukaj modułu" value="${esc(search)}">${entry('dashboard')}${groups.map(([name,ids])=>`<details data-group="${name}" ${state[name]!==false||ids.includes(page)?'open':''}><summary>${name.toUpperCase()}</summary>${ids.map(id=>entry(id)).join('')}</details>`).join('')}`;nav.querySelectorAll('summary').forEach(el=>el.addEventListener('click',()=>{if(!search){state[el.parentElement.dataset.group]=!el.parentElement.open;write('portalGroups',state)}}));$('portal-search').oninput=e=>{search=e.target.value.toLowerCase();filter()};filter()};const previousOpen=openPage;openPage=function(p){document.body.classList.remove('portal-mobile-open');search='';previousOpen(p);sync()};const previousDashboard=dashboard;dashboard=function(){let html=previousDashboard();const start=html.indexOf('<h2>Moduły portalu</h2>');const end=html.indexOf('<h2>Twój postęp</h2>',start);if(start>=0&&end>=0)html=html.slice(0,start)+'<h2>Moduły portalu</h2>'+groups.map(([name,ids])=>`<section class="portal-group"><h3>${name}</h3><div class="menu">${ids.map(id=>entry(id,true)).join('')}</div></section>`).join('')+html.slice(end);return html};document.title='Tibia Wiki Premium Ultimate';premiumHeader.textContent='PREMIUM ULTIMATE — CENTRUM GRACZA';premiumFooter.innerHTML=premiumFooter.innerHTML.replace('PREMIUM 6.0','PREMIUM ULTIMATE');renderNav();if(monsters.length)render();})();
+(()=>{const groups=[['Baza wiedzy',['monsters','items','charms']],['EXP & Hunt',['compare','planner','respawns','advisor','v7equip','v7build','v7hunt','v7map','v7damage']],['Bestiary & Bosses',['bestiary','optimizer','bosses','timers','v7boss']],['Ekonomia i kalkulatory',['loot','lootcalc','profitcalc','expcalc']],['Mój panel',['favorites','history','v7player','backup']]];pages.push(['advisor','⚔️','Smart Hunt Advisor 8.2']);const external={};const lookup=id=>pages.find(p=>p[0]===id);let state=read('portalGroups',{});if(!state||typeof state!=='object')state={};let search='';const nav=$('navigation');const toggle=document.createElement('button');toggle.id='portal-toggle';toggle.textContent='☰ Menu';toggle.setAttribute('aria-controls','navigation');document.body.append(toggle);const mobile=()=>matchMedia('(max-width:800px)').matches;function sync(){toggle.setAttribute('aria-expanded',String(mobile()?document.body.classList.contains('portal-mobile-open'):!document.body.classList.contains('portal-closed')))}toggle.onclick=()=>{document.body.classList.toggle(mobile()?'portal-mobile-open':'portal-closed');sync()};window.addEventListener('resize',sync);sync();function entry(id,tiles=false){const x=external[id];const p=lookup(id);if(!x&&!p)return '';const icon=x?x[0]:p[1],name=x?x[1]:p[2],label=tiles?`<span>${icon}</span>${name}`:`${icon} ${name}`;return x?`<a href="${x[2]}" data-module="${id}">${label}</a>`:`<button data-page="${id}" data-module="${id}" class="${page===id?'active':''}" ${page===id?'aria-current="page"':''}>${label}</button>`}function filter(){nav.querySelectorAll('[data-module]').forEach(el=>el.hidden=!el.textContent.toLowerCase().includes(search));nav.querySelectorAll('details').forEach(el=>{el.hidden=!Array.from(el.querySelectorAll('[data-module]')).some(x=>!x.hidden);if(search)el.open=true;else el.open=state[el.dataset.group]!==false||el.querySelector('.active')!==null})}renderNav=function(){nav.innerHTML=`<div class="brand">⚔ TIBIA WIKI<small>PREMIUM ULTIMATE</small></div><input id="portal-search" placeholder="Szukaj modułu…" aria-label="Szukaj modułu" value="${esc(search)}">${entry('dashboard')}${groups.map(([name,ids])=>`<details data-group="${name}" ${state[name]!==false||ids.includes(page)?'open':''}><summary>${name.toUpperCase()}</summary>${ids.map(id=>entry(id)).join('')}</details>`).join('')}`;nav.querySelectorAll('summary').forEach(el=>el.addEventListener('click',()=>{if(!search){state[el.parentElement.dataset.group]=!el.parentElement.open;write('portalGroups',state)}}));$('portal-search').oninput=e=>{search=e.target.value.toLowerCase();filter()};filter()};const previousOpen=openPage;openPage=function(p){document.body.classList.remove('portal-mobile-open');search='';previousOpen(p);sync()};const previousDashboard=dashboard;dashboard=function(){let html=previousDashboard();const start=html.indexOf('<h2>Moduły portalu</h2>');const end=html.indexOf('<h2>Twój postęp</h2>',start);if(start>=0&&end>=0)html=html.slice(0,start)+'<h2>Moduły portalu</h2>'+groups.map(([name,ids])=>`<section class="portal-group"><h3>${name}</h3><div class="menu">${ids.map(id=>entry(id,true)).join('')}</div></section>`).join('')+html.slice(end);return html};document.title='Tibia Wiki Premium Ultimate';premiumHeader.textContent='PREMIUM ULTIMATE — CENTRUM GRACZA';premiumFooter.innerHTML=premiumFooter.innerHTML.replace('PREMIUM 7.0','PREMIUM ULTIMATE');let pending='';const prevRender=render;render=function(){if(page==='advisor'){renderNav();$('more').hidden=true;if(!$('advisor-frame')){$('view').innerHTML='<h2>Smart Hunt Advisor 8.2</h2><iframe id="advisor-frame" title="Smart Hunt Advisor" style="width:100%;height:900px;border:0;border-radius:12px"></iframe>';const f=$('advisor-frame');f.src='premium82.html?embedded=1'+(pending?'&monster='+encodeURIComponent(pending):'');pending='';}return;}prevRender();};const prevCard=monsterCard;monsterCard=function(m){return prevCard(m).replace('</article>',`<button class="calc-shortcut" data-advisor-monster="${esc(m.title||m.name)}">⚔ Analizuj wyposażenie</button></article>`)};document.addEventListener('click',e=>{const b=e.target.closest('[data-advisor-monster]');if(b){pending=b.dataset.advisorMonster;openPage('advisor')}});window.addEventListener('message',e=>{const f=$('advisor-frame');if(f&&e.origin===location.origin&&e.source===f.contentWindow&&e.data?.type==='advisor-height'&&Number.isFinite(e.data.height))f.style.height=Math.max(500,Math.min(50000,e.data.height))+'px';});renderNav();if(monsters.length)render();})();
 </script>
 </body>
 </html>
