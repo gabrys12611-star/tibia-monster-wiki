@@ -36914,7 +36914,6 @@
       "armor": "12",
       "upgrade_classification": "4",
       "augments": "Augments: Forked Glacier -> +8% critical extra damage",
-      "magic": "+4",
       "earth%": "9",
       "holy%": "2"
     },
@@ -36939,7 +36938,6 @@
     "attributes": {
       "level": "700",
       "vocation": "sorcerers",
-      "armor": "12",
       "upgrade_classification": "4",
       "augments": "Death Echo -> +8% critical extra damage",
       "magic": "+4",
@@ -54383,7 +54381,7 @@
       "level": "150",
       "vocation": "paladins",
       "volume": "8",
-      " Base Damage%": "12"
+      "ethereal_spear": "-"
     },
     "wiki_url": "https://tibia.fandom.com/wiki/Dusk_Rat_Quiver"
   },
@@ -138391,7 +138389,7 @@
       "level": "150",
       "vocation": "paladins",
       "volume": "8",
-      " Base Damage%": "20"
+      "ethereal_spear": "-"
     },
     "wiki_url": "https://tibia.fandom.com/wiki/Pearl_Rat_Quiver"
   },
@@ -175825,7 +175823,7 @@
       "level": "150",
       "vocation": "paladins",
       "volume": "8",
-      " Base Damage%": "4"
+      "ethereal_spear": "-"
     },
     "wiki_url": "https://tibia.fandom.com/wiki/Soil_Rat_Quiver"
   },
@@ -205218,7 +205216,7 @@
       "level": "150",
       "vocation": "paladins",
       "volume": "8",
-      " Base Damage%": "8"
+      "ethereal_spear": "-"
     },
     "wiki_url": "https://tibia.fandom.com/wiki/Verdant_Rat_Quiver"
   },
